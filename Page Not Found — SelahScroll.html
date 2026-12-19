@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Page Not Found — SelahScroll</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-glow: rgba(245, 196, 81, 0.14);
+      --bg-glow-2: rgba(56, 189, 248, 0.08);
+      --topbar-bg: rgba(9, 9, 11, 0.85);
+      --surface: rgba(19, 19, 26, 0.86);
+      --surface-soft: #1e1e29;
+      --border: #2e2e3d;
+      --border-hover: rgba(245, 196, 81, 0.55);
+      --heading: #fafafa;
+      --text: #f4f4f5;
+      --body: #c9c9d4;
+      --text-muted: #9898aa;
+      --accent: #38bdf8;
+      --accent-gold: #f5c451;
+      --digit-grad: linear-gradient(180deg, #ffffff 10%, #fde68a 58%, #d97706 100%);
+      --ring-bg: rgba(245, 196, 81, 0.12);
+      --ring-border: rgba(245, 196, 81, 0.65);
+      --ring-glow: rgba(245, 196, 81, 0.38);
+      --particle-rgb: 253, 224, 71;
+      --btn-bg: linear-gradient(135deg, #fde68a, #f5c451, #d97706);
+      --btn-text: #09090b;
+      --btn-shadow: 0 12px 32px rgba(245, 196, 81, 0.28);
+      --card-shadow: 0 22px 58px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-glow: rgba(245, 196, 81, 0.2);
+      --bg-glow-2: rgba(2, 132, 199, 0.1);
+      --topbar-bg: rgba(248, 250, 252, 0.9);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: rgba(180, 83, 9, 0.45);
+      --heading: #0f172a;
+      --text: #18181b;
+      --body: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-gold: #b45309;
+      --digit-grad: linear-gradient(180deg, #0f172a 15%, #92400e 68%, #b45309 100%);
+      --ring-bg: rgba(245, 196, 81, 0.2);
+      --ring-border: rgba(180, 83, 9, 0.52);
+      --ring-glow: rgba(245, 196, 81, 0.35);
+      --particle-rgb: 180, 83, 9;
+      --btn-bg: linear-gradient(135deg, #0f172a, #1e293b);
+      --btn-text: #ffffff;
+      --btn-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+      --card-shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(680px 420px at 50% 22%, var(--bg-glow), transparent 70%),
+        radial-gradient(560px 380px at 50% 78%, var(--bg-glow-2), transparent 72%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #light-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .back-link {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .back-link:hover,
+    .theme-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--surface-soft);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 46px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Bold, unmistakable 4 [orbiting golden flame] 4 */
+    .hero-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 28px);
+      margin-bottom: 24px;
+      animation: fadeUp 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .digit {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: clamp(5rem, 16vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: var(--digit-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(245, 196, 81, 0.2));
+      animation: digitFloat 4.8s ease-in-out infinite;
+    }
+
+    .digit-right {
+      animation-delay: 2.4s;
+    }
+
+    .lamp-stage {
+      position: relative;
+      width: clamp(104px, 23vw, 140px);
+      height: clamp(104px, 23vw, 140px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Slowly rotating celestial orbit ring */
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed var(--ring-border);
+      opacity: 0.7;
+      animation: spinSlow 20s linear infinite;
+    }
+
+    .orbit-ring::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 14px 3px rgba(245, 196, 81, 0.85);
+    }
+
+    /* Expanding soft light ripple */
+    .ripple-ring {
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      opacity: 0;
+      animation: ripple 3.2s ease-out infinite;
+    }
+
+    .ripple-ring-2 {
+      animation-delay: 1.6s;
+    }
+
+    .lamp-circle {
+      position: relative;
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      background: var(--ring-bg);
+      border: 2px solid var(--ring-border);
+      box-shadow:
+        0 0 38px var(--ring-glow),
+        inset 0 0 24px rgba(245, 196, 81, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseRing 3s ease-in-out infinite;
+    }
+
+    .flame-svg {
+      width: 62%;
+      height: 62%;
+      overflow: visible;
+      filter: drop-shadow(0 0 14px rgba(245, 196, 81, 0.7));
+    }
+
+    .flame-outer {
+      transform-origin: 32px 50px;
+      animation: flicker 1.6s ease-in-out infinite;
+    }
+
+    .flame-inner {
+      transform-origin: 32px 50px;
+      animation: flickerInner 1.05s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    @keyframes digitFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        box-shadow: 0 0 28px var(--ring-glow), inset 0 0 20px rgba(245, 196, 81, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 54px var(--ring-glow), inset 0 0 34px rgba(245, 196, 81, 0.28);
+      }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+      25% { transform: scale(0.94, 1.09) rotate(2deg); }
+      55% { transform: scale(1.06, 0.94) rotate(-1.5deg); }
+      80% { transform: scale(0.96, 1.06) rotate(2.2deg); }
+    }
+
+    @keyframes flickerInner {
+      0%, 100% { transform: scale(1, 1); opacity: 0.95; }
+      50% { transform: scale(0.88, 1.12); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes progressFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes btnShine {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;
+    }
+
+    .lead {
+      margin: 0 0 32px;
+      max-width: 450px;
+      font-size: 1.04rem;
+      color: var(--body);
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
+    }
+
+    /* Clean Scripture Card with auto-loop bar */
+    .verse-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 0 34px;
+      padding: 28px 28px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      animation: fadeUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s both;
+      transition: border-color 0.25s ease;
+    }
+
+    .verse-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(245, 196, 81, 0.12);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent));
+    }
+
+    .progress-bar.is-running {
+      animation: progressFill 5s linear forwards;
+    }
+
+    .verse-card:hover .progress-bar.is-running,
+    .verse-card:focus-within .progress-bar.is-running {
+      animation-play-state: paused;
+    }
+
+    .verse-content {
+      min-height: 102px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .verse-content.is-fading {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+
+    .verse-card blockquote {
+      margin: 0 0 12px;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      line-height: 1.62;
+      color: var(--heading);
+    }
+
+    .verse-card cite {
+      font-style: normal;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .verse-controls {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.4;
+      cursor: pointer;
+      transition: width 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      opacity: 1;
+      background: var(--accent-gold);
+    }
+
+    .control-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      color: var(--heading);
+      border-color: var(--accent-gold);
+      background: var(--surface-soft);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      animation: fadeUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.32s both;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 30px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: btnShine 4.2s ease-in-out infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      background: var(--surface-soft);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 34px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover {
+      color: var(--heading);
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .theme-btn,
+      .back-link {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+
+      main {
+        padding: 32px 18px 48px;
+      }
+
+      .verse-card {
+        padding: 24px 20px 16px;
+      }
+
+      .verse-card blockquote {
+        font-size: 1.06rem;
+      }
+
+      .actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="light-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SelahScroll</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch light or dark theme">Light</button>
+        <a class="back-link" href="/">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-code" aria-label="404">
+      <span class="digit">4</span>
+      <span class="lamp-stage" aria-hidden="true">
+        <span class="ripple-ring"></span>
+        <span class="ripple-ring ripple-ring-2"></span>
+        <span class="orbit-ring"></span>
+        <span class="lamp-circle">
+          <svg class="flame-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="flame-outer">
+              <path d="M32 7C24.2 20.5 16.5 28.8 16.5 39.5C16.5 48.2 23.4 55 32 55C40.6 55 47.5 48.2 47.5 39.5C47.5 28.8 39.8 20.5 32 7Z" fill="url(#outerFlame)"/>
+            </g>
+            <g class="flame-inner">
+              <path d="M32 23C27.2 31 23 36 23 42C23 47 27 51 32 51C37 51 41 47 41 42C41 36 36.8 31 32 23Z" fill="#fff9db"/>
+            </g>
+            <defs>
+              <linearGradient id="outerFlame" x1="32" y1="7" x2="32" y2="55" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="55%" stop-color="#f5c451"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+      </span>
+      <span class="digit digit-right">4</span>
+    </div>
+
+    <h1>You&rsquo;ve wandered off the path.</h1>
+    <p class="lead">This page may have moved or no longer exists&mdash;but the Word still lights the way back.</p>
+
+    <div class="verse-card" id="verse-card">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="verse-content" id="verse-content">
+        <blockquote id="verse-text">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;</blockquote>
+        <cite id="verse-ref">Psalm 119:105 &middot; KJV</cite>
+      </div>
+
+      <div class="verse-controls">
+        <div class="dots" role="tablist" aria-label="Choose a guiding verse">
+          <button class="dot active" type="button" data-index="0" aria-label="Psalm 119:105"></button>
+          <button class="dot" type="button" data-index="1" aria-label="Proverbs 3:6"></button>
+          <button class="dot" type="button" data-index="2" aria-label="Isaiah 30:21"></button>
+          <button class="dot" type="button" data-index="3" aria-label="Psalm 23:3"></button>
+        </div>
+        <div class="control-btns">
+          <button class="mini-btn" id="copy-verse-btn" type="button">Copy</button>
+          <button class="mini-btn" id="next-verse-btn" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="/">Return to SelahScroll &rarr;</a>
+      <a class="btn-secondary" href="/about/">About SelahScroll</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Teron Brown / SelahScroll. All rights reserved.</span>
+    <span class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/terms/">Terms and Conditions</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // Theme toggle (shared with Terms, Privacy & About)
+      var btn = document.getElementById("theme-toggle");
+      var saved = null;
+      try { saved = localStorage.getItem("selah-terms-theme"); } catch (e) {}
+
+      function apply(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (btn) btn.textContent = "Dark";
+        } else {
+          root.removeAttribute("data-theme");
+          if (btn) btn.textContent = "Light";
+        }
+      }
+
+      apply(saved === "light" ? "light" : "dark");
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next);
+          try { localStorage.setItem("selah-terms-theme", next); } catch (e) {}
+        });
+      }
+
+      // Auto-looping guiding verse switcher (every 5s)
+      var verses = [
+        {
+          text: "\u201CThy word is a lamp unto my feet, and a light unto my path.\u201D",
+          ref: "Psalm 119:105 \u00B7 KJV"
+        },
+        {
+          text: "\u201CIn all thy ways acknowledge him, and he shall direct thy paths.\u201D",
+          ref: "Proverbs 3:6 \u00B7 KJV"
+        },
+        {
+          text: "\u201CThis is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.\u201D",
+          ref: "Isaiah 30:21 \u00B7 KJV"
+        },
+        {
+          text: "\u201CHe restoreth my soul: he leadeth me in the paths of righteousness for his name\u2019s sake.\u201D",
+          ref: "Psalm 23:3 \u00B7 KJV"
+        }
+      ];
+
+      var INTERVAL = 5000;
+      var current = 0;
+      var contentEl = document.getElementById("verse-content");
+      var textEl = document.getElementById("verse-text");
+      var refEl = document.getElementById("verse-ref");
+      var nextBtn = document.getElementById("next-verse-btn");
+      var copyBtn = document.getElementById("copy-verse-btn");
+      var cardEl = document.getElementById("verse-card");
+      var barEl = document.getElementById("progress-bar");
+      var dots = document.querySelectorAll(".dot");
+      var switching = false;
+      var isPaused = false;
+      var timer = null;
+      var remaining = INTERVAL;
+      var startedAt = Date.now();
+
+      function restartProgress() {
+        if (!barEl) return;
+        barEl.classList.remove("is-running");
+        void barEl.offsetWidth;
+        barEl.classList.add("is-running");
+      }
+
+      function scheduleNext(delay) {
+        clearTimeout(timer);
+        remaining = delay;
+        startedAt = Date.now();
+        timer = setTimeout(function () {
+          showVerse((current + 1) % verses.length);
+        }, delay);
+      }
+
+      function showVerse(idx) {
+        if (switching || idx === current) return;
+        switching = true;
+        current = idx;
+        contentEl.classList.add("is-fading");
+
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("active", i === current);
+        }
+
+        setTimeout(function () {
+          textEl.textContent = verses[current].text;
+          refEl.textContent = verses[current].ref;
+          contentEl.classList.remove("is-fading");
+          switching = false;
+          restartProgress();
+          if (!isPaused) scheduleNext(INTERVAL);
+        }, 280);
+      }
+
+      if (cardEl) {
+        cardEl.addEventListener("mouseenter", function () {
+          isPaused = true;
+          clearTimeout(timer);
+          remaining = Math.max(800, remaining - (Date.now() - startedAt));
+        });
+        cardEl.addEventListener("mouseleave", function () {
+          isPaused = false;
+          scheduleNext(remaining);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          showVerse((current + 1) % verses.length);
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var v = verses[current];
+          var full = v.text + " — " + v.ref + " (SelahScroll)";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(full).then(function () {
+              copyBtn.textContent = "Copied!";
+              setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].addEventListener("click", function () {
+          showVerse(parseInt(this.getAttribute("data-index"), 10));
+        });
+      }
+
+      restartProgress();
+      scheduleNext(INTERVAL);
+
+      // Rising golden light particles
+      var canvas = document.getElementById("light-canvas");
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext("2d");
+        var width = 0, height = 0;
+        var particles = [];
+        var count = 42;
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function createParticle(randomY) {
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : height + 12,
+            r: 1.5 + Math.random() * 2.8,
+            vy: 0.35 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.35,
+            alpha: 0.25 + Math.random() * 0.5,
+            phase: Math.random() * Math.PI * 2
+          };
+        }
+
+        resize();
+        for (var p = 0; p < count; p++) {
+          particles.push(createParticle(true));
+        }
+
+        window.addEventListener("resize", resize);
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+          var rgb = getComputedStyle(root).getPropertyValue("--particle-rgb").trim() || "253, 224, 71";
+
+          for (var i = 0; i < particles.length; i++) {
+            var pt = particles[i];
+            pt.y -= pt.vy;
+            pt.phase += 0.018;
+            pt.x += pt.vx + Math.sin(pt.phase) * 0.22;
+
+            if (pt.y < -14) {
+              particles[i] = createParticle(false);
+              continue;
+            }
+
+            var fade = Math.min(1, Math.min(pt.y / 120, (height - pt.y) / 120));
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + rgb + ", " + (pt.alpha * Math.max(0.2, fade)).toFixed(3) + ")";
+            ctx.fill();
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        tick();
+      }
+    })();
+  </script>
+</body>
+</html>

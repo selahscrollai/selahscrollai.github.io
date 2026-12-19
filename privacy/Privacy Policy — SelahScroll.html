@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Privacy Policy for SelahScroll — Interactive Bible Learning &amp; Discovery." />
+  <link rel="canonical" href="https://selahscrollai.github.io/privacy/" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Privacy Policy — SelahScroll</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --topbar-bg: rgba(9, 9, 11, 0.9);
+      --surface: #121216;
+      --surface-soft: #18181d;
+      --border: #27272e;
+      --border-soft: rgba(39, 39, 46, 0.7);
+      --heading: #ffffff;
+      --text: #f4f4f5;
+      --body: #d4d4d8;
+      --intro: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #38bdf8;
+      --accent-gold: #f5c451;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --topbar-bg: rgba(248, 250, 252, 0.92);
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #e2e8f0;
+      --heading: #0f172a;
+      --text: #18181b;
+      --body: #334155;
+      --intro: #1e293b;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-gold: #b45309;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover,
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .back-link {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 1.06rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meta a,
+    main a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .meta a:hover,
+    main a:hover {
+      text-decoration: underline;
+    }
+
+    .intro p {
+      margin: 0 0 14px;
+      color: var(--intro);
+    }
+
+    section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      color: var(--heading);
+      letter-spacing: -0.005em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--body);
+      font-size: 1.05rem;
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      color: var(--body);
+      font-size: 1.05rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--heading);
+      font-weight: 600;
+      background: var(--surface-soft);
+    }
+
+    td {
+      color: var(--body);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--body);
+      font-size: 0.98rem;
+    }
+
+    .callout strong {
+      color: var(--heading);
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 26px 16px 52px;
+      }
+
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .theme-btn,
+      .back-link {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+
+      h2 {
+        font-size: 1.22rem;
+      }
+
+      table {
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SelahScroll</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch light or dark theme">Light</button>
+        <a class="back-link" href="../">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Legal &amp; Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p class="subtitle">SelahScroll — Interactive Bible Learning &amp; Discovery</p>
+      <div class="meta">
+        <span><strong>Effective Date:</strong> December 19, 2026</span>
+        <span><strong>Website:</strong> <a href="https://selahscrollai.github.io/">https://selahscrollai.github.io/</a></span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p>SelahScroll ("we", "us", or "our") respects your privacy. This Privacy Policy explains how information may be collected, used, stored, and shared when you visit or use the SelahScroll website and application (the "Service").</p>
+      <p>This policy applies to the SelahScroll website, Bible reader, Ask Selah AI, audio features, study tools, user accounts, and related services.</p>
+      <p>By using SelahScroll, you acknowledge that you have had the opportunity to read this Privacy Policy.</p>
+    </div>
+
+    <section id="who-we-are">
+      <h2>1. Who We Are</h2>
+      <p>SelahScroll is developed and operated by Teron Brown / SelahScroll.</p>
+      <p>For privacy-related questions, requests, or concerns, contact us through the official SelahScroll Facebook page or the contact options provided within the application.</p>
+      <p>For the purposes of applicable data protection laws, the person or entity responsible for deciding how personal information is processed is referred to as the data controller.</p>
+    </section>
+
+    <section id="information-collected">
+      <h2>2. Information We May Collect</h2>
+      <p>The information processed depends on which SelahScroll features you use.</p>
+
+      <h3>A. Account and Authentication Information</h3>
+      <p>If you create an account or sign in, we may process information such as:</p>
+      <ul>
+        <li>Email address.</li>
+        <li>Account identification information.</li>
+        <li>Authentication and account status information.</li>
+        <li>Information needed to maintain your signed-in session.</li>
+      </ul>
+      <p>Authentication may be provided through Firebase or another supported authentication provider.</p>
+      <p>We do not need your account password to provide Bible reading features. Authentication credentials are handled through the applicable authentication provider.</p>
+
+      <h3>B. Bible Study Information</h3>
+      <p>Depending on your use of the application, information may include:</p>
+      <ul>
+        <li>Bible references and passages you select.</li>
+        <li>Questions submitted to Ask Selah.</li>
+        <li>Conversation history used to maintain context.</li>
+        <li>Personal notes and reflections.</li>
+        <li>Saved verses, bookmarks, and highlights.</li>
+        <li>Study preferences and selected translations.</li>
+      </ul>
+      <div class="callout">
+        <strong>Important:</strong> Bible-study questions, personal notes, and reflections may contain information that reveals religious beliefs or other sensitive personal information. Please avoid entering information you do not want processed by the Service or its providers.
+      </div>
+
+      <h3>C. Feedback, Reviews, and Voluntary Support</h3>
+      <p>If you choose to submit reviews, ratings, or suggestions through the application's feedback features, the text and details you provide may be stored and processed to review feedback and improve SelahScroll.</p>
+      <p>If you choose to make a voluntary donation to support SelahScroll, payment processing is handled directly by third-party payment services such as PayPal, Lynk, or BPAY By Barita. SelahScroll does not receive or store your credit card numbers, banking credentials, or payment passwords.</p>
+
+      <h3>D. Technical and Usage Information</h3>
+      <p>When you access SelahScroll, technical information may be processed to operate, protect, and improve the application.</p>
+      <p>Depending on the services and features involved, this may include:</p>
+      <ul>
+        <li>IP address.</li>
+        <li>Browser and device information.</li>
+        <li>Operating system.</li>
+        <li>Pages or features accessed.</li>
+        <li>Basic usage and interaction events.</li>
+        <li>Error reports and diagnostic information.</li>
+        <li>Request timestamps and technical logs.</li>
+      </ul>
+      <p>Some of this information may be processed automatically by hosting, security, analytics, and infrastructure providers.</p>
+
+      <h3>E. Information Stored on Your Device</h3>
+      <p>SelahScroll may use browser storage, local storage, and caching technologies to support:</p>
+      <ul>
+        <li>Offline Bible reading.</li>
+        <li>Application settings and preferences.</li>
+        <li>Locally saved notes and study materials.</li>
+        <li>Bookmarks and highlights.</li>
+        <li>Cached application files and content.</li>
+      </ul>
+      <p>Information stored locally may remain on your device until it is deleted by you, removed by browser settings, or replaced through application updates.</p>
+    </section>
+
+    <section id="how-we-use">
+      <h2>3. How We Use Information</h2>
+      <p>Information may be used for the following purposes:</p>
+      <ul>
+        <li>Providing Bible reading and study functionality.</li>
+        <li>Operating Ask Selah AI and maintaining conversation context.</li>
+        <li>Generating requested audio and text-to-speech playback.</li>
+        <li>Creating and maintaining user accounts.</li>
+        <li>Saving and synchronizing notes and study information when supported.</li>
+        <li>Remembering user preferences and application settings.</li>
+        <li>Maintaining offline functionality.</li>
+        <li>Protecting the application against abuse, excessive requests, and unauthorized access.</li>
+        <li>Diagnosing technical problems and improving performance.</li>
+        <li>Understanding general application usage through analytics.</li>
+        <li>Reviewing user-submitted reviews and suggestions.</li>
+        <li>Responding to privacy requests and user inquiries.</li>
+        <li>Meeting applicable legal obligations.</li>
+      </ul>
+      <p>We aim to process information only for legitimate purposes connected with operating and improving SelahScroll.</p>
+    </section>
+
+    <section id="ai-providers">
+      <h2>4. Ask Selah AI and Third-Party AI Providers</h2>
+      <p>Ask Selah uses artificial intelligence to help users explore Scripture and biblical topics.</p>
+      <p>When you submit a question, the text you provide and relevant conversation context may be transmitted to an external AI provider to generate a response.</p>
+      <p>Depending on the feature and provider availability, this may include Google Gemini or other configured AI services.</p>
+      <p>This means:</p>
+      <ul>
+        <li>Your submitted question may be processed outside SelahScroll's own website infrastructure.</li>
+        <li>Relevant conversation context may be included to help generate a useful response.</li>
+        <li>AI providers may process submitted information under their own privacy policies and service terms.</li>
+        <li>You should avoid submitting passwords, financial information, private identification details, or other highly sensitive personal information.</li>
+        <li>AI responses are generated for the requested study interaction and may not always be accurate.</li>
+      </ul>
+      <p>Please review the applicable provider's privacy documentation before submitting information you would not otherwise share with an external service.</p>
+    </section>
+
+    <section id="audio-providers">
+      <h2>5. Audio and Text-to-Speech Providers</h2>
+      <p>When you request audio playback, the text selected for narration may be transmitted to a configured text-to-speech provider.</p>
+      <p>Depending on availability and the application's configuration, these providers may include Google Gemini or Speechify.</p>
+      <p>The information transmitted may include the text requested for audio generation and technical information required to process the request.</p>
+      <p>Audio requests are processed to provide the feature you selected. Provider-specific processing and retention are governed partly by the relevant provider's own policies.</p>
+    </section>
+
+    <section id="firebase">
+      <h2>6. Firebase, Cloud Storage, and Account Synchronization</h2>
+      <p>SelahScroll may use Google Firebase services for authentication, database storage, and synchronization.</p>
+      <p>If you sign in and use features that support cloud synchronization, relevant account and study information may be stored or processed through Firebase.</p>
+      <p>This may include:</p>
+      <ul>
+        <li>Account identifiers.</li>
+        <li>Saved notes and reflections.</li>
+        <li>Bookmarks and highlights.</li>
+        <li>Application preferences.</li>
+        <li>Other study information supported by synchronization.</li>
+      </ul>
+      <p>Information stored locally on your device and information synchronized to your account are not necessarily the same.</p>
+      <p>If you use SelahScroll without signing in, certain features may remain limited to local device storage.</p>
+      <p>Cloud synchronization requires connectivity and may be affected by provider availability or technical problems.</p>
+    </section>
+
+    <section id="hosting-security">
+      <h2>7. Hosting, Security, GitHub Pages, and Cloudflare</h2>
+      <p>SelahScroll is hosted using GitHub Pages and uses Cloudflare and other infrastructure providers to manage requests, protect application services, and improve performance.</p>
+      <p>When you load the website or use connected features, these providers may process technical information such as IP addresses, request details, browser headers, timestamps, and security-related information.</p>
+      <p>This processing may help:</p>
+      <ul>
+        <li>Deliver static website files and application updates.</li>
+        <li>Protect against malicious or excessive requests.</li>
+        <li>Apply rate limits.</li>
+        <li>Detect suspicious activity.</li>
+        <li>Maintain service availability and performance.</li>
+      </ul>
+      <p>Technical information may be retained by hosting and infrastructure providers according to their applicable policies and configuration.</p>
+    </section>
+
+    <section id="analytics">
+      <h2>8. Analytics and Usage Measurement</h2>
+      <p>SelahScroll may use Google Analytics or similar analytics tools to understand how visitors interact with the application.</p>
+      <p>Analytics information may include:</p>
+      <ul>
+        <li>Pages and features visited.</li>
+        <li>General interaction events.</li>
+        <li>Browser and device information.</li>
+        <li>Approximate geographic information derived from technical data.</li>
+        <li>Usage patterns and performance information.</li>
+      </ul>
+      <p>Analytics helps us understand which features are useful and where improvements may be needed.</p>
+      <p>Analytics providers may use cookies or similar technologies depending on the configuration of the Service.</p>
+      <p>You can review your browser settings and available privacy controls to manage cookies and certain tracking technologies.</p>
+    </section>
+
+    <section id="cookies">
+      <h2>9. Cookies and Similar Technologies</h2>
+      <p>SelahScroll and its service providers may use cookies, local storage, session storage, and caching technologies.</p>
+      <p>These technologies may be used to:</p>
+      <ul>
+        <li>Keep the application functioning.</li>
+        <li>Maintain authentication sessions.</li>
+        <li>Remember preferences (including reading and theme settings).</li>
+        <li>Support offline access.</li>
+        <li>Improve loading performance.</li>
+        <li>Measure application usage.</li>
+        <li>Help protect the Service.</li>
+      </ul>
+      <p>Disabling certain storage or cookie features may affect account access, synchronization, or other application functionality.</p>
+    </section>
+
+    <section id="sharing">
+      <h2>10. How We Share Information</h2>
+      <p>We do not make personal information available to third parties for their independent marketing purposes merely because you use SelahScroll.</p>
+      <p>Information may be shared with or processed by service providers when necessary to operate the Service:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub Pages</td>
+              <td>Website hosting and delivery of static application files</td>
+            </tr>
+            <tr>
+              <td>Cloudflare</td>
+              <td>API request handling, security, rate limiting, and performance</td>
+            </tr>
+            <tr>
+              <td>Google Firebase</td>
+              <td>Authentication, database storage, and cloud synchronization</td>
+            </tr>
+            <tr>
+              <td>Google / Gemini</td>
+              <td>AI-generated study responses and, where configured, audio generation</td>
+            </tr>
+            <tr>
+              <td>Speechify</td>
+              <td>Text-to-speech processing, where configured</td>
+            </tr>
+            <tr>
+              <td>Google Analytics</td>
+              <td>Application usage measurement</td>
+            </tr>
+            <tr>
+              <td>PayPal / Lynk / BPAY By Barita</td>
+              <td>Optional voluntary donations (processed directly by the payment provider)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Providers may process information under their own contractual terms and privacy policies.</p>
+      <p>We may also disclose information where required by law, to respond to valid legal requests, or to protect the rights, security, and integrity of SelahScroll and its users.</p>
+      <p>We do not sell personal information as a business activity.</p>
+    </section>
+
+    <section id="sensitive-info">
+      <h2>11. Sensitive Personal Information</h2>
+      <p>We recognize that information entered into a Bible study application can sometimes reveal religious beliefs, personal reflections, or other sensitive matters.</p>
+      <p>We do not ask users to provide sensitive personal information merely to read the Bible.</p>
+      <p>If you choose to include sensitive information in an AI question, note, or other feature, that information may be processed as described in this policy, including by relevant service providers.</p>
+      <p>Please use discretion when entering personal information into the application.</p>
+    </section>
+
+    <section id="retention">
+      <h2>12. Data Retention</h2>
+      <p>We retain information only for as long as reasonably necessary for the purposes described in this policy, subject to applicable legal requirements.</p>
+      <p>Retention periods may depend on:</p>
+      <ul>
+        <li>Whether you maintain an account.</li>
+        <li>Whether information is stored locally or in the cloud.</li>
+        <li>The type of information involved.</li>
+        <li>Security, operational, and legal requirements.</li>
+        <li>Retention policies of third-party providers.</li>
+      </ul>
+      <p>Locally stored information remains on your device until you clear your browser or site storage for SelahScroll or remove the application data.</p>
+      <p>Cloud-stored information may remain until it is deleted through supported account or application functions, or until a deletion request is completed.</p>
+      <p>Some technical records and provider backups may remain for a limited period after a deletion request where required for security, legal compliance, or normal backup operations.</p>
+    </section>
+
+    <section id="your-rights">
+      <h2>13. Your Privacy Rights</h2>
+      <p>Depending on the laws applicable to you, you may have rights concerning your personal information.</p>
+      <p>These may include the right to:</p>
+      <ul>
+        <li>Request information about whether your personal data is being processed.</li>
+        <li>Request access to personal information held about you.</li>
+        <li>Request correction of inaccurate information.</li>
+        <li>Request deletion where legally applicable.</li>
+        <li>Withdraw consent where processing relies on consent.</li>
+        <li>Object to certain processing where applicable.</li>
+        <li>Raise a complaint about how your information is handled.</li>
+      </ul>
+      <p>You can remove locally stored study data, notes, and cached files at any time by clearing your browser or site data for SelahScroll. For cloud-stored account information or other privacy requests, please contact us through the official SelahScroll contact channels.</p>
+      <p>We may need to verify your identity before responding to a request involving account information. Certain information may need to be retained where the law permits or requires it.</p>
+
+      <h3>Jamaica Data Protection Rights</h3>
+      <p>SelahScroll is operated from Jamaica and recognizes the importance of the Jamaica Data Protection Act, 2020, and applicable regulations.</p>
+      <p>Individuals whose personal data is processed may have rights under Jamaican data protection law, including rights relating to access, information, correction, and the handling of personal data.</p>
+      <p>Further information is available from the Office of the Information Commissioner of Jamaica: <a href="https://oic.gov.jm/" target="_blank" rel="nofollow noopener noreferrer">https://oic.gov.jm/</a></p>
+    </section>
+
+    <section id="international">
+      <h2>14. International Data Processing</h2>
+      <p>Some service providers used by SelahScroll may operate servers or infrastructure outside Jamaica.</p>
+      <p>As a result, information may be processed in other countries depending on the provider and the service being used.</p>
+      <p>Where applicable, we will take reasonable steps to ensure that personal information is handled in accordance with relevant data protection requirements.</p>
+      <p>Third-party providers may have their own international data transfer and security arrangements.</p>
+    </section>
+
+    <section id="security">
+      <h2>15. Information Security</h2>
+      <p>We take reasonable technical and organizational measures intended to protect information processed through SelahScroll.</p>
+      <p>These measures may include:</p>
+      <ul>
+        <li>Secure connections where supported.</li>
+        <li>Authentication controls.</li>
+        <li>Access restrictions.</li>
+        <li>Cloud infrastructure security features.</li>
+        <li>Request limits and abuse prevention.</li>
+        <li>Security updates and maintenance.</li>
+      </ul>
+      <p>However, no website, application, internet transmission, or storage system can be guaranteed to be completely secure.</p>
+      <p>Users should protect their account credentials and avoid sharing private information unnecessarily.</p>
+    </section>
+
+    <section id="children">
+      <h2>16. Children's and Young Users' Privacy</h2>
+      <p>SelahScroll is intended to be used responsibly by people of different ages.</p>
+      <p>Users under the age of 18 should use the Service with appropriate parental or guardian guidance.</p>
+      <p>We do not knowingly seek unnecessary personal information from children.</p>
+      <p>If a parent or guardian believes that a child has provided personal information inappropriately, they may contact us through the official SelahScroll contact channels so the matter can be reviewed.</p>
+    </section>
+
+    <section id="third-party-links">
+      <h2>17. Third-Party Websites and Services</h2>
+      <p>SelahScroll may contain links to external websites or use third-party services.</p>
+      <p>We do not control the privacy practices of independent websites and providers.</p>
+      <p>When you visit an external website or use a third-party service, its own privacy policy and terms may apply.</p>
+      <p>We encourage users to review those policies before providing personal information.</p>
+    </section>
+
+    <section id="changes">
+      <h2>18. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy as SelahScroll develops, adds features, changes providers, or responds to legal requirements.</p>
+      <p>When changes are made, the updated policy will be published on this page with a revised effective date.</p>
+      <p>Where required by applicable law, we will provide additional notice or seek consent for material changes.</p>
+    </section>
+
+    <section id="contact">
+      <h2>19. Contact and Privacy Requests</h2>
+      <p>For questions, concerns, access requests, correction requests, or other privacy-related matters, contact SelahScroll through:</p>
+      <ul>
+        <li>The official SelahScroll Facebook page.</li>
+        <li>The contact options provided within the application.</li>
+      </ul>
+      <p>Please identify the nature of your request and provide enough information for us to respond appropriately. Do not send passwords or unnecessary sensitive information.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Teron Brown / SelahScroll. All rights reserved.</span>
+    <span class="footer-links">
+      <a href="../terms/">Terms and Conditions</a>
+      <a href="../">&larr; Back to SelahScroll</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var saved = null;
+      try { saved = localStorage.getItem("selah-terms-theme"); } catch (e) {}
+
+      function apply(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (btn) btn.textContent = "Dark";
+        } else {
+          root.removeAttribute("data-theme");
+          if (btn) btn.textContent = "Light";
+        }
+      }
+
+      apply(saved === "light" ? "light" : "dark");
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next);
+          try { localStorage.setItem("selah-terms-theme", next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

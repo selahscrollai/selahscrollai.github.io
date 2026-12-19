@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="About SelahScroll — a free, offline-capable Bible study app featuring KJV, WEB, ASV, and BBE translations, timelines, character guides, audio read-aloud, and Ask Selah AI." />
+  <link rel="canonical" href="https://selahscrollai.github.io/about/" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <title>About — SelahScroll</title>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-SX9QNRF77P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --topbar-bg: rgba(9, 9, 11, 0.9);
+      --surface: #121216;
+      --surface-soft: #18181d;
+      --border: #27272e;
+      --border-soft: rgba(39, 39, 46, 0.7);
+      --heading: #ffffff;
+      --text: #f4f4f5;
+      --body: #d4d4d8;
+      --intro: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #38bdf8;
+      --accent-gold: #f5c451;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --topbar-bg: rgba(248, 250, 252, 0.92);
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #e2e8f0;
+      --heading: #0f172a;
+      --text: #18181b;
+      --body: #334155;
+      --intro: #1e293b;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-gold: #b45309;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover,
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .back-link {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 1.06rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meta a,
+    main a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .meta a:hover,
+    main a:hover {
+      text-decoration: underline;
+    }
+
+    .intro p {
+      margin: 0 0 14px;
+      color: var(--intro);
+    }
+
+    section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--body);
+      font-size: 1.05rem;
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      color: var(--body);
+      font-size: 1.05rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .link-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      text-decoration: none;
+    }
+
+    .link-card-title {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .link-card-desc {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 26px 16px 52px;
+      }
+
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .theme-btn,
+      .back-link {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+
+      h2 {
+        font-size: 1.22rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SelahScroll</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch light or dark theme">Light</button>
+        <a class="back-link" href="../">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">About the App</p>
+      <h1>About SelahScroll</h1>
+      <p class="subtitle">Interactive Bible Learning &amp; Discovery</p>
+      <div class="meta">
+        <span><strong>Creator:</strong> Teron Brown</span>
+        <span><strong>Website:</strong> <a href="https://selahscrollai.github.io/">https://selahscrollai.github.io/</a></span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p>SelahScroll is a free, offline-capable Bible reading and study app designed to make exploring Scripture clear, engaging, and accessible on any device.</p>
+      <p>Built as a lightweight Progressive Web App (PWA), it works right in your browser and can be installed directly onto your phone or computer home screen—no app store download required.</p>
+    </div>
+
+    <section id="features">
+      <h2>What You Can Explore</h2>
+      <p>Whether you are reading daily or digging deeper into a passage, SelahScroll brings key study tools together in one place:</p>
+      <ul>
+        <li>All 66 books of the Bible across four translations: <strong>KJV</strong>, <strong>WEB</strong>, <strong>ASV</strong>, and <strong>BBE</strong>.</li>
+        <li>Offline Bible reading and fast, mobile-friendly scrolling.</li>
+        <li>Bible timelines and character profiles to help put people and events in context.</li>
+        <li>Guided reading plans (7-day, 21-day, 30-day, and 90-day journeys).</li>
+        <li><strong>Ask Selah</strong>, an AI-assisted Bible study companion for exploring Scripture questions.</li>
+        <li>Audio read-aloud and text-to-speech playback for listening on the go.</li>
+        <li>Verse highlights, bookmarks, personal notes, and optional cloud synchronization.</li>
+      </ul>
+    </section>
+
+    <section id="free-access">
+      <h2>Free to Read and Explore</h2>
+      <p>SelahScroll is free to use for Bible reading and study. Optional voluntary support helps cover ongoing hosting, audio, and AI service costs so the app can stay accessible and continue improving.</p>
+    </section>
+
+    <section id="who-builds-it">
+      <h2>Who Builds SelahScroll</h2>
+      <p>SelahScroll is independently developed and maintained by <strong>Teron Brown</strong> in Jamaica. If you have feedback, feature ideas, or questions, you can reach out through the Reviews &amp; Suggestions option inside the app or via the official SelahScroll Facebook page.</p>
+    </section>
+
+    <section id="policies">
+      <h2>Policies &amp; Helpful Links</h2>
+      <p>Learn more about how SelahScroll operates and how information is handled:</p>
+      <div class="link-grid">
+        <a class="link-card" href="../terms/">
+          <span class="link-card-title">Terms and Conditions</span>
+          <span class="link-card-desc">Usage rules, AI disclosures, translations, and voluntary support details.</span>
+        </a>
+        <a class="link-card" href="../privacy/">
+          <span class="link-card-title">Privacy Policy</span>
+          <span class="link-card-desc">How local storage, accounts, analytics, and third-party providers are handled.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Teron Brown / SelahScroll. All rights reserved.</span>
+    <span class="footer-links">
+      <a href="../terms/">Terms and Conditions</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../">&larr; Back to SelahScroll</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var saved = null;
+      try { saved = localStorage.getItem("selah-terms-theme"); } catch (e) {}
+
+      function apply(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (btn) btn.textContent = "Dark";
+        } else {
+          root.removeAttribute("data-theme");
+          if (btn) btn.textContent = "Light";
+        }
+      }
+
+      apply(saved === "light" ? "light" : "dark");
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next);
+          try { localStorage.setItem("selah-terms-theme", next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

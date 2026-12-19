@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Terms and Conditions for SelahScroll — Interactive Bible Learning & Discovery." />
+  <link rel="canonical" href="https://selahscrollai.github.io/terms/" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Terms and Conditions — SelahScroll</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --topbar-bg: rgba(9, 9, 11, 0.9);
+      --surface: #121216;
+      --surface-soft: #18181d;
+      --border: #27272e;
+      --border-soft: rgba(39, 39, 46, 0.7);
+      --heading: #ffffff;
+      --text: #f4f4f5;
+      --body: #d4d4d8;
+      --intro: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #38bdf8;
+      --accent-gold: #f5c451;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --topbar-bg: rgba(248, 250, 252, 0.92);
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #e2e8f0;
+      --heading: #0f172a;
+      --text: #18181b;
+      --body: #334155;
+      --intro: #1e293b;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-gold: #b45309;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover,
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .back-link {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .meta a:hover {
+      text-decoration: underline;
+    }
+
+    .intro p {
+      margin: 0 0 14px;
+      color: var(--intro);
+    }
+
+    section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--body);
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      color: var(--body);
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 26px 16px 52px;
+      }
+
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .theme-btn,
+      .back-link {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+
+      h2 {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SelahScroll</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch light or dark theme">Light</button>
+        <a class="back-link" href="../">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Legal &amp; Usage</p>
+      <h1>Terms and Conditions</h1>
+      <p class="subtitle">SelahScroll — Interactive Bible Learning &amp; Discovery</p>
+      <div class="meta">
+        <span><strong>Effective Date:</strong> December 19, 2026</span>
+        <span><strong>Website:</strong> <a href="https://selahscrollai.github.io/">https://selahscrollai.github.io/</a></span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p>Welcome to SelahScroll. These Terms and Conditions ("Terms") govern your access to and use of the SelahScroll website, application, features, and related services (collectively, the "Service").</p>
+      <p>By accessing or using SelahScroll, you agree to these Terms. If you do not agree, please discontinue use of the Service.</p>
+      <p>Please read these Terms carefully.</p>
+    </div>
+
+    <section id="about">
+      <h2>1. About SelahScroll</h2>
+      <p>SelahScroll is an interactive Bible reading and study platform designed to help users explore Scripture through digital reading tools, study resources, and AI-assisted features.</p>
+      <p>Depending on availability, the Service may include:</p>
+      <ul>
+        <li>Bible reading across supported translations, including KJV, WEB, ASV, and BBE.</li>
+        <li>Offline reading and Progressive Web App (PWA) functionality.</li>
+        <li>Bible timelines, character profiles, and guided study materials.</li>
+        <li>Ask Selah, an AI-assisted Bible study feature.</li>
+        <li>Audio read-aloud and text-to-speech functionality.</li>
+        <li>Verse highlights, bookmarks, notes, and study tools.</li>
+        <li>Optional user accounts and cloud synchronization.</li>
+      </ul>
+      <p>Features may be added, modified, suspended, or discontinued as the Service develops.</p>
+    </section>
+
+    <section id="eligibility">
+      <h2>2. Eligibility and User Responsibilities</h2>
+      <p>You may use SelahScroll only if you are legally permitted to do so under the laws applicable to you.</p>
+      <p>If you are under the age of 18, you should use the Service with the permission and guidance of a parent or legal guardian.</p>
+      <p>You agree to:</p>
+      <ul>
+        <li>Provide accurate information when creating an account.</li>
+        <li>Keep your account credentials secure.</li>
+        <li>Use the Service responsibly and lawfully.</li>
+        <li>Avoid interfering with the operation, security, or availability of the Service.</li>
+        <li>Respect the intellectual property rights of SelahScroll and third parties.</li>
+        <li>Ensure that your use of the Service complies with applicable laws.</li>
+      </ul>
+      <p>You are responsible for activity conducted through your account, subject to applicable law.</p>
+    </section>
+
+    <section id="accounts">
+      <h2>3. Accounts and Cloud Synchronization</h2>
+      <p>Certain features may require an account.</p>
+      <p>If you create an account, you understand that:</p>
+      <ul>
+        <li>Account registration may be handled through third-party authentication services.</li>
+        <li>Some information and study data may be stored or synchronized through cloud services.</li>
+        <li>Synchronization may depend on internet connectivity and the availability of third-party providers.</li>
+        <li>Offline changes may not synchronize immediately.</li>
+        <li>Signing out, losing account access, clearing browser storage, or uninstalling the application may affect locally stored information.</li>
+      </ul>
+      <p>You should not rely on SelahScroll as the only place where important personal notes or study materials are stored. Keep your own backups of anything you cannot afford to lose.</p>
+      <p>You must not attempt to access another person's account or data without authorization.</p>
+    </section>
+
+    <section id="bible-content">
+      <h2>4. Bible Content and Translations</h2>
+      <p>SelahScroll provides access to Bible translations and related Scripture content for reading and study.</p>
+      <p>Available translations may include:</p>
+      <ul>
+        <li>King James Version (KJV)</li>
+        <li>World English Bible (WEB)</li>
+        <li>American Standard Version (ASV)</li>
+        <li>Bible in Basic English (BBE)</li>
+      </ul>
+      <p>The rights and distribution conditions for individual translations may vary by edition and jurisdiction. Third-party Scripture content remains subject to its applicable copyright status and terms.</p>
+      <p>SelahScroll does not claim ownership of Scripture texts that belong to the public domain or are otherwise owned by third parties.</p>
+      <p>Translation availability, wording, formatting, and access may change.</p>
+      <p>Although reasonable efforts may be made to maintain accurate Scripture references and text, users should verify important passages against reliable Bible editions and sources.</p>
+    </section>
+
+    <section id="ai-content">
+      <h2>5. Ask Selah AI and AI-Generated Content</h2>
+      <p>Ask Selah is an AI-assisted feature intended to support Bible reading, biblical research, and personal study.</p>
+      <p>You understand and agree that:</p>
+      <ul>
+        <li>AI-generated responses may be inaccurate, incomplete, outdated, or misleading.</li>
+        <li>Responses may misunderstand a question, Scripture reference, historical context, or theological position.</li>
+        <li>AI responses are generated automatically and do not represent a guarantee of biblical, historical, academic, or theological accuracy.</li>
+        <li>Different Christian traditions may interpret certain passages differently.</li>
+        <li>Important claims, quotations, references, and interpretations should be checked against Scripture and reliable sources.</li>
+      </ul>
+      <p>Ask Selah is an informational study tool. It does not replace personal Scripture study, qualified pastoral guidance, professional education, or professional advice where applicable.</p>
+      <p>SelahScroll does not guarantee that every AI response will be available, uninterrupted, or free from errors.</p>
+    </section>
+
+    <section id="audio">
+      <h2>6. Audio and Text-to-Speech Features</h2>
+      <p>SelahScroll may provide audio playback and text-to-speech features through its own systems or third-party providers.</p>
+      <p>Audio availability may depend on:</p>
+      <ul>
+        <li>Internet connectivity.</li>
+        <li>Provider availability.</li>
+        <li>Usage limits and service restrictions.</li>
+        <li>Supported devices, browsers, and voices.</li>
+      </ul>
+      <p>Audio output may contain pronunciation errors or differences from the displayed text.</p>
+      <p>You may not use the audio features to abuse, overload, disrupt, or improperly exploit the Service or its third-party providers.</p>
+    </section>
+
+    <section id="offline">
+      <h2>7. Offline Functionality and Device Storage</h2>
+      <p>SelahScroll may use browser storage, caching, and Progressive Web App technology to support offline access and improve performance.</p>
+      <p>Offline functionality is dependent on your device, browser, available storage, and previously cached content.</p>
+      <p>SelahScroll does not guarantee that every feature will work offline.</p>
+      <p>Clearing browser data, changing devices, uninstalling the application, or using certain browser settings may remove locally stored content.</p>
+      <p>You are responsible for maintaining copies of important information.</p>
+    </section>
+
+    <section id="user-notes">
+      <h2>8. User Notes and Personal Study Materials</h2>
+      <p>SelahScroll may allow you to create notes, bookmarks, highlights, and other personal study materials.</p>
+      <p>You retain your rights to the original content you create, subject to any rights belonging to third parties whose material you include.</p>
+      <p>You are responsible for the content you enter or store through the Service.</p>
+      <p>You agree not to use these features to store or distribute unlawful, abusive, threatening, infringing, or otherwise prohibited material.</p>
+      <p>SelahScroll does not guarantee permanent storage or uninterrupted synchronization of user-created materials. You should maintain your own backups of important content.</p>
+    </section>
+
+    <section id="acceptable-use">
+      <h2>9. Acceptable Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use SelahScroll for unlawful purposes.</li>
+        <li>Attempt to gain unauthorized access to its systems, accounts, databases, or infrastructure.</li>
+        <li>Probe, scan, or test the vulnerability of the Service without authorization.</li>
+        <li>Interfere with or disrupt the Service, its servers, or connected services.</li>
+        <li>Introduce malicious code, harmful scripts, or other damaging material.</li>
+        <li>Circumvent reasonable security, rate limits, or usage restrictions.</li>
+        <li>Scrape, harvest, or systematically collect data in a manner that abuses or disrupts the Service.</li>
+        <li>Use automated requests to overload the application or its providers.</li>
+        <li>Misrepresent SelahScroll or falsely claim to represent its owner.</li>
+        <li>Use SelahScroll's branding to suggest an official partnership, endorsement, or affiliation without permission.</li>
+      </ul>
+      <p>SelahScroll may restrict or suspend access where there is a reasonable basis to believe these Terms have been violated, subject to applicable law.</p>
+    </section>
+
+    <section id="intellectual-property">
+      <h2>10. Intellectual Property and Ownership</h2>
+      <p>Unless otherwise identified, the original SelahScroll application, including its custom source code, software, interface design, branding, logos, graphics, original study materials, and original features, is owned by or licensed to Teron Brown / SelahScroll.</p>
+      <p>&copy; 2026 Teron Brown / SelahScroll. All rights reserved.</p>
+      <p>SelahScroll is proprietary software and is not offered as an open-source project.</p>
+      <p>Except where applicable law or an applicable third-party license permits otherwise, you may not, without prior written permission:</p>
+      <ul>
+        <li>Reproduce or redistribute SelahScroll's original software or materials.</li>
+        <li>Republish or commercially exploit its original content or design.</li>
+        <li>Create or distribute derivative works based on its protected materials.</li>
+        <li>Rebrand or present SelahScroll's original work as your own.</li>
+        <li>Use its name, logo, or branding in a way that implies authorization or affiliation.</li>
+      </ul>
+      <p>Access to the public website does not transfer ownership of its software, design, branding, or other protected materials.</p>
+      <p>Nothing in these Terms removes rights that users may have under applicable law or rights granted by third-party licenses.</p>
+    </section>
+
+    <section id="third-party">
+      <h2>11. Third-Party Services and Links</h2>
+      <p>SelahScroll may rely on or integrate with third-party services, including providers for:</p>
+      <ul>
+        <li>Website hosting and content delivery.</li>
+        <li>Authentication and account management.</li>
+        <li>Database storage and synchronization.</li>
+        <li>AI-generated responses.</li>
+        <li>Audio and text-to-speech.</li>
+        <li>Analytics and application performance.</li>
+      </ul>
+      <p>These services are operated independently and may have their own terms, privacy policies, availability restrictions, and limitations.</p>
+      <p>SelahScroll is not responsible for the independent policies, content, security practices, or availability of third-party services, except where applicable law provides otherwise.</p>
+      <p>Your use of a third-party service may be subject to that provider's own terms.</p>
+    </section>
+
+    <section id="donations">
+      <h2>12. Voluntary Support and Donations</h2>
+      <p>SelahScroll may offer optional ways to support ongoing development, hosting, and maintenance through third-party payment platforms.</p>
+      <p>Any contribution or donation is entirely voluntary, non-refundable except where required by applicable law, and does not grant ownership rights, special guarantees, or guaranteed uptime.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>13. Privacy and Data</h2>
+      <p>Your use of SelahScroll may involve the processing of information needed to operate the application and its features.</p>
+      <p>The handling of personal information is described in the separate Privacy Policy.</p>
+      <p>The Privacy Policy should be read together with these Terms. If you have questions about how information is collected, used, stored, or shared, please consult that policy or contact SelahScroll through its official contact channels.</p>
+      <p>These Terms do not replace the Privacy Policy.</p>
+    </section>
+
+    <section id="availability">
+      <h2>14. Availability, Updates, and Changes</h2>
+      <p>SelahScroll is provided on an evolving basis.</p>
+      <p>We may update, improve, modify, temporarily suspend, or discontinue features to maintain, secure, or develop the Service.</p>
+      <p>We do not guarantee that:</p>
+      <ul>
+        <li>The Service will always be available.</li>
+        <li>Every feature will work on every device or browser.</li>
+        <li>Offline access will always be possible.</li>
+        <li>Synchronization will always be immediate.</li>
+        <li>Third-party services will remain available.</li>
+        <li>The Service will always be free of errors or interruptions.</li>
+      </ul>
+      <p>We may release updates that change the way certain features operate.</p>
+    </section>
+
+    <section id="warranties">
+      <h2>15. Disclaimer of Warranties</h2>
+      <p>To the fullest extent permitted by applicable law, SelahScroll is provided on an "as is" and "as available" basis.</p>
+      <p>We make no guarantees that the Service will be uninterrupted, completely secure, error-free, or suitable for every user's particular needs.</p>
+      <p>We do not guarantee the accuracy or completeness of AI-generated content, audio output, study materials, or third-party information.</p>
+      <p>Nothing in these Terms excludes a warranty, guarantee, or consumer right that cannot legally be excluded under applicable law.</p>
+    </section>
+
+    <section id="liability">
+      <h2>16. Limitation of Liability</h2>
+      <p>To the fullest extent permitted by applicable law, SelahScroll and its owner will not be liable for indirect, incidental, special, exemplary, or consequential losses arising from or connected with the use of, or inability to use, the Service.</p>
+      <p>This includes, where legally permitted, loss of data, loss of access, interruption of service, or reliance on inaccurate AI-generated information.</p>
+      <p>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by law, including liability that cannot legally be excluded.</p>
+    </section>
+
+    <section id="termination">
+      <h2>17. Suspension and Termination</h2>
+      <p>You may stop using SelahScroll at any time.</p>
+      <p>SelahScroll may suspend, restrict, or terminate access to all or part of the Service where reasonably necessary for security, maintenance, legal compliance, protection of users, or enforcement of these Terms.</p>
+      <p>Where appropriate and legally required, reasonable notice may be provided.</p>
+      <p>Termination of access does not automatically guarantee the deletion of information held by third-party providers. Information handling and deletion are subject to the Privacy Policy and applicable law.</p>
+    </section>
+
+    <section id="changes">
+      <h2>18. Changes to These Terms</h2>
+      <p>These Terms may be updated from time to time to reflect changes to SelahScroll, its features, applicable requirements, or operating practices.</p>
+      <p>The revised version will be published on this page with an updated effective date.</p>
+      <p>Your continued use of SelahScroll after revised Terms become effective indicates acceptance of the updated Terms where such acceptance is legally valid. If you do not agree with the revised Terms, you should stop using the Service.</p>
+    </section>
+
+    <section id="governing-law">
+      <h2>19. Governing Law</h2>
+      <p>These Terms are intended to be interpreted in accordance with the laws of Jamaica, subject to any mandatory consumer protection laws or other legal rights that apply in the country or jurisdiction where a user resides.</p>
+      <p>Any dispute will be handled by the courts or other appropriate legal bodies with jurisdiction, subject to applicable law.</p>
+    </section>
+
+    <section id="severability">
+      <h2>20. Severability</h2>
+      <p>If any provision of these Terms is found to be unlawful, invalid, or unenforceable, that provision will be limited or removed only to the extent necessary.</p>
+      <p>The remaining provisions will continue to apply to the extent permitted by law.</p>
+    </section>
+
+    <section id="entire-agreement">
+      <h2>21. Entire Agreement</h2>
+      <p>These Terms, together with the SelahScroll Privacy Policy and any additional terms presented for specific features, form the agreement governing your use of the Service.</p>
+      <p>If additional terms apply to a particular feature, those terms will apply alongside these Terms.</p>
+    </section>
+
+    <section id="contact">
+      <h2>22. Contact</h2>
+      <p>For questions about these Terms, licensing, permissions, technical issues, or other concerns, contact SelahScroll through:</p>
+      <ul>
+        <li>The official SelahScroll Facebook page.</li>
+        <li>The contact options provided within the application.</li>
+      </ul>
+      <p>Please include enough information for your inquiry to be understood and addressed.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Teron Brown / SelahScroll. All rights reserved.</span>
+    <a href="../">&larr; Back to SelahScroll</a>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var saved = null;
+      try { saved = localStorage.getItem("selah-terms-theme"); } catch (e) {}
+
+      function apply(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          if (btn) btn.textContent = "Dark";
+        } else {
+          root.removeAttribute("data-theme");
+          if (btn) btn.textContent = "Light";
+        }
+      }
+
+      apply(saved === "light" ? "light" : "dark");
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next);
+          try { localStorage.setItem("selah-terms-theme", next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

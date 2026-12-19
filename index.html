@@ -7,15 +7,31 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-  <script>
+<script>
   document.addEventListener("click", function (e) {
     try {
-      var el = e.target.closest("button, a");
+      var el = e.target.closest("button, a, [role='button']");
       if (!el || typeof window.gtag !== "function") return;
-      var label = (el.getAttribute("aria-label") || el.getAttribute("title") || el.innerText || "")
-        .trim().replace(/\s+/g, " ").slice(0, 60);
-      if (!label) return;
-      window.gtag("event", "button_click", { button_name: label });
+
+      var raw =
+        el.getAttribute("data-track") ||
+        el.getAttribute("aria-label") ||
+        el.getAttribute("title") ||
+        el.innerText ||
+        (el.id ? el.id.replace(/[-_]+/g, " ") : "");
+
+      var label = String(raw)
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 60);
+
+      if (!label) label = "unlabeled button";
+
+      var idPart = el.id ? " (" + el.id + ")" : "";
+
+      window.gtag("event", "button_click", {
+        button_name: (label + idPart).slice(0, 80)
+      });
     } catch (err) {}
   }, { passive: true });
 </script>

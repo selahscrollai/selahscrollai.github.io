@@ -3522,25 +3522,16 @@ async function nativeDeviceShare(title, text, url) {
     fallbackCopy(fullText);
   }
 }
-
-function shareBook(bookId) {
-  const b = BIBLE_BOOKS.find(x => x.id === bookId);
-  if (!b) return;
+function shareVotd() {
+  const v = window.__lastGlobalVotd || readCachedGlobalVotd();
+  if (!v || !v.text || !v.reference) {
+    showToast("Verse of the Day is still loading.");
+    return;
+  }
   const url = getAppShareUrl();
   nativeDeviceShare(
-    `${b.name} (${b.keyVerseRef}) — SelahScroll`,
-    `${b.keyVerseRef}: "${b.keyVerseText}" — ${b.hook}`,
-    url
-  );
-}
-
-function shareVotd(bookId) {
-  const b = BIBLE_BOOKS.find(x => x.id === bookId);
-  if (!b) return;
-  const url = getAppShareUrl();
-  nativeDeviceShare(
-    `Verse of the Day: ${b.keyVerseRef} — SelahScroll`,
-    `✨ Verse of the Day — ${b.keyVerseRef}: "${b.keyVerseText}"`,
+    `Verse of the Day: ${v.reference} — SelahScroll`,
+    `✨ Verse of the Day — ${v.reference}: "${String(v.text).trim()}"`,
     url
   );
 }
@@ -5877,71 +5868,185 @@ function recordDailyStreakActivity(nowDate = new Date()) {
   if (typeof updateProgressUI === "function") updateProgressUI();
   return true;
 }
+const GLOBAL_VOTD_CACHE_KEY = "selahscroll_global_votd_v1";
+let globalVotdRefreshTimer = null;
 
-function getOrRotateVotd(nowDate = new Date()) {
-  const KEY = "selahscroll_votd_v1";
-  const todayKey = getLocalDateKey(nowDate);
-  let data = { bookId: null, dateKey: "", seenIds: [] };
-
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) data = JSON.parse(raw);
-  } catch (e) {}
-
-  if (!data.bookId || data.dateKey !== todayKey) {
-    let seen = Array.isArray(data.seenIds) ? data.seenIds : [];
-    let pool = BIBLE_BOOKS.filter(b => !seen.includes(b.id));
-    if (pool.length === 0) {
-      seen = [];
-      pool = [...BIBLE_BOOKS];
-    }
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    seen.push(pick.id);
-    data = { bookId: pick.id, dateKey: todayKey, seenIds: seen };
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
-  }
-
-  const nextMidnight = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1, 0, 0, 0, 0);
-  const remainingMs = Math.max(0, nextMidnight.getTime() - nowDate.getTime());
+function getJamaicaMidnightCountdown(nowMs = Date.now()) {
+  const JM_OFFSET_MS = -5 * 3600000;
+  const jmNow = new Date(nowMs + JM_OFFSET_MS);
+  const nextJmMidnightUtc = Date.UTC(
+    jmNow.getUTCFullYear(),
+    jmNow.getUTCMonth(),
+    jmNow.getUTCDate() + 1,
+    5, 0, 0, 0
+  );
+  const remainingMs = Math.max(0, nextJmMidnightUtc - nowMs);
   const hrs = Math.floor(remainingMs / 3600000);
   const mins = Math.floor((remainingMs % 3600000) / 60000);
-  return {
-    book: BIBLE_BOOKS.find(b => b.id === data.bookId) || BIBLE_BOOKS[0],
-    countdown: `${hrs}h ${mins}m`,
-    seenCount: (data.seenIds || []).length
-  };
+  return { countdown: `${hrs}h ${mins}m`, remainingMs };
+}
+
+function getJamaicaDateKey(nowMs = Date.now()) {
+  const jm = new Date(nowMs - 5 * 3600000);
+  return `${jm.getUTCFullYear()}-${String(jm.getUTCMonth() + 1).padStart(2, "0")}-${String(jm.getUTCDate()).padStart(2, "0")}`;
+}
+
+function isValidGlobalVotd(data) {
+  return Boolean(
+    data &&
+    typeof data.dateKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.dateKey) &&
+    Number(data.bookId) >= 1 && Number(data.bookId) <= 66 &&
+    Number(data.chapter) >= 1 &&
+    Number(data.verse) >= 1 &&
+    typeof data.reference === "string" && data.reference.trim().length > 0 &&
+    typeof data.text === "string" && data.text.trim().length > 0
+  );
+}
+
+function readCachedGlobalVotd() {
+  try {
+    const raw = localStorage.getItem(GLOBAL_VOTD_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return isValidGlobalVotd(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function fetchGlobalVotd() {
+  const todayKey = getJamaicaDateKey();
+  try {
+    const res = await fetch(`./votd.json?t=${Date.now()}`, { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (isValidGlobalVotd(data)) {
+        window.__lastGlobalVotd = data;
+        try { localStorage.setItem(GLOBAL_VOTD_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+        return { data, isToday: data.dateKey === todayKey, offline: false };
+      }
+    }
+  } catch (e) {}
+
+  const cached = readCachedGlobalVotd();
+  if (cached) {
+    window.__lastGlobalVotd = cached;
+    return { data: cached, isToday: cached.dateKey === todayKey, offline: true };
+  }
+  return { data: null, isToday: false, offline: true };
+}
+
+function openVotdInReader(bookId, chapter, verse) {
+  closeVotdModal();
+  openStudyDrawer(Number(bookId), "reader");
+  setTimeout(() => {
+    if (typeof loadChapter === "function") {
+      loadChapter(Number(bookId), Number(chapter), Number(verse) || null);
+    }
+  }, 80);
+}
+
+function scheduleJamaicaMidnightRefresh() {
+  if (globalVotdRefreshTimer) clearTimeout(globalVotdRefreshTimer);
+  const { remainingMs } = getJamaicaMidnightCountdown();
+  globalVotdRefreshTimer = setTimeout(async () => {
+    await refreshGlobalVotdAndUi();
+    scheduleJamaicaMidnightRefresh();
+  }, remainingMs + 5000);
+}
+
+async function refreshGlobalVotdAndUi() {
+  const result = await fetchGlobalVotd();
+  const modal = document.getElementById("votd-modal");
+  if (modal && !modal.classList.contains("hidden")) {
+    renderVotdModalContent(result);
+  }
+  return result;
+}
+
+function renderVotdModalContent(result) {
+  const body = document.getElementById("votd-body");
+  if (!body) return;
+  const todayKey = getJamaicaDateKey();
+  const v = result?.data || window.__lastGlobalVotd || readCachedGlobalVotd();
+  const { countdown } = getJamaicaMidnightCountdown();
+
+  if (!v) {
+    body.innerHTML = `
+      <div class="rounded-2xl bg-zinc-950 border border-white/10 p-5 text-center space-y-3">
+        <div class="text-sm font-bold text-white">Today's Verse of the Day isn't available yet</div>
+        <p class="text-xs text-zinc-400 leading-relaxed">Check your internet connection or try again once today's global verse is published.</p>
+        <button id="votd-retry-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Retry</button>
+      </div>
+    `;
+    document.getElementById("votd-retry-btn")?.addEventListener("click", () => refreshGlobalVotdAndUi());
+    return;
+  }
+
+  const book = BIBLE_BOOKS.find(b => b.id === Number(v.bookId)) || BIBLE_BOOKS[0];
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const ref = v.reference.trim();
+  const text = v.text.trim();
+  const isToday = v.dateKey === todayKey;
+  const prayer = v.prayer || `Lord, anchor my heart in ${ref} today. Help me live out Your Word with faith, humility, and peace. Amen.`;
+  const translation = v.translation ? ` (${esc(String(v.translation).toUpperCase())})` : "";
+  const statusLabel = isToday
+    ? `Global Verse • ${esc(v.dateKey)}`
+    : `Previous Verse • ${esc(v.dateKey)}`;
+
+  body.innerHTML = `
+    <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+      <span>${statusLabel}</span>
+      <span class="text-amber-300 font-semibold">${isToday ? `Next verse in ${countdown}` : "Awaiting today's verse"}</span>
+    </div>
+    <div class="rounded-2xl bg-zinc-950 border border-white/10 p-4 space-y-2">
+      <div class="text-xs font-bold text-amber-300">${esc(ref)}${translation}</div>
+      <p class="text-base text-white leading-relaxed">“${esc(text)}”</p>
+    </div>
+    ${book?.summary ? `<p class="text-xs text-zinc-300 leading-relaxed">${esc(book.summary)}</p>` : ""}
+    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 p-3 space-y-1">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">🙏 Today's Guided Prayer</div>
+      <p class="text-sm text-emerald-100/90 leading-relaxed">${esc(prayer)}</p>
+    </div>
+    <div class="flex gap-2 pt-1">
+      <button id="votd-open-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Open ${esc(ref)} →</button>
+      <button id="votd-share-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition">Share</button>
+      <button id="votd-copy-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Copy</button>
+    </div>
+  `;
+
+  document.getElementById("votd-open-btn")?.addEventListener("click", () => {
+    openVotdInReader(v.bookId, v.chapter, v.verse);
+  });
+  document.getElementById("votd-share-btn")?.addEventListener("click", () => shareVotd());
+  document.getElementById("votd-copy-btn")?.addEventListener("click", () => {
+    copyText(`${ref}: ${text}`, "Verse Copied!");
+  });
 }
 
 function openVotdModal() {
   closeAllOverlays("votd-modal");
-  const { book, countdown, seenCount } = getOrRotateVotd();
-  const prayer = `Lord, anchor my heart in ${book.keyVerseRef} today. Teach me to walk in the truth of ${book.name}: "${book.takeaways[0]}" Amen.`;
-  document.getElementById("votd-body").innerHTML = `
-    <div class="flex items-center justify-between text-[11px] text-zinc-400">
-      <span>Book ${seenCount} of 66 in your rotation</span>
-      <span class="text-amber-300 font-semibold">Next verse in ${countdown}</span>
-    </div>
-    <div class="rounded-2xl bg-zinc-950 border border-white/10 p-4 space-y-2">
-      <div class="text-xs font-bold text-amber-300">${book.keyVerseRef} • ${book.name}</div>
-      <p class="text-base text-white leading-relaxed">“${book.keyVerseText}”</p>
-    </div>
-    <p class="text-xs text-zinc-300 leading-relaxed">${book.summary}</p>
-    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 p-3 space-y-1">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">🙏 Today's Guided Prayer</div>
-      <p class="text-sm text-emerald-100/90 leading-relaxed">${prayer}</p>
-    </div>
-    <div class="flex gap-2 pt-1">
-      <button type="button" onclick="closeVotdModal(); jumpToBook(${book.id})" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Open ${book.name} Reel →</button>
-      <button type="button" onclick="shareVotd(${book.id})" class="px-3.5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition">Share</button>
-      <button type="button" onclick="copyText('${book.keyVerseRef}: ${book.keyVerseText.replace(/'/g, "\'")}', 'Verse Copied!')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Copy</button>
-    </div>
-  `;
+  const cached = window.__lastGlobalVotd || readCachedGlobalVotd();
+  renderVotdModalContent({ data: cached, isToday: Boolean(cached && cached.dateKey === getJamaicaDateKey()) });
   document.getElementById("votd-modal").classList.remove("hidden");
+  refreshGlobalVotdAndUi();
+  scheduleJamaicaMidnightRefresh();
 }
 
 function closeVotdModal() {
   document.getElementById("votd-modal").classList.add("hidden");
 }
+
+scheduleJamaicaMidnightRefresh();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    refreshGlobalVotdAndUi();
+    scheduleJamaicaMidnightRefresh();
+  }
+});
+window.addEventListener("online", () => {
+  refreshGlobalVotdAndUi();
+});
 
 // ==================== GENTLE BREATH CHIME FALLBACK FOR SELAH ====================
 function playBreathChime(phase) {

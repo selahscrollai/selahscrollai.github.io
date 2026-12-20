@@ -129,7 +129,21 @@ async function cacheFirst(event, req, cacheName) {
   }
   return res;
 }
-
+async function networkFirst(event, req, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(req, { cache: "no-cache" });
+    if (canStore(res, false)) {
+      const copy = res.clone();
+      try { event.waitUntil(cache.put(req, copy).catch(() => {})); } catch (err) {}
+    }
+    return res;
+  } catch (err) {
+    const cached = await cache.match(req, { ignoreSearch: true });
+    if (cached) return cached;
+    throw err;
+  }
+}
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -147,7 +161,10 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(cacheFirst(e, req, APP_CACHE));
     return;
   }
-
+  if (url.origin === self.location.origin && (req.mode === "navigate" || /\.html$/i.test(url.pathname))) {
+    e.respondWith(networkFirst(e, req, APP_CACHE));
+    return;
+  }
   if (url.origin === self.location.origin || STATIC_HOSTS.has(url.hostname)) {
     e.respondWith(staleWhileRevalidate(e, req, APP_CACHE, STATIC_HOSTS.has(url.hostname)));
   }

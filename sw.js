@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v43";
+const APP_CACHE = "selah-app-v44";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -159,6 +159,10 @@ self.addEventListener("fetch", (e) => {
 
   if (url.origin === self.location.origin && /\.(?:png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname)) {
     e.respondWith(cacheFirst(e, req, APP_CACHE));
+    return;
+  }
+    if (url.origin === self.location.origin && url.pathname.endsWith("/votd.json")) {
+    e.respondWith(networkFirst(e, req, APP_CACHE));
     return;
   }
   if (url.origin === self.location.origin && (req.mode === "navigate" || /\.html$/i.test(url.pathname))) {

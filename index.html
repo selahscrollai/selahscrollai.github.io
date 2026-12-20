@@ -10304,7 +10304,7 @@ async function startSelahFirebase() {
         try {
           const snap = await getDoc(doc(db, "appConfig", "announcement"));
           if (snap && snap.exists() && typeof window.showSelahBroadcast === "function") {
-            window.showSelahBroadcast(snap.data());
+            setTimeout(() => window.showSelahBroadcast(snap.data()), 5000);
           }
         } catch (err) {}
       })();

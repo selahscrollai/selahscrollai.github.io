@@ -1,0 +1,58 @@
+name: Daily Global Verse of the Day
+
+on:
+  schedule:
+    # 05:00 UTC = 12:00 AM America/Jamaica (fixed UTC-5, no DST)
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force a new verse even if today's already exists"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+# Prevent simultaneous runs from creating conflicting selections
+concurrency:
+  group: daily-votd-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-votd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate Global Verse of the Day
+        env:
+          VOTD_TRANSLATION: "kjv"
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python3 scripts/generate_votd.py --force
+          else
+            python3 scripts/generate_votd.py
+          fi
+
+      - name: Commit votd.json and votd-history.json
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard votd.json votd-history.json)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add votd.json votd-history.json
+          git commit -m "chore(votd): publish daily verse ($(date -u -d '5 hours ago' +%Y-%m-%d))"
+          git push

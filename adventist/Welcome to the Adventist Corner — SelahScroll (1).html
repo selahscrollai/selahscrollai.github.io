@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SX9QNRF77P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SX9QNRF77P');
+  </script>
+  <script>
+    document.addEventListener("click", function (e) {
+      try {
+        var el = e.target.closest("button, a, [role='button']");
+        if (!el || typeof window.gtag !== "function") return;
+        var raw =
+          el.getAttribute("data-track") ||
+          el.getAttribute("aria-label") ||
+          el.getAttribute("title") ||
+          el.innerText ||
+          (el.id ? el.id.replace(/[-_]+/g, " ") : "");
+        var label = String(raw).replace(/\s+/g, " ").trim().slice(0, 60) || "unlabeled button";
+        var idPart = el.id ? " (" + el.id + ")" : "";
+        window.gtag("event", "button_click", {
+          button_name: (label + idPart).slice(0, 80),
+          page_section: "adventist_corner"
+        });
+      } catch (err) {}
+    }, { passive: true });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Welcome to the Adventist Corner on SelahScroll — a calm, interactive guide to Seventh-day Adventist beliefs, pioneers, church history, NEWSTART health laws, plant-based living, and encouragement for new believers." />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Adventist Corner" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <title>Welcome to the Adventist Corner — SelahScroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("selahscroll_state_v2");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.theme === "light") {
+            document.documentElement.classList.add("light-mode");
+          }
+        }
+      } catch (e) {}
+    })();
+
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #191920;
+      --surface-hover: #202029;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(251, 191, 36, 0.38);
+      --text: #fafafa;
+      --text-soft: #d4d4d8;
+      --muted: #9a9aa6;
+      --accent: #fbbf24;
+      --accent-strong: #f59e0b;
+      --accent-soft: rgba(251, 191, 36, 0.12);
+      --accent-ink: #09090b;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --header-bg: rgba(9, 9, 11, 0.88);
+      --backdrop: rgba(0, 0, 0, 0.72);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --serif: "Lora", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.light-mode {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-2: #f8f7f4;
+      --surface-hover: #f1efe9;
+      --border: rgba(24, 24, 27, 0.10);
+      --border-hover: rgba(180, 83, 9, 0.42);
+      --text: #18181b;
+      --text-soft: #3f3f46;
+      --muted: #666670;
+      --accent: #c27803;
+      --accent-strong: #9a5f02;
+      --accent-soft: rgba(194, 120, 3, 0.10);
+      --accent-ink: #ffffff;
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.10);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --header-bg: rgba(245, 244, 240, 0.90);
+      --backdrop: rgba(24, 24, 27, 0.50);
+      --shadow: 0 10px 28px rgba(24, 24, 27, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    a { color: inherit; }
+
+    /* UNIFIED STICKY CHROME (Zero overlap on any screen) */
+    .app-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .icon-pill:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+    .icon-pill.square { width: 36px; padding: 0; font-size: 16px; }
+    .topbar-title {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-title span { color: var(--accent); }
+
+    /* TAB BAR */
+    .tabbar-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabbar-wrap::-webkit-scrollbar { display: none; }
+    .tabbar {
+      display: flex;
+      gap: 6px;
+      width: max-content;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* MAIN SHELL */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+    .view {
+      display: none;
+      animation: viewIn 0.24s ease;
+    }
+    .view.active { display: block; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SHARED TYPOGRAPHY */
+    .view-header {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .view-header h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 5vw, 33px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .view-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 660px;
+    }
+
+    /* WELCOME HERO */
+    .welcome-card {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.14), transparent 46%),
+        radial-gradient(circle at 6% 94%, rgba(52, 211, 153, 0.10), transparent 44%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .welcome-card h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(29px, 6.4vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .welcome-card h1 span { color: var(--accent); }
+    .welcome-lead {
+      margin: 0 auto 22px;
+      max-width: 580px;
+      color: var(--text-soft);
+      font-size: 16.5px;
+      line-height: 1.62;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+    .btn-sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+
+    /* MEANING CARDS (2-up, neat & equal height) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.28;
+    }
+    .info-card p {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      color: var(--text-soft);
+      flex: 1;
+    }
+    .verse-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* EXPLORE PORTAL TILES ON WELCOME */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 26px 0 12px;
+    }
+    .portal-card {
+      text-align: left;
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s, transform 0.16s, background 0.2s;
+    }
+    .portal-card:hover { border-color: var(--border-hover); background: var(--surface-hover); transform: translateY(-2px); }
+    .portal-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .portal-title { font-size: 16.5px; font-weight: 700; }
+    .portal-desc { font-size: 14.5px; color: var(--muted); line-height: 1.48; flex: 1; }
+    .portal-cta { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+
+    /* ACCORDION */
+    .faq-stack { display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: var(--border-hover); }
+    .faq-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .faq-icon {
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-body {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 15px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-body { display: block; }
+
+    /* TOOLBAR (Beliefs) */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill-filter {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+    .pill-filter.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    /* CLICKABLE BELIEF CARDS */
+    .belief-card {
+      text-align: left;
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.16s, background 0.2s;
+    }
+    .belief-card:hover { border-color: var(--border-hover); background: var(--surface-hover); transform: translateY(-2px); }
+    .belief-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .belief-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .belief-title { font-size: 16px; font-weight: 700; line-height: 1.28; }
+    .belief-desc { font-size: 14.5px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .belief-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* PIONEER CARDS */
+    .pioneer-card {
+      text-align: left;
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.16s, background 0.2s;
+    }
+    .pioneer-card:hover { border-color: var(--border-hover); background: var(--surface-hover); transform: translateY(-2px); }
+    .pioneer-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .monogram {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 16px;
+      color: #09090b;
+      flex-shrink: 0;
+    }
+    .pioneer-name { font-size: 16.5px; font-weight: 700; line-height: 1.24; }
+    .pioneer-years { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .pioneer-role { font-size: 14.5px; color: var(--muted); flex: 1; line-height: 1.48; }
+    .pioneer-link { font-size: 12px; font-weight: 600; color: var(--accent); }
+
+    /* TIMELINE */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .timeline-layout { grid-template-columns: 1fr; }
+    }
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 720px) {
+      .timeline-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .timeline-rail::-webkit-scrollbar { display: none; }
+    }
+    .era-item {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+    .era-item:hover { border-color: var(--border-hover); }
+    .era-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .era-year { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .era-label { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; }
+
+    .timeline-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+    }
+    .timeline-detail h3 {
+      margin: 8px 0 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .timeline-detail p {
+      margin: 0 0 16px;
+      color: var(--text-soft);
+      font-size: 14.5px;
+    }
+    .callout {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+    .detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* HEALTH: NEWSTART (Zero overlapping corner dots) */
+    .tracker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tracker-info { flex: 1; min-width: 220px; }
+    .tracker-info h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 700; }
+    .tracker-info p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.28s ease;
+    }
+    .tracker-count {
+      text-align: center;
+      min-width: 68px;
+    }
+    .tracker-count strong { display: block; font-size: 24px; line-height: 1.1; color: var(--green); }
+    .tracker-count span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .ns-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hint-chip {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .ns-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ns-color, var(--accent));
+      border-radius: var(--radius);
+      padding: 15px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.18s, box-shadow 0.2s;
+    }
+    .ns-card:hover {
+      border-color: var(--ns-color, var(--border-hover));
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .ns-card.done {
+      border-color: var(--green);
+      border-top-color: var(--green);
+      background: var(--green-soft);
+    }
+    .ns-law-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .ns-card.done .ns-law-num { color: var(--green); }
+    .ns-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .ns-title { font-size: 16.5px; font-weight: 700; margin-bottom: 3px; }
+    .ns-sub { font-size: 14px; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .ns-action {
+      width: 100%;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: auto;
+      transition: all 0.16s;
+    }
+    .ns-card:hover .ns-action {
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
+    }
+    .ns-card.done .ns-action {
+      background: var(--green);
+      border-color: var(--green);
+      color: #09090b;
+    }
+    .welcome-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--green), transparent);
+      opacity: 0.85;
+    }
+    .pioneer-card, .portal-card, .belief-card {
+      transition: border-color 0.2s, transform 0.18s, background 0.2s, box-shadow 0.2s;
+    }
+    .pioneer-card:hover, .portal-card:hover, .belief-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .plant-panel {
+      margin-top: 18px;
+      background:
+        radial-gradient(circle at 95% 15%, rgba(52, 211, 153, 0.12), transparent 45%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .plant-panel h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; }
+    .plant-panel > p { margin: 0 0 14px; font-size: 14px; color: var(--text-soft); }
+    .swap-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    .swap-box strong { display: block; color: var(--green); margin-bottom: 3px; font-size: 13px; }
+    .teaser-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .badge-soon {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #09090b;
+      white-space: nowrap;
+    }
+
+    /* NEW BELIEVERS + QUIZ */
+    .quote-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .quote-card p { margin: 0 0 6px; font-family: var(--serif); font-size: 15.5px; line-height: 1.55; }
+    .quote-card span { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+    .check-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .check-row.done { border-color: var(--green); color: var(--muted); text-decoration: line-through; }
+    .check-row input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--green); flex-shrink: 0; }
+
+    .quiz-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .quiz-question {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      line-height: 1.35;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 15px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--border-hover); }
+    .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--text-soft);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+      animation: viewIn 0.2s ease;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 {
+      margin: 0 0 3px;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.24;
+    }
+    .modal-sub { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body p { margin: 0 0 12px; font-size: 14.5px; color: var(--text-soft); }
+    .modal-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 8px 0;
+    }
+
+    /* === LIVING WELCOME HERO ANIMATIONS === */
+    .welcome-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 28px 22px 24px;
+    }
+    .hero-aurora {
+      position: absolute;
+      inset: -40%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(251, 191, 36, 0.20), transparent 36%),
+        radial-gradient(circle at 78% 24%, rgba(52, 211, 153, 0.16), transparent 34%),
+        radial-gradient(circle at 52% 84%, rgba(56, 189, 248, 0.11), transparent 38%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      filter: blur(18px);
+    }
+    html.light-mode .hero-aurora {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(217, 119, 6, 0.16), transparent 38%),
+        radial-gradient(circle at 78% 24%, rgba(5, 150, 105, 0.14), transparent 36%),
+        radial-gradient(circle at 52% 84%, rgba(2, 132, 199, 0.08), transparent 40%);
+    }
+    @keyframes auroraDrift {
+      0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+      50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(1.02); }
+    }
+    .hero-spark {
+      position: absolute;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      animation: sparkTwinkle 6s ease-in-out infinite;
+    }
+    .hero-spark.s1 { width: 5px; height: 5px; top: 18%; left: 12%; animation-delay: 0s; }
+    .hero-spark.s2 { width: 4px; height: 4px; top: 24%; right: 14%; animation-delay: 1.6s; background: var(--green); }
+    .hero-spark.s3 { width: 6px; height: 6px; bottom: 22%; left: 18%; animation-delay: 3.1s; background: var(--green); }
+    .hero-spark.s4 { width: 4px; height: 4px; bottom: 18%; right: 20%; animation-delay: 4.3s; }
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0; transform: translateY(6px) scale(0.7); }
+      50%      { opacity: 0.65; transform: translateY(-6px) scale(1.15); }
+    }
+    .hero-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(52, 211, 153, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 10px 28px rgba(251, 191, 36, 0.16);
+      animation: emblemFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes emblemFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+    .hero-shimmer {
+      background: linear-gradient(110deg, var(--accent) 0%, #fde68a 42%, var(--accent) 62%, var(--green) 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: textShimmer 7s ease-in-out infinite;
+    }
+    html.light-mode .hero-shimmer {
+      background: linear-gradient(110deg, #b45309 0%, #d97706 42%, #b45309 62%, #059669 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-enter.d1 { animation-delay: 0.06s; }
+    .hero-enter.d2 { animation-delay: 0.16s; }
+    .hero-enter.d3 { animation-delay: 0.28s; }
+    .hero-enter.d4 { animation-delay: 0.40s; }
+    .hero-enter.d5 { animation-delay: 0.52s; }
+    @keyframes heroRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-glow {
+      position: relative;
+      box-shadow: 0 6px 22px rgba(251, 191, 36, 0.28);
+      animation: gentlePulse 3.4s ease-in-out infinite;
+    }
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(251, 191, 36, 0.24); }
+      50%      { box-shadow: 0 8px 28px rgba(251, 191, 36, 0.44); }
+    }
+    .hero-welcome-note {
+      margin: 16px auto 0;
+      padding: 10px 16px;
+      max-width: 560px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.5;
+      font-style: italic;
+      font-family: var(--serif);
+      color: var(--text-soft);
+    }
+    .hero-welcome-note strong {
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--accent);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-aurora, .hero-spark, .hero-emblem, .hero-shimmer, .btn-glow, .hero-enter, .welcome-card::before {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* === VIBRANT SECTION Polish & USABILITY PASS === */
+    .view-banner {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 18px;
+      margin-bottom: 18px;
+      background: var(--banner-bg, var(--surface));
+      box-shadow: var(--shadow);
+    }
+    .view-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--banner-accent, linear-gradient(90deg, var(--accent), var(--green)));
+    }
+    .view-banner h2 {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .view-banner p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 15.5px;
+      max-width: 660px;
+    }
+
+    #view-beliefs .view-banner {
+      --banner-bg: radial-gradient(circle at 92% 10%, rgba(251, 191, 36, 0.16), transparent 45%), radial-gradient(circle at 8% 95%, rgba(56, 189, 248, 0.12), transparent 42%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #fbbf24, #38bdf8);
+    }
+    #view-pioneers .view-banner {
+      --banner-bg: radial-gradient(circle at 92% 12%, rgba(167, 139, 250, 0.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(251, 113, 133, 0.12), transparent 42%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #a78bfa, #fb7185);
+    }
+    #view-history .view-banner {
+      --banner-bg: radial-gradient(circle at 90% 12%, rgba(245, 158, 11, 0.18), transparent 46%), radial-gradient(circle at 12% 92%, rgba(96, 165, 250, 0.12), transparent 44%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #f59e0b, #60a5fa);
+    }
+    #view-health .view-banner {
+      --banner-bg: radial-gradient(circle at 92% 14%, rgba(52, 211, 153, 0.20), transparent 46%), radial-gradient(circle at 10% 90%, rgba(45, 212, 191, 0.14), transparent 44%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #34d399, #2dd4bf);
+    }
+    #view-believers .view-banner {
+      --banner-bg: radial-gradient(circle at 90% 14%, rgba(251, 113, 133, 0.18), transparent 46%), radial-gradient(circle at 10% 90%, rgba(251, 191, 36, 0.14), transparent 44%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #fb7185, #fbbf24);
+    }
+
+    /* Tinted Belief Cards & Category Dots */
+    .belief-card { position: relative; overflow: hidden; }
+    .belief-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--cat-color, var(--accent));
+      opacity: 0.75;
+    }
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--cat-color, var(--accent));
+      background: var(--cat-bg, var(--accent-soft));
+      align-self: flex-start;
+    }
+
+    /* Portal icon tints */
+    .portal-card:nth-child(1) .portal-emoji { background: rgba(251,191,36,0.16); }
+    .portal-card:nth-child(2) .portal-emoji { background: rgba(167,139,250,0.18); }
+    .portal-card:nth-child(3) .portal-emoji { background: rgba(56,189,248,0.16); }
+    .portal-card:nth-child(4) .portal-emoji { background: rgba(52,211,153,0.16); }
+    .portal-card:nth-child(5) .portal-emoji { background: rgba(251,113,133,0.16); }
+    .portal-card:nth-child(6) .portal-emoji { background: rgba(245,158,11,0.16); }
+
+    /* Pioneer avatar ring */
+    .monogram {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    }
+
+    /* Glowing Timeline Spine on Desktop */
+    @media (min-width: 721px) {
+      .timeline-rail {
+        position: relative;
+        padding-left: 16px;
+      }
+      .timeline-rail::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--accent), #38bdf8, var(--green));
+        opacity: 0.45;
+        border-radius: 99px;
+      }
+      .era-item { position: relative; }
+      .era-item::before {
+        content: "";
+        position: absolute;
+        left: -15px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        transform: translateY(-50%);
+        background: var(--surface);
+        border: 2px solid var(--muted);
+        transition: all 0.2s;
+      }
+      .era-item.active::before {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+      }
+    }
+
+    /* Checklist mini progress bar */
+    .mini-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz Progress Bar */
+    .quiz-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fb7185, #fbbf24, #34d399);
+      transition: width 0.3s ease;
+    }
+
+    /* Section Prev/Next Flow Bar */
+    .view-flow {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .view-flow .btn {
+      flex: 1;
+      min-width: 140px;
+      max-width: 240px;
+    }
+    .view-flow .flow-spacer { flex: 1; }
+
+    /* Tap feedback on mobile */
+    .btn:active, .portal-card:active, .belief-card:active, .pioneer-card:active, .ns-card:active, .quiz-opt:active {
+      transform: scale(0.98);
+    }
+
+    /* Floating scroll-to-top button */
+    #topFab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 95;
+    }
+    #topFab.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Tab bar icons & active glow */
+    .tab-btn.active {
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.28);
+    }
+
+    /* === VIVID ABOVE-THE-FOLD HERO & RICH LIGHTING OVERRIDE === */
+    body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(251, 191, 36, 0.14), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 95% 25%, rgba(52, 211, 153, 0.09), transparent 65%),
+        var(--bg);
+    }
+    html.light-mode body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(217, 119, 6, 0.14), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 95% 25%, rgba(5, 150, 105, 0.10), transparent 65%),
+        var(--bg);
+    }
+    main {
+      padding: 14px 14px 36px;
+    }
+    .welcome-card {
+      padding: 20px 18px 18px !important;
+      margin-bottom: 16px !important;
+      border-radius: 24px;
+      border: 1px solid rgba(251, 191, 36, 0.42) !important;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.28), transparent 48%),
+        radial-gradient(circle at 88% 20%, rgba(52, 211, 153, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.16), transparent 52%),
+        linear-gradient(160deg, #1b1812 0%, #111319 55%, #0d1614 100%) !important;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.55),
+        0 0 38px rgba(251, 191, 36, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    html.light-mode .welcome-card {
+      border: 1px solid rgba(194, 120, 3, 0.34) !important;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.26), transparent 50%),
+        radial-gradient(circle at 88% 20%, rgba(52, 211, 153, 0.22), transparent 48%),
+        linear-gradient(160deg, #fffdf7 0%, #ffffff 55%, #f2fbf7 100%) !important;
+      box-shadow:
+        0 16px 38px rgba(180, 83, 9, 0.12),
+        0 0 28px rgba(52, 211, 153, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    /* Studio-grade rotating luminous 1.5px rim + silky ambient breathing glow */
+    @property --rim-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--rim-angle),
+        rgba(251, 191, 36, 0.55) 0deg,
+        rgba(52, 211, 153, 0.45) 75deg,
+        rgba(255, 255, 255, 0.06) 150deg,
+        rgba(56, 189, 248, 0.30) 240deg,
+        rgba(251, 191, 36, 0.55) 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rimRotate 11s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .welcome-card::after {
+      content: none !important;
+    }
+    @keyframes rimRotate {
+      to { --rim-angle: 360deg; }
+    }
+    .welcome-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-aurora {
+      position: absolute !important;
+      inset: -25% !important;
+      z-index: 0 !important;
+      opacity: 0.95;
+      filter: blur(22px);
+      background:
+        radial-gradient(circle at 25% 30%, rgba(251, 191, 36, 0.34), transparent 36%),
+        radial-gradient(circle at 75% 28%, rgba(52, 211, 153, 0.28), transparent 34%),
+        radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.20), transparent 36%) !important;
+      animation: auroraVivid 9s ease-in-out infinite alternate !important;
+    }
+    @keyframes auroraVivid {
+      0%   { transform: translate3d(-5%, -3%, 0) scale(1); }
+      100% { transform: translate3d(5%, 4%, 0) scale(1.10); }
+    }
+    .hero-emblem {
+      width: 50px !important;
+      height: 50px !important;
+      font-size: 24px !important;
+      border-radius: 16px !important;
+      margin: 0 auto 8px !important;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.42), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+      animation: emblemBob 3.2s ease-in-out infinite !important;
+    }
+    @keyframes emblemBob {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 0 22px rgba(251, 191, 36, 0.28), 0 8px 20px rgba(0, 0, 0, 0.28); }
+      50%      { transform: translateY(-5px); box-shadow: 0 0 34px rgba(52, 211, 153, 0.34), 0 12px 24px rgba(0, 0, 0, 0.30); }
+    }
+    .welcome-pill {
+      padding: 4px 11px !important;
+      font-size: 11.5px !important;
+      margin-bottom: 8px !important;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .welcome-card h1 {
+      font-size: clamp(26px, 6.2vw, 40px) !important;
+      line-height: 1.14 !important;
+      margin: 0 0 8px !important;
+      text-shadow: 0 2px 18px rgba(251, 191, 36, 0.16);
+    }
+    .welcome-lead {
+      font-size: 15px !important;
+      line-height: 1.48 !important;
+      margin: 0 auto 14px !important;
+      max-width: 560px;
+    }
+    .hero-actions {
+      gap: 8px !important;
+    }
+    .hero-actions .btn {
+      height: 38px !important;
+      padding: 0 15px !important;
+      font-size: 13.5px !important;
+    }
+    .hero-welcome-note {
+      margin: 12px auto 0 !important;
+      padding: 9px 14px !important;
+      font-size: 13.5px !important;
+      line-height: 1.42 !important;
+      background: rgba(251, 191, 36, 0.10) !important;
+      border: 1px solid rgba(251, 191, 36, 0.34) !important;
+      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.10);
+      color: var(--text) !important;
+    }
+    html.light-mode .hero-welcome-note {
+      background: rgba(217, 119, 6, 0.08) !important;
+      border-color: rgba(194, 120, 3, 0.30) !important;
+    }
+    .info-card, .portal-card, .belief-card, .pioneer-card, .ns-card, .faq-item, .tracker-card, .plant-panel, .quiz-box, .timeline-detail {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    html.light-mode .info-card,
+    html.light-mode .portal-card,
+    html.light-mode .belief-card,
+    html.light-mode .pioneer-card,
+    html.light-mode .ns-card,
+    html.light-mode .faq-item,
+    html.light-mode .tracker-card,
+    html.light-mode .plant-panel,
+    html.light-mode .quiz-box,
+    html.light-mode .timeline-detail {
+      box-shadow: 0 8px 22px rgba(24, 24, 27, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .hero-spark {
+      width: 10px !important;
+      height: 10px !important;
+      border-radius: 999px !important;
+      filter: blur(2.5px);
+      background: rgba(251, 191, 36, 0.55) !important;
+      box-shadow: 0 0 16px 4px rgba(251, 191, 36, 0.28) !important;
+      animation: bokehRise 8s ease-in-out infinite !important;
+      z-index: 0 !important;
+    }
+    .hero-spark.s2, .hero-spark.s3 {
+      background: rgba(52, 211, 153, 0.50) !important;
+      box-shadow: 0 0 16px 4px rgba(52, 211, 153, 0.26) !important;
+    }
+    @keyframes bokehRise {
+      0%, 100% { opacity: 0.12; transform: translateY(8px) scale(0.85); }
+      50%      { opacity: 0.55; transform: translateY(-10px) scale(1.15); }
+    }
+
+    /* === UNIVERSAL SILKY HERO BORDER GLOW & AMBIENT MOTION === */
+    .welcome-frame {
+      position: relative;
+      border-radius: 25px;
+      padding: 2.5px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 42px rgba(251, 191, 36, 0.20), 0 0 28px rgba(52, 211, 153, 0.14);
+      animation: frameGlowBreath 4.5s ease-in-out infinite;
+    }
+    @keyframes frameGlowBreath {
+      0%, 100% { box-shadow: 0 14px 36px rgba(0,0,0,0.48), 0 0 20px rgba(251, 191, 36, 0.22); }
+      50%      { box-shadow: 0 16px 44px rgba(0,0,0,0.52), 0 0 38px rgba(52, 211, 153, 0.30), 0 0 22px rgba(251, 191, 36, 0.28); }
+    }
+    html.light-mode .welcome-frame {
+      animation: frameGlowBreathLight 4.5s ease-in-out infinite;
+    }
+    @keyframes frameGlowBreathLight {
+      0%, 100% { box-shadow: 0 12px 30px rgba(180, 83, 9, 0.14), 0 0 18px rgba(251, 191, 36, 0.22); }
+      50%      { box-shadow: 0 16px 38px rgba(5, 150, 105, 0.18), 0 0 30px rgba(52, 211, 153, 0.26); }
+    }
+    .welcome-frame-spin {
+      position: absolute;
+      width: 220%;
+      height: 220%;
+      top: -60%;
+      left: -60%;
+      background: conic-gradient(
+        from 0deg,
+        #fbbf24 0deg,
+        #f59e0b 65deg,
+        rgba(255,255,255,0.08) 120deg,
+        #34d399 195deg,
+        #38bdf8 255deg,
+        rgba(255,255,255,0.08) 310deg,
+        #fbbf24 360deg
+      );
+      animation: spinBorder 7s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes spinBorder {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .welcome-frame > .welcome-card {
+      margin-bottom: 0 !important;
+      border-radius: 22.5px !important;
+      border: 0 !important;
+      position: relative;
+      z-index: 1;
+      box-shadow: none !important;
+    }
+    /* Disable old ::before pseudo-rim so there's zero double border */
+    .welcome-card::before,
+    .welcome-card::after {
+      content: none !important;
+      display: none !important;
+    }
+    /* Visible warm drifting glow orbs inside the hero card */
+    .glow-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(28px);
+      opacity: 0.55;
+    }
+    .glow-orb.g1 {
+      width: 210px;
+      height: 210px;
+      background: #fbbf24;
+      top: -70px;
+      left: -55px;
+      animation: orbFloat1 8s ease-in-out infinite alternate;
+    }
+    .glow-orb.g2 {
+      width: 190px;
+      height: 190px;
+      background: #34d399;
+      bottom: -65px;
+      right: -45px;
+      animation: orbFloat2 9.5s ease-in-out infinite alternate;
+    }
+    .glow-orb.g3 {
+      width: 150px;
+      height: 150px;
+      background: #38bdf8;
+      top: 15%;
+      right: 12%;
+      opacity: 0.28;
+      animation: orbFloat3 11s ease-in-out infinite alternate;
+    }
+    html.light-mode .glow-orb { opacity: 0.36; }
+    html.light-mode .glow-orb.g3 { opacity: 0.20; }
+    @keyframes orbFloat1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(75px, 42px) scale(1.18); }
+    }
+    @keyframes orbFloat2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-70px, -38px) scale(1.22); }
+    }
+    @keyframes orbFloat3 {
+      0%   { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(-45px, 50px) scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- UNIFIED HEADER & TABS -->
+  <div class="app-chrome">
+    <div class="topbar">
+      <a href="../index.html" class="icon-pill">← Back</a>
+      <div class="topbar-title">Adventist <span>Corner</span></div>
+      <button type="button" class="icon-pill square" id="themeToggle" aria-label="Toggle theme" title="Switch theme">☀️</button>
+    </div>
+    <div class="tabbar-wrap">
+      <nav class="tabbar" role="tablist" aria-label="Adventist Corner sections">
+        <button type="button" class="tab-btn active" role="tab" data-tab="welcome">🏠 Welcome</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="beliefs">📖 Beliefs</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="pioneers">👥 Pioneers</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="history">🕰️ History</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="health">🌿 Health</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="believers">💛 New Believers</button>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- TAB 1: WELCOME -->
+    <section class="view active" id="view-welcome" role="tabpanel">
+      <div class="welcome-frame">
+        <div class="welcome-frame-spin" aria-hidden="true"></div>
+        <div class="welcome-card">
+          <div class="glow-orb g1" aria-hidden="true"></div>
+          <div class="glow-orb g2" aria-hidden="true"></div>
+          <div class="glow-orb g3" aria-hidden="true"></div>
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <span class="hero-spark s1" aria-hidden="true"></span>
+        <span class="hero-spark s2" aria-hidden="true"></span>
+        <span class="hero-spark s3" aria-hidden="true"></span>
+        <span class="hero-spark s4" aria-hidden="true"></span>
+
+        <div class="hero-emblem hero-enter d1" aria-hidden="true">🕊️</div>
+        <div class="welcome-pill hero-enter d2">✨ SelahScroll Community Guide</div>
+        <h1 class="hero-enter d3">Welcome to the <span class="hero-shimmer">Adventist Corner</span></h1>
+        <p class="welcome-lead hero-enter d4">
+          Curious about Seventh-day Adventists, studying the Bible, or new in faith? We're glad you're here—explore beliefs, history, health, and encouragement at your own pace.
+        </p>
+        <div class="hero-actions hero-enter d5">
+          <button type="button" class="btn btn-primary btn-glow" data-jump="beliefs">Explore Core Beliefs →</button>
+          <button type="button" class="btn" data-jump="health">🌿 The 8 Laws of Health</button>
+        </div>
+        <div class="hero-welcome-note hero-enter d5">“Come to me, all you who are weary and burdened, and I will give you rest.” <strong>— Matthew 11:28</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>🕯️ What does "Seventh-day" mean?</h3>
+          <p>
+            At Creation, God blessed the seventh day of the week (Saturday) as a weekly gift of rest and worship. Adventists keep Friday sundown to Saturday sundown to pause, reconnect with God, and recharge with family and church.
+          </p>
+          <span class="verse-tag">Genesis 2:2–3 • Mark 2:27</span>
+        </div>
+        <div class="info-card">
+          <h3>☁️ What does "Adventist" mean?</h3>
+          <p>
+            "Advent" simply means arrival. Adventists hold onto Jesus' promise to return literally and visibly—bringing an end to grief, pain, and brokenness, and restoring the world forever.
+          </p>
+          <span class="verse-tag">John 14:1–3 • Titus 2:13</span>
+        </div>
+      </div>
+
+      <div class="section-label">Choose Where to Start</div>
+      <div class="grid-3">
+        <button type="button" class="portal-card" data-jump="beliefs">
+          <div class="portal-emoji">📖</div>
+          <div class="portal-title">Core Beliefs</div>
+          <div class="portal-desc">12 plain-language cards with the exact Bible verses behind each teaching.</div>
+          <div class="portal-cta">Open Beliefs →</div>
+        </button>
+        <button type="button" class="portal-card" data-jump="pioneers">
+          <div class="portal-emoji">👥</div>
+          <div class="portal-title">Founders &amp; Pioneers</div>
+          <div class="portal-desc">Tap to read the stories, struggles, and legacy of six early leaders.</div>
+          <div class="portal-cta">Meet the Pioneers →</div>
+        </button>
+        <button type="button" class="portal-card" data-jump="history">
+          <div class="portal-emoji">🕰️</div>
+          <div class="portal-title">Church History</div>
+          <div class="portal-desc">Walk through an interactive timeline from 1844 to a global movement today.</div>
+          <div class="portal-cta">Walk the Timeline →</div>
+        </button>
+        <button type="button" class="portal-card" data-jump="health">
+          <div class="portal-emoji">🌿</div>
+          <div class="portal-title">NEWSTART Health</div>
+          <div class="portal-desc">The 8 laws of health, plant-based tips, and a simple daily check-in tracker.</div>
+          <div class="portal-cta">Open Health Hub →</div>
+        </button>
+        <button type="button" class="portal-card" data-jump="believers">
+          <div class="portal-emoji">💛</div>
+          <div class="portal-title">New Believers &amp; Quiz</div>
+          <div class="portal-desc">Gentle encouragement, a first-week checklist, and a fun 6-question quiz.</div>
+          <div class="portal-cta">Get Encouraged →</div>
+        </button>
+        <a href="../index.html" class="portal-card" style="text-decoration:none;">
+          <div class="portal-emoji">✨</div>
+          <div class="portal-title">Back to Scripture</div>
+          <div class="portal-desc">Return to all 66 books of the Bible, daily verses, and Ask Selah AI.</div>
+          <div class="portal-cta">Open SelahScroll →</div>
+        </a>
+      </div>
+
+      <div class="section-label">Common Questions</div>
+      <div class="faq-stack" id="faqStack"></div>
+    </section>
+
+    <!-- TAB 2: BELIEFS -->
+    <section class="view" id="view-beliefs" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Scripture First</div>
+        <h2>Core Beliefs, Simply Explained</h2>
+        <p>Filter by topic or search a keyword, then tap any card to read its full explanation and Bible verses.</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="pill-filter active" data-cat="All">All (12)</button>
+        <button type="button" class="pill-filter" data-cat="God & Salvation">God &amp; Salvation</button>
+        <button type="button" class="pill-filter" data-cat="Scripture & Truth">Scripture &amp; Truth</button>
+        <button type="button" class="pill-filter" data-cat="Living & Hope">Living &amp; Hope</button>
+        <input type="search" class="search-box" id="beliefSearch" placeholder="Search (Sabbath, grace, health…)" aria-label="Search beliefs" />
+      </div>
+      <div class="ns-section-label">
+        <span id="beliefCountLabel">Showing 12 of 12 beliefs</span>
+        <span class="hint-chip">Tap any card for Scripture &amp; meaning</span>
+      </div>
+      <div class="grid-3" id="beliefsGrid"></div>
+    </section>
+
+    <!-- TAB 3: PIONEERS -->
+    <section class="view" id="view-pioneers" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Ordinary People, Extraordinary Faith</div>
+        <h2>Founders &amp; Early Pioneers</h2>
+        <p>Select any pioneer to open their full story, what they endured, and how their work still shapes the church today.</p>
+      </div>
+      <div class="grid-3" id="pioneersGrid"></div>
+    </section>
+
+    <!-- TAB 4: HISTORY -->
+    <section class="view" id="view-history" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Our Journey</div>
+        <h2>Interactive Church History Timeline</h2>
+        <p>Select a milestone to see what the early believers walked through—from heartbreak in 1844 to worldwide mission today.</p>
+      </div>
+      <div class="timeline-layout">
+        <div class="timeline-rail" id="timelineRail"></div>
+        <div class="timeline-detail" id="timelineDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HEALTH & NEWSTART -->
+    <section class="view" id="view-health" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Body, Mind &amp; Spirit</div>
+        <h2>NEWSTART</h2>
+        <p>God cares about your whole life—body, mind, and spirit. Explore each of the <strong>8 Laws of Health</strong> below, then mark the ones you practice today.</p>
+      </div>
+
+      <div class="tracker-card">
+        <div class="tracker-info">
+          <h3>Today's 8 Laws Progress</h3>
+          <p id="nsStatusText">Tap any law below to learn about it, then mark it done inside.</p>
+          <div class="progress-track"><div class="progress-fill" id="nsMeter"></div></div>
+        </div>
+        <div class="tracker-count">
+          <strong id="nsScore">0/8</strong>
+          <span>Today</span>
+        </div>
+      </div>
+
+      <div class="ns-section-label">
+        <span>The 8 Laws of Health</span>
+        <span class="hint-chip">Tap any card to learn more</span>
+      </div>
+      <div class="grid-4" id="newstartGrid"></div>
+
+      <div class="plant-panel">
+        <h3>🥗 Simple Plant-Based Living</h3>
+        <p>
+          Inspired by Genesis 1:29 and Daniel 1:12–15, Adventists embrace whole plant foods for clarity, energy, and stewardship of the body. No pressure to be perfect overnight—start with one colorful, plant-powered meal at a time.
+        </p>
+        <div class="grid-3">
+          <div class="swap-box">
+            <strong>Plant Proteins</strong>
+            Lentils, chickpeas, black beans, kidney beans, peas, nuts, seeds, and tofu.
+          </div>
+          <div class="swap-box">
+            <strong>Whole Energy</strong>
+            Oats, brown rice, yams, plantain, leafy greens, avocado, berries, and citrus.
+          </div>
+          <div class="swap-box">
+            <strong>Clean Hydration</strong>
+            Cool water, fresh coconut water, or caffeine-free ginger and peppermint tea.
+          </div>
+        </div>
+        <div class="teaser-bar">
+          <span><strong>21-Day Plant-Based Fast Companion:</strong> Recipes, devotionals, shopping list, and a live daily tracker will connect right here.</span>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: NEW BELIEVERS & QUIZ -->
+    <section class="view" id="view-believers" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Walking Together</div>
+        <h2>Encouragement for New Believers &amp; Youth</h2>
+        <p>Growing in Christ is a steady journey, never a rush. Take one honest, peaceful step at a time.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>💛 A Note for Today</h3>
+          <div class="quote-card">
+            <p id="encourageText"></p>
+            <span id="encourageRef"></span>
+          </div>
+          <div style="margin-bottom:14px;">
+            <button type="button" class="btn btn-primary btn-sm" id="nextEncourageBtn">Another Encouragement ↻</button>
+          </div>
+          <div class="callout" style="margin-top:auto;">
+            <strong>Remember:</strong> Ten quiet minutes in the Gospels beats trying to rush ten chapters. Stay kind with family who have questions, and bring every doubt honestly to God.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>✅ First-Week Faith Checklist</h3>
+          <p style="margin-bottom:2px;flex:0;">Simple starter habits saved locally on your device.</p>
+          <div class="mini-track"><div class="mini-fill" id="starterBar"></div></div>
+          <div class="check-stack" id="starterChecklist"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+            <span id="starterCount" style="font-size:12.5px;color:var(--muted);font-weight:600;">0 of 6 done</span>
+            <button type="button" class="btn btn-sm" id="resetChecklistBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quizBox"></div>
+    </section>
+  </main>
+  <button type="button" id="topFab" aria-label="Scroll to top" title="Back to top">↑</button>
+
+  <footer>
+    <div>
+      Looking for official resources or free classic books? Visit
+      <a href="https://www.adventist.org/" target="_blank" rel="noopener">adventist.org</a> or
+      <a href="https://egwwritings.org/" target="_blank" rel="noopener">egwwritings.org</a>.
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">SelahScroll Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <!-- REUSABLE MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <div class="modal-sub" id="modalSub"></div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CONTENT DATA ====================
+    const FAQS = [
+      { q: "Are Seventh-day Adventists Christians?", a: "Yes. Seventh-day Adventists are Bible-believing Protestant Christians who worship God the Father, Jesus Christ the Son, and the Holy Spirit. Jesus is the center of our salvation, grace, and hope." },
+      { q: "Do Adventists try to earn salvation by keeping the Sabbath?", a: "No. Ephesians 2:8–9 teaches that salvation is a free gift by grace through faith in Jesus—never earned by works. Adventists rest on the Sabbath because they are already loved and saved." },
+      { q: "Why do many Adventists eat plant-based foods?", a: "Caring for the body honors God (1 Corinthians 6:19–20) and supports clear thinking and lasting energy. Many choose a plant-forward lifestyle inspired by Genesis 1:29 and Daniel 1." },
+      { q: "What happens when someone dies?", a: "Jesus called death a peaceful sleep (John 11:11–14), and Ecclesiastes 9:5 describes resting without pain until Christ returns. At the Second Coming, believers rise to eternal life (1 Thessalonians 4:16–17)." },
+      { q: "Do Adventists place Ellen G. White above the Bible?", a: "No. Scripture alone is the final authority for every belief. Ellen G. White's writings are valued as helpful encouragement that always points readers back to Jesus and deeper Bible study." }
+    ];
+
+    const BELIEFS = [
+      { cat: "Scripture & Truth", icon: "📖", title: "The Bible as God's Word", verse: "2 Timothy 3:16–17", summary: "The trustworthy standard for faith, truth, and daily life.", detail: "Every Seventh-day Adventist belief is grounded directly in the 66 books of the Old and New Testaments. God inspired real human writers to share His love, rescue plan, and wisdom clearly.", why: "You don't have to follow trends or guesswork—you can open Scripture and read God's voice directly." },
+      { cat: "God & Salvation", icon: "✨", title: "One Loving God", verse: "Matthew 28:19", summary: "Father, Son, and Holy Spirit—equal, eternal, and united in love.", detail: "One God exists in a loving relationship of three co-eternal Persons: the Father who planned our rescue, Jesus the Son who lived, died, and rose for us, and the Holy Spirit who guides and comforts us.", why: "Love is not an afterthought—it sits at the very heart of who God is." },
+      { cat: "God & Salvation", icon: "✝️", title: "Salvation by Grace", verse: "Ephesians 2:8–9", summary: "Forgiveness and eternal life are God's free gift through Jesus.", detail: "No good deed, diet, or church attendance can earn salvation. Jesus paid the full price so anyone who trusts Him receives forgiveness, peace, and a renewed heart through the Spirit.", why: "Obedience flows out of gratitude and love—never fear or pressure." },
+      { cat: "God & Salvation", icon: "🌍", title: "Creation & Purpose", verse: "Genesis 1:1, 27", summary: "You are intentionally designed in God's image—never an accident.", detail: "God spoke creation into being with care and purpose, creating humanity with dignity and freedom. Even in a broken world, God calls us to care for one another and His earth.", why: "Your worth comes from your Creator, not from likes, wealth, or status." },
+      { cat: "Scripture & Truth", icon: "🕯️", title: "The Seventh-Day Sabbath", verse: "Exodus 20:8–11", summary: "A weekly gift of rest from Friday sunset to Saturday sunset.", detail: "Built into Creation week (Genesis 2:2–3) and practiced by Jesus (Mark 2:27), the seventh-day Sabbath invites us to unplug from stress, gather with church family, enjoy nature, and rest in God's grace.", why: "You are a beloved child of God, not a nonstop productivity machine." },
+      { cat: "Scripture & Truth", icon: "💛", title: "God's Law of Love", verse: "Matthew 22:37–40", summary: "The Ten Commandments reflect God's protective, loving character.", detail: "Rather than heavy chains, God's commandments show us how to love God faithfully and love our neighbors honestly. Jesus empowers us by His Spirit to walk in them joyfully.", why: "Healthy boundaries protect peace, trust, honesty, and human dignity." },
+      { cat: "Scripture & Truth", icon: "🕊️", title: "Christ's Heavenly Ministry", verse: "Hebrews 4:14–16", summary: "Jesus actively serves as our High Priest and Advocate right now.", detail: "The Old Testament sanctuary pictured God's rescue plan. Today, Jesus personally intercedes in heaven for believers—offering mercy, healing, and help in every time of need.", why: "You always have a compassionate Savior standing for you." },
+      { cat: "Living & Hope", icon: "☁️", title: "The Second Coming", verse: "John 14:1–3", summary: "A literal, visible, joyful return that ends suffering forever.", detail: "Jesus promised to return in person—not secretly—to rescue His family from grief, sickness, and injustice. This 'blessed hope' steadies us through hard seasons.", why: "Heartbreak and evil do not get the final word in your story." },
+      { cat: "Living & Hope", icon: "🌙", title: "Peaceful Sleep & Hope", verse: "John 11:11–14", summary: "Death is an unconscious rest until Jesus wakes His people.", detail: "Scripture describes death as resting peacefully without pain until the resurrection morning (Ecclesiastes 9:5; 1 Thessalonians 4:16–17), when believers receive new, immortal life.", why: "It brings real peace and comfort when grieving someone you love." },
+      { cat: "Living & Hope", icon: "🌿", title: "Whole-Person Health", verse: "1 Cor 6:19–20", summary: "Body, mind, and spirit are connected—caring for health honors God.", detail: "Using the NEWSTART framework, Adventists encourage nutritious plant-rich meals, exercise, water, sunlight, self-control, fresh air, rest, and trust in God.", why: "Healthy rhythms give clearer energy for prayer, family, work, and service." },
+      { cat: "Living & Hope", icon: "🤝", title: "Spiritual Gifts", verse: "1 Cor 12:4–7", summary: "Every believer has unique gifts meant to encourage others.", detail: "Church is a family where everyone participates. God equips young and old alike with gifts of teaching, hospitality, music, mercy, encouragement, and leadership.", why: "You were never meant to walk the Christian journey alone." },
+      { cat: "Living & Hope", icon: "🌅", title: "The New Earth", verse: "Revelation 21:1–4", summary: "A restored, joyful home with no more tears, sickness, or goodbyes.", detail: "God isn't abandoning His creation—He is making everything new. People will live, build, learn, laugh, and walk face-to-face with Jesus forever.", why: "Our brightest days are still ahead with Christ." }
+    ];
+
+    const PIONEERS = [
+      { initials: "WM", bg: "linear-gradient(135deg,#fbbf24,#f59e0b)", name: "William Miller", years: "1782–1849", role: "Advent Awakening Preacher", summary: "A Baptist farmer whose verse-by-verse Bible study sparked the 1840s Second Coming awakening.", story: "Once a skeptic, Miller spent two full years studying the Bible from Genesis to Revelation without skipping a passage. Convinced Jesus was returning soon, he reluctantly began preaching and drew tens of thousands to study Scripture.", struggle: "He misunderstood the 'sanctuary' in Daniel 8:14 as the earth rather than heaven, leading to the 1844 Great Disappointment. Though he remained Baptist, his love for Christ never wavered.", legacy: "He ignited a global hunger for Bible prophecy and eager anticipation of Jesus' return." },
+      { initials: "JB", bg: "linear-gradient(135deg,#34d399,#10b981)", name: "Joseph Bates", years: "1792–1872", role: "Sabbath & Health Pioneer", summary: "A retired sea captain who championed temperance, health reform, and the seventh-day Sabbath.", story: "After two decades at sea, Bates fought slavery and alcohol abuse. In 1845 he studied Exodus 20, accepted the Saturday Sabbath, and spent nearly his entire savings printing and sharing Bible pamphlets.", struggle: "He traveled long distances on foot, often without knowing where his next meal would come from, just to share the Sabbath truth with fellow believers.", legacy: "He helped introduce both the Sabbath and healthy living to the early Adventist community." },
+      { initials: "JW", bg: "linear-gradient(135deg,#38bdf8,#0284c7)", name: "James White", years: "1821–1881", role: "Organizer & Publisher", summary: "Visionary builder who launched the church's publishing house, organization, and finances.", story: "Alongside his wife Ellen, James launched 'The Present Truth' in 1849 and worked tirelessly to unite scattered congregations into a purposeful, organized global mission.", struggle: "Early believers feared church organization would feel rigid. James worked to exhaustion to build fair, mission-focused structure—serving three terms as General Conference President.", legacy: "The publishing presses, schools, and financial framework he started helped take the message worldwide." },
+      { initials: "EW", bg: "linear-gradient(135deg,#a78bfa,#8b5cf6)", name: "Ellen G. White", years: "1827–1915", role: "Author & Spiritual Encourager", summary: "A prolific writer whose ministry emphasized grace, education, health, and Scripture.", story: "Though injured seriously as a child and unable to finish formal schooling, Ellen became one of the most translated authors in history—writing 'Steps to Christ' and 'The Desire of Ages.' She called her books 'a lesser light' pointing to the Bible.", struggle: "She endured chronic illness, intense criticism, and the loss of two sons and her husband—yet continued encouraging youth, building hospitals, and supporting missions across continents.", legacy: "Her writings point millions to Jesus' love, balanced living, and deeper personal Bible study." },
+      { initials: "JA", bg: "linear-gradient(135deg,#fb7185,#e11d48)", name: "J. N. Andrews", years: "1829–1883", role: "First Overseas Missionary", summary: "Brilliant young scholar who carried the gospel across the Atlantic in 1874.", story: "Keeping the Sabbath from age 17, Andrews authored a landmark history of the Sabbath. In 1874, as a widowed father, he sailed to Switzerland with his two children as the church's first official overseas missionary.", struggle: "He faced severe poverty, language barriers, and tuberculosis while running a European printing press—yet kept serving faithfully until his final days.", legacy: "Andrews University in Michigan honors his lifelong commitment to Scripture and global mission." },
+      { initials: "US", bg: "linear-gradient(135deg,#f59e0b,#ea580c)", name: "Uriah Smith", years: "1832–1903", role: "Editor, Author & Inventor", summary: "Longtime editor whose steady pen shaped early Adventist commentary on prophecy.", story: "After losing a leg as a teenager, Smith patented an improved prosthetic leg and folding school desk while spending nearly 50 years editing the 'Review and Herald' (now the Adventist Review).", struggle: "He navigated intense late-1800s debates over righteousness by faith, reminding us that even faithful pioneers kept growing in grace.", legacy: "His classic 'Daniel and the Revelation' helped generations study Bible prophecy clearly." }
+    ];
+
+    const TIMELINE = [
+      { year: "1831–1843", label: "Awakening", title: "The Second Advent Awakening", text: "Across North America, Europe, and the Caribbean, Christians from many churches began studying Daniel and Revelation with fresh excitement—praying, reconciling with neighbors, and longing to see Jesus return.", lesson: "God honors honest hearts that open the Bible with real hunger." },
+      { year: "Oct 1844", label: "Disappointment", title: "The Great Disappointment", text: "Believers expected Jesus to return on October 22, 1844. When He did not appear, many wept and left. A small faithful core stayed grounded in prayer and went straight back to Scripture to learn where they had misread Daniel 8:14.", lesson: "Setbacks don't mean God left you—humble study brings deeper clarity." },
+      { year: "1846–1850", label: "Discovery", title: "Sabbath & Sanctuary Rediscovered", text: "Studying Hebrews and Revelation, pioneers realized 1844 pointed to Jesus' heavenly ministry rather than the end of earth. They also embraced the seventh-day Sabbath and began publishing 'The Present Truth.'", lesson: "Lasting faith grows through patient, prayerful group study." },
+      { year: "1860–1863", label: "Organized", title: "Choosing a Name & Organizing", text: "In 1860 the congregations chose the name 'Seventh-day Adventist,' highlighting both the Sabbath and Christ's return. In May 1863, about 3,500 members officially organized the General Conference.", lesson: "Unity and shared purpose turn scattered sparks into lasting mission." },
+      { year: "1863–1866", label: "Health", title: "Health Reform Begins", text: "In a century filled with tobacco, alcohol, and dangerous medicines, Adventists opened the Western Health Reform Institute (1866) teaching pure water, fresh air, rest, exercise, and plant-rich nutrition.", lesson: "Caring for physical health grew straight out of loving God wholly." },
+      { year: "1874", label: "Mission", title: "Crossing Oceans for Christ", text: "J. N. Andrews sailed to Switzerland as the church's first official overseas missionary—soon followed by teachers, doctors, and printers serving Europe, Africa, Asia, the Pacific, South America, and the Caribbean.", lesson: "Good news was always meant to cross every border." },
+      { year: "Today", label: "Worldwide", title: "22+ Million Believers Worldwide", text: "From a small heartbroken group in 1844, the Seventh-day Adventist Church now reaches 200+ countries and territories—supporting thousands of schools, clinics, hospitals, and humanitarian projects.", lesson: "God can turn humble beginnings into a global family of hope." }
+    ];
+
+    const NEWSTART = [
+      { letter: "N", name: "Nutrition", color: "#34d399", bg: "rgba(52,211,153,0.16)", mini: "Plant-rich meals", verse: "Genesis 1:29 • Daniel 1:12–15", desc: "Whole plant foods—fruits, veggies, beans, lentils, grains, nuts, and seeds—steady your energy and nourish both body and mind.", tryIt: "Add one extra serving of fruit or greens today, or enjoy a plant-based meal." },
+      { letter: "E", name: "Exercise", color: "#38bdf8", bg: "rgba(56,189,248,0.16)", mini: "Daily movement", verse: "1 Timothy 4:8", desc: "Walking, stretching, swimming, or light strength work lifts mood, improves sleep, and strengthens your heart.", tryIt: "Take a brisk 20-minute walk while listening to uplifting music or praying." },
+      { letter: "W", name: "Water", color: "#60a5fa", bg: "rgba(96,165,250,0.16)", mini: "Pure hydration", verse: "John 4:14", desc: "Clean water clears brain fog, aids digestion, and keeps energy smooth without sugar or caffeine crashes.", tryIt: "Drink a full glass of water first thing this morning." },
+      { letter: "S", name: "Sunlight", color: "#fbbf24", bg: "rgba(251,191,36,0.16)", mini: "Morning light", verse: "Malachi 4:2", desc: "Gentle morning sunlight builds vitamin D, boosts mood naturally, and helps regulate deeper nighttime sleep.", tryIt: "Step outside for 10–15 minutes of early daylight today." },
+      { letter: "T", name: "Temperance", color: "#a78bfa", bg: "rgba(167,139,250,0.16)", mini: "Healthy balance", verse: "1 Cor 9:25 • Gal 5:22–23", desc: "Avoid harmful substances and keep good things—food, work, and screen time—in peaceful, healthy balance.", tryIt: "Put your phone away 30 minutes before bed tonight." },
+      { letter: "A", name: "Air", color: "#2dd4bf", bg: "rgba(45,212,191,0.16)", mini: "Deep breathing", verse: "Genesis 2:7", desc: "Fresh, oxygen-rich air sharpens focus and quickly calms an anxious nervous system.", tryIt: "Take 5 slow deep breaths near an open window or outdoors." },
+      { letter: "R", name: "Rest", color: "#fb7185", bg: "rgba(251,113,133,0.16)", mini: "Sleep & Sabbath", verse: "Psalm 127:2 • Matt 11:28", desc: "Nightly sleep repairs body and memory, while weekly Sabbath rest frees your mind from nonstop pressure.", tryIt: "Choose a calm bedtime tonight and stick to it." },
+      { letter: "T", name: "Trust in God", color: "#f59e0b", bg: "rgba(245,158,11,0.16)", mini: "Peace of soul", verse: "Proverbs 3:5–6", desc: "A heart anchored in God's love lowers stress and brings steady peace through every season of life.", tryIt: "Pause to thank God for three things today and hand Him one worry." }
+    ];
+
+    const ENCOURAGEMENTS = [
+      { text: "You don't need every doctrine memorized to belong in God's family. Start with Jesus—everything else grows naturally from knowing His heart.", ref: "Matthew 11:28–29" },
+      { text: "God never rushes your growth. Even a tiny seed planted in honest soil grows strong and steady over time.", ref: "Philippians 1:6" },
+      { text: "Peace, patience, and genuine kindness open doors that arguments never can.", ref: "1 Peter 3:15" },
+      { text: "Rest is part of faith. You are allowed to put down tomorrow's worries and enjoy God's presence right where you are.", ref: "Psalm 46:10" },
+      { text: "Even when you feel uncertain, Jesus is actively cheering you on and interceding for you right now.", ref: "Hebrews 7:25" }
+    ];
+
+    const STARTER_TASKS = [
+      "Read one short chapter in the Gospel of John or Mark",
+      "Spend 5 quiet minutes praying honestly about your week",
+      "Try resting from stressful work on Friday sunset–Saturday sunset",
+      "Practice one NEWSTART habit (water, walk, or plant meal)",
+      "Write down one Bible question to study or ask a mentor",
+      "Visit a local church group or connect with one encouraging believer"
+    ];
+
+    const QUIZ = [
+      { q: "What does the word 'Adventist' mean?", opts: ["Someone who keeps strict rules", "Someone looking forward to Jesus' Second Coming", "Someone who only reads the Old Testament"], ans: 1, exp: "'Advent' means arrival—highlighting our hope in Jesus' literal return (John 14:1–3)." },
+      { q: "When is the seventh-day Sabbath observed?", opts: ["Sunday morning only", "Wednesday evening", "Friday sunset to Saturday sunset"], ans: 2, exp: "From Creation (Genesis 2:2–3), the biblical seventh-day Sabbath runs Friday sundown to Saturday sundown." },
+      { q: "Which former sea captain helped share Sabbath and health truths?", opts: ["Joseph Bates", "Martin Luther", "John Wesley"], ans: 0, exp: "Captain Joseph Bates spent his personal savings printing and traveling to share these truths." },
+      { q: "What does the final 'T' in NEWSTART stand for?", opts: ["Timing", "Trust in God", "Training"], ans: 1, exp: "Trust in God anchors whole-person peace alongside the seven physical health habits." },
+      { q: "Who was the first official overseas Adventist missionary (1874)?", opts: ["William Miller", "Uriah Smith", "J. N. Andrews"], ans: 2, exp: "J. N. Andrews sailed to Switzerland in 1874, launching organized global mission work." },
+      { q: "How is salvation received according to Seventh-day Adventist belief?", opts: ["Earned through good habits", "As a free gift of grace through faith in Jesus", "By passing a knowledge test"], ans: 1, exp: "Ephesians 2:8–9 teaches salvation is God's free gift of grace—obedience is our joyful response." }
+    ];
+
+    // ==================== THEME SYNC ====================
+    const themeToggle = document.getElementById("themeToggle");
+    function syncThemeIcon() {
+      themeToggle.textContent = document.documentElement.classList.contains("light-mode") ? "🌙" : "☀️";
+    }
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.documentElement.classList.toggle("light-mode");
+      try {
+        const raw = localStorage.getItem("selahscroll_state_v2");
+        const parsed = raw ? JSON.parse(raw) : {};
+        parsed.theme = isLight ? "light" : "dark";
+        localStorage.setItem("selahscroll_state_v2", JSON.stringify(parsed));
+      } catch (e) {}
+      syncThemeIcon();
+    });
+    syncThemeIcon();
+
+    // ==================== TAB NAVIGATION ====================
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const views = Array.from(document.querySelectorAll(".view"));
+    function switchTab(tabId) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      views.forEach(v => v.classList.toggle("active", v.id === "view-" + tabId));
+      const activeBtn = tabBtns.find(b => b.dataset.tab === tabId);
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => switchTab(el.dataset.jump)));
+
+    // ==================== MODAL ====================
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalBody = document.getElementById("modalBody");
+    const modalFooter = document.getElementById("modalFooter");
+
+    function openModal({ title, sub, bodyHtml, footerHtml = "" }) {
+      modalTitle.textContent = title;
+      modalSub.textContent = sub || "";
+      modalBody.innerHTML = bodyHtml;
+      modalFooter.innerHTML = footerHtml;
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    // ==================== FAQS ====================
+    const faqStack = document.getElementById("faqStack");
+    FAQS.forEach((item, i) => {
+      const el = document.createElement("div");
+      el.className = "faq-item" + (i === 0 ? " open" : "");
+      el.innerHTML = `
+        <button type="button" class="faq-btn">
+          <span>${item.q}</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">${item.a}</div>
+      `;
+      el.querySelector(".faq-btn").addEventListener("click", () => el.classList.toggle("open"));
+      faqStack.appendChild(el);
+    });
+
+    // ==================== BELIEFS ====================
+    let activeCat = "All";
+    const beliefsGrid = document.getElementById("beliefsGrid");
+    const beliefSearch = document.getElementById("beliefSearch");
+    function renderBeliefs() {
+      const q = beliefSearch.value.trim().toLowerCase();
+      const items = BELIEFS.filter(b =>
+        (activeCat === "All" || b.cat === activeCat) &&
+        (!q || `${b.title} ${b.summary} ${b.verse} ${b.detail}`.toLowerCase().includes(q))
+      );
+      const countLbl = document.getElementById("beliefCountLabel");
+      if (countLbl) countLbl.textContent = `Showing ${items.length} of ${BELIEFS.length} beliefs`;
+      if (!items.length) {
+        beliefsGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;">No beliefs matched "${q}".</div>`;
+        return;
+      }
+      beliefsGrid.innerHTML = "";
+      items.forEach(b => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "belief-card";
+        const catStyle = b.cat === "God & Salvation"
+          ? { color: "#fbbf24", bg: "rgba(251,191,36,0.13)" }
+          : b.cat === "Scripture & Truth"
+            ? { color: "#38bdf8", bg: "rgba(56,189,248,0.13)" }
+            : { color: "#34d399", bg: "rgba(52,211,153,0.13)" };
+        btn.style.setProperty("--cat-color", catStyle.color);
+        btn.style.setProperty("--cat-bg", catStyle.bg);
+        btn.innerHTML = `
+          <span class="cat-chip">${b.cat}</span>
+          <div class="belief-head">
+            <span class="belief-emoji" style="background:${catStyle.bg}">${b.icon}</span>
+            <span class="belief-title">${b.title}</span>
+          </div>
+          <div class="belief-desc">${b.summary}</div>
+          <div class="belief-meta"><span style="color:${catStyle.color}">${b.verse}</span><span>Read →</span></div>
+        `;
+        btn.addEventListener("click", () => openModal({
+          title: `${b.icon} ${b.title}`,
+          sub: `${b.cat} • ${b.verse}`,
+          bodyHtml: `<p>${b.detail}</p><div class="callout"><strong>Why it matters:</strong> ${b.why}</div>`,
+          footerHtml: `<button type="button" class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="closeModal()">Done</button>`
+        }));
+        beliefsGrid.appendChild(btn);
+      });
+    }
+    document.querySelectorAll(".pill-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-filter").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderBeliefs();
+      });
+    });
+    beliefSearch.addEventListener("input", renderBeliefs);
+    renderBeliefs();
+
+    // ==================== PIONEERS ====================
+    const pioneersGrid = document.getElementById("pioneersGrid");
+    function openPioneer(idx) {
+      const p = PIONEERS[idx];
+      const prev = (idx - 1 + PIONEERS.length) % PIONEERS.length;
+      const next = (idx + 1) % PIONEERS.length;
+      openModal({
+        title: p.name,
+        sub: `${p.role} • ${p.years}`,
+        bodyHtml: `
+          <p>${p.story}</p>
+          <p><strong>What they went through:</strong> ${p.struggle}</p>
+          <div class="callout"><strong>Legacy:</strong> ${p.legacy}</div>
+        `,
+        footerHtml: `
+          <button type="button" class="btn btn-sm" onclick="openPioneer(${prev})">← Previous</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPioneer(${next})">Next: ${PIONEERS[next].name.split(" ")[0]} →</button>
+        `
+      });
+    }
+    PIONEERS.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pioneer-card";
+      btn.innerHTML = `
+        <div class="pioneer-top">
+          <div class="monogram" style="background:${p.bg}">${p.initials}</div>
+          <div>
+            <div class="pioneer-name">${p.name}</div>
+            <div class="pioneer-years">${p.years}</div>
+          </div>
+        </div>
+        <div class="pioneer-role">${p.summary}</div>
+        <div class="pioneer-link">Read full story →</div>
+      `;
+      btn.addEventListener("click", () => openPioneer(idx));
+      pioneersGrid.appendChild(btn);
+    });
+
+    // ==================== TIMELINE ====================
+    let eraIdx = 0;
+    const timelineRail = document.getElementById("timelineRail");
+    const timelineDetail = document.getElementById("timelineDetail");
+    function renderTimeline() {
+      timelineRail.innerHTML = "";
+      TIMELINE.forEach((t, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "era-item" + (i === eraIdx ? " active" : "");
+        b.innerHTML = `<span class="era-year">${t.year}</span><span class="era-label">${t.label}</span>`;
+        b.addEventListener("click", () => { eraIdx = i; renderTimeline(); });
+        timelineRail.appendChild(b);
+      });
+      const item = TIMELINE[eraIdx];
+      timelineDetail.innerHTML = `
+        <span class="verse-tag">${item.year}</span>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+        <div class="callout"><strong>Key lesson:</strong> ${item.lesson}</div>
+        <div class="detail-nav">
+          <button type="button" class="btn btn-sm" ${eraIdx === 0 ? "disabled style='opacity:0.4'" : ""} onclick="eraIdx=Math.max(0,eraIdx-1);renderTimeline();">← Earlier</button>
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">${eraIdx + 1} of ${TIMELINE.length}</span>
+          <button type="button" class="btn btn-primary btn-sm" ${eraIdx === TIMELINE.length - 1 ? "disabled style='opacity:0.4'" : ""} onclick="eraIdx=Math.min(${TIMELINE.length - 1},eraIdx+1);renderTimeline();">Next →</button>
+        </div>
+      `;
+    }
+    renderTimeline();
+
+    // ==================== NEWSTART ====================
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const NS_KEY = "selah_newstart_tracker_v1";
+    const nsDone = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(NS_KEY) || "null");
+      if (saved && saved.date === todayKey && Array.isArray(saved.done)) saved.done.forEach(x => nsDone.add(x));
+    } catch (e) {}
+    function saveNs() {
+      try { localStorage.setItem(NS_KEY, JSON.stringify({ date: todayKey, done: Array.from(nsDone) })); } catch (e) {}
+    }
+
+    const newstartGrid = document.getElementById("newstartGrid");
+    const nsMeter = document.getElementById("nsMeter");
+    const nsScore = document.getElementById("nsScore");
+    const nsStatusText = document.getElementById("nsStatusText");
+
+    function openLawModal(idx) {
+      const n = NEWSTART[idx];
+      const prev = (idx - 1 + NEWSTART.length) % NEWSTART.length;
+      const next = (idx + 1) % NEWSTART.length;
+      const isDone = nsDone.has(idx);
+      openModal({
+        title: `${n.letter} — ${n.name}`,
+        sub: `Law ${idx + 1} of 8 • ${n.verse}`,
+        bodyHtml: `
+          <p>${n.desc}</p>
+          <div class="callout"><strong>Try this today:</strong> ${n.tryIt}</div>
+        `,
+        footerHtml: `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="openLawModal(${prev})">← Prev</button>
+              <button type="button" class="btn btn-sm" onclick="openLawModal(${next})">Next →</button>
+            </div>
+            <button type="button" class="btn ${isDone ? "" : "btn-primary"} btn-sm" id="modalNsToggle">${isDone ? "Completed today ✓ (Undo)" : "✓ Mark done for today"}</button>
+          </div>
+        `
+      });
+      document.getElementById("modalNsToggle").addEventListener("click", () => {
+        if (nsDone.has(idx)) nsDone.delete(idx); else nsDone.add(idx);
+        saveNs();
+        renderNewstart();
+        openLawModal(idx);
+      });
+    }
+
+    function renderNewstart() {
+      newstartGrid.innerHTML = "";
+      NEWSTART.forEach((n, idx) => {
+        const done = nsDone.has(idx);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "ns-card" + (done ? " done" : "");
+        card.style.setProperty("--ns-color", n.color);
+        card.innerHTML = `
+          <div class="ns-law-num">${done ? "✓ Law " + (idx + 1) + " Complete" : "Law " + (idx + 1) + " of 8"}</div>
+          <div class="ns-badge" style="background:${n.bg};color:${n.color}">${n.letter}</div>
+          <div class="ns-title">${n.name}</div>
+          <div class="ns-sub">${n.mini}</div>
+          <span class="ns-action">${done ? "✓ Done • Review" : "Learn more →"}</span>
+        `;
+        card.addEventListener("click", () => openLawModal(idx));
+        newstartGrid.appendChild(card);
+      });
+      const c = nsDone.size;
+      nsMeter.style.width = (c / 8) * 100 + "%";
+      nsScore.textContent = `${c}/8`;
+      nsStatusText.textContent = c === 0
+        ? "Tap any of the 8 laws below to learn about it, then mark it done inside."
+        : c < 5 ? `Great start — ${c} of 8 laws practiced today!`
+        : c < 8 ? `Wonderful rhythm — ${8 - c} left to complete all 8 today!`
+        : "🎉 All 8 Laws of Health completed today! Way to honor your body and mind.";
+    }
+    renderNewstart();
+
+    // ==================== ENCOURAGEMENTS & CHECKLIST ====================
+    let encIdx = 0;
+    const encourageText = document.getElementById("encourageText");
+    const encourageRef = document.getElementById("encourageRef");
+    function renderEncouragement() {
+      encourageText.textContent = ENCOURAGEMENTS[encIdx].text;
+      encourageRef.textContent = ENCOURAGEMENTS[encIdx].ref;
+    }
+    document.getElementById("nextEncourageBtn").addEventListener("click", () => {
+      encIdx = (encIdx + 1) % ENCOURAGEMENTS.length;
+      renderEncouragement();
+    });
+    renderEncouragement();
+
+    const STARTER_KEY = "selah_adventist_starter_v1";
+    const starterDone = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STARTER_KEY) || "[]");
+      if (Array.isArray(saved)) saved.forEach(x => starterDone.add(x));
+    } catch (e) {}
+    const starterChecklist = document.getElementById("starterChecklist");
+    const starterCount = document.getElementById("starterCount");
+    function renderChecklist() {
+      starterChecklist.innerHTML = "";
+      STARTER_TASKS.forEach((task, i) => {
+        const label = document.createElement("label");
+        label.className = "check-row" + (starterDone.has(i) ? " done" : "");
+        label.innerHTML = `<input type="checkbox" ${starterDone.has(i) ? "checked" : ""} /><span>${task}</span>`;
+        label.querySelector("input").addEventListener("change", e => {
+          if (e.target.checked) starterDone.add(i); else starterDone.delete(i);
+          try { localStorage.setItem(STARTER_KEY, JSON.stringify(Array.from(starterDone))); } catch (err) {}
+          renderChecklist();
+        });
+        starterChecklist.appendChild(label);
+      });
+      starterCount.textContent = `${starterDone.size} of ${STARTER_TASKS.length} done`;
+      const sb = document.getElementById("starterBar");
+      if (sb) sb.style.width = (starterDone.size / STARTER_TASKS.length) * 100 + "%";
+    }
+    document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+      starterDone.clear();
+      try { localStorage.removeItem(STARTER_KEY); } catch (e) {}
+      renderChecklist();
+    });
+    renderChecklist();
+
+    // ==================== QUIZ ====================
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+    const quizBox = document.getElementById("quizBox");
+    function renderQuiz() {
+      if (qIdx >= QUIZ.length) {
+        const msg = qScore === QUIZ.length
+          ? "Perfect score! You know your Adventist roots."
+          : qScore >= 4 ? "Great job! Solid grasp of the essentials." : "Nice try! Explore the tabs above and replay anytime.";
+        quizBox.innerHTML = `
+          <div style="text-align:center;padding:8px 0;">
+            <div style="font-size:32px;margin-bottom:6px;">🎉</div>
+            <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:22px;">Score: ${qScore} / ${QUIZ.length}</h3>
+            <p style="margin:0 0 16px;color:var(--text-soft);">${msg}</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="qIdx=0;qScore=0;qAnswered=false;renderQuiz();">Play Again ↻</button>
+          </div>
+        `;
+        return;
+      }
+      const item = QUIZ[qIdx];
+      quizBox.innerHTML = `
+        <div class="quiz-meta"><span>QUICK QUIZ • QUESTION ${qIdx + 1} OF ${QUIZ.length}</span><span style="color:var(--accent);">Score: ${qScore}</span></div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${((qIdx + 1) / QUIZ.length) * 100}%"></div></div>
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback">${item.exp}</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="quizNext" style="display:none;">${qIdx === QUIZ.length - 1 ? "See Score →" : "Next Question →"}</button>
+        </div>
+      `;
+      const opts = document.getElementById("quizOptions");
+      const fb = document.getElementById("quizFeedback");
+      const next = document.getElementById("quizNext");
+      item.opts.forEach((text, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = text;
+        b.addEventListener("click", () => {
+          if (qAnswered) return;
+          qAnswered = true;
+          opts.querySelectorAll(".quiz-opt").forEach((el, j) => {
+            el.disabled = true;
+            if (j === item.ans) el.classList.add("correct");
+            else if (j === i && i !== item.ans) el.classList.add("wrong");
+          });
+          if (i === item.ans) qScore++;
+          fb.classList.add("show");
+          next.style.display = "inline-flex";
+        });
+        opts.appendChild(b);
+      });
+      next.addEventListener("click", () => { qIdx++; qAnswered = false; renderQuiz(); });
+    }
+    renderQuiz();
+
+    // ==================== PREV / NEXT SECTION FLOW + TOP FAB ====================
+    const TAB_ORDER = [
+      { id: "welcome", label: "Welcome" },
+      { id: "beliefs", label: "Beliefs" },
+      { id: "pioneers", label: "Pioneers" },
+      { id: "history", label: "History" },
+      { id: "health", label: "Health" },
+      { id: "believers", label: "New Believers" }
+    ];
+    TAB_ORDER.forEach((t, i) => {
+      const sec = document.getElementById("view-" + t.id);
+      if (!sec) return;
+      const bar = document.createElement("div");
+      bar.className = "view-flow";
+      const prev = i > 0 ? TAB_ORDER[i - 1] : null;
+      const next = i < TAB_ORDER.length - 1 ? TAB_ORDER[i + 1] : null;
+      bar.innerHTML =
+        (prev ? `<button type="button" class="btn btn-sm" data-jump="${prev.id}">← ${prev.label}</button>` : `<span class="flow-spacer"></span>`) +
+        (next ? `<button type="button" class="btn btn-primary btn-sm" data-jump="${next.id}">Next: ${next.label} →</button>` : `<button type="button" class="btn btn-primary btn-sm" data-jump="welcome">Back to Welcome ↺</button>`);
+      bar.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.jump)));
+      sec.appendChild(bar);
+    });
+
+    const topFab = document.getElementById("topFab");
+    window.addEventListener("scroll", () => {
+      topFab.classList.toggle("show", window.scrollY > 260);
+    }, { passive: true });
+    topFab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
+</body>
+</html>

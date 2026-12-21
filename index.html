@@ -7115,13 +7115,13 @@ async function speakWithGeminiTts(cleanText, forcedVoice = null, isPreview = fal
     try {
     let part2Done = false;
     const part2Promise = (!isPreview && parts.length > 1)
-      ? fetchGeminiTtsBlob(url, parts[1], voice, false, 28000, sessionId).then((res) => {
+      ? fetchGeminiTtsBlob(url, parts[1], voice, false, 55000, sessionId).then((res) => {
           part2Done = true;
           return res;
         })
       : null;
 
-    const part1Res = await fetchGeminiTtsBlob(url, parts[0], voice, isPreview, isPreview ? 15000 : 28000, sessionId);
+    const part1Res = await fetchGeminiTtsBlob(url, parts[0], voice, isPreview, isPreview ? 15000 : 55000, sessionId);
     if (sessionId !== selahSpeechSessionId || part1Res.cancelled) return { ok: true, cancelled: true };
     if (!part1Res.ok || !part1Res.blob) {
       if (bar) bar.classList.add("hidden");

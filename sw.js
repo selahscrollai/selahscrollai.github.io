@@ -1,9 +1,13 @@
-const APP_CACHE = "selah-app-v51";
+const APP_CACHE = "selah-app-v52";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
   "./",
   "./index.html",
+  "./about/",
+"./privacy/",
+"./terms/",
+"./adventist/",
   "./manifest.json",
   "./selah-study-modules.js",
   "./bible-timeline.json",

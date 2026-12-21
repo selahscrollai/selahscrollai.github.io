@@ -1,10 +1,11 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 1,
-  "lastDateKey": "2026-12-20",
-  "lastReference": "1 Samuel 23:22",
+  "totalUsed": 2,
+  "lastDateKey": "2026-12-21",
+  "lastReference": "Psalms 52:9",
   "used": [
-    "9:23:22"
+    "9:23:22",
+    "19:52:9"
   ]
 }

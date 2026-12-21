@@ -3522,6 +3522,16 @@ async function nativeDeviceShare(title, text, url) {
     fallbackCopy(fullText);
   }
 }
+  function shareBook(bookId) {
+  const b = BIBLE_BOOKS.find(item => item.id === bookId);
+  if (!b) return;
+  const url = getAppShareUrl();
+  nativeDeviceShare(
+    `${b.name} (${b.keyVerseRef}) — SelahScroll`,
+    `📖 ${b.name} — ${b.keyVerseRef}: "${b.keyVerseText}"\n${b.hook}`,
+    url
+  );
+}
 function shareVotd() {
   const v = window.__lastGlobalVotd || readCachedGlobalVotd();
   if (!v || !v.text || !v.reference) {

@@ -6932,20 +6932,20 @@ function selahAudioDataToBlob(data) {
 
 function splitForFastGeminiTts(cleanText) {
   const text = (cleanText || "").trim();
-  if (text.length <= 360) return [text];
+  if (text.length <= 750) return [text];
   const sentences = text.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
   if (!sentences || sentences.length < 2) return [text];
   let splitAt = 0;
   let len = 0;
   for (let i = 0; i < sentences.length - 1; i++) {
     const nextLen = len + sentences[i].length;
-    if (i > 0 && nextLen > 360) break;
+    if (i > 0 && nextLen > 750) break;
     len = nextLen;
     splitAt = i + 1;
   }
   const part1 = sentences.slice(0, splitAt).join("").trim();
   const part2 = sentences.slice(splitAt).join("").trim();
-  if (!part1 || !part2 || part1.length > 360) return [text];
+  if (!part1 || !part2 || part1.length > 750) return [text];
   return [part1, part2];
 }
 

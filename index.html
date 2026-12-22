@@ -1711,6 +1711,13 @@ body.light-mode #ask-selah-drawer {
                 <span class="text-lg">⚙️</span>
                 <div><div class="text-xs font-bold text-white">Reading, Translation &amp; Audio</div><div class="text-[10px] text-zinc-400">Font size, translation &amp; ambient sound</div></div>
               </button>
+                            <button type="button" id="menu-push-btn" onclick="toggleSelahPushReminders()" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/25 text-left transition">
+                <span class="text-lg">🔔</span>
+                <div>
+                  <div id="menu-push-title" class="text-xs font-bold text-amber-200">Daily Reminders</div>
+                  <div id="menu-push-sub" class="text-[10px] text-zinc-300">Get a calm 9 AM Scripture nudge</div>
+                </div>
+              </button>
               <button type="button" onclick="closeMenuDrawer(); startInteractiveTour();" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-left transition">
                 <span class="text-lg">👋</span>
                 <div><div class="text-xs font-bold text-sky-200">Take App Tour</div><div class="text-[10px] text-zinc-300">Step-by-step animated walkthrough</div></div>
@@ -10557,6 +10564,70 @@ window.showSelahBroadcast = function (data) {
     document.body.appendChild(overlay);
   } catch (e) {}
 };
+    const SELAH_PUSH_WORKER_URL = "https://selahscroll.activelifestyle321.workers.dev";
+
+async function toggleSelahPushReminders() {
+  const titleEl = document.getElementById("menu-push-title");
+  const subEl = document.getElementById("menu-push-sub");
+
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    alert("Push notifications aren't supported here. On iPhone, tap Share → Add to Home Screen first.");
+    return;
+  }
+
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const existing = await reg.pushManager.getSubscription();
+
+    if (existing) {
+      await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/unsubscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ endpoint: existing.endpoint })
+      }).catch(() => {});
+      await existing.unsubscribe();
+      if (titleEl) titleEl.textContent = "Daily Reminders";
+      if (subEl) subEl.textContent = "Reminders turned off — tap to enable";
+      alert("Daily reminders turned off.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      alert("Notifications are blocked. You can allow them anytime in browser settings.");
+      return;
+    }
+
+    const cfg = await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/config`).then((r) => r.json());
+    if (!cfg.enabled || !cfg.publicKey) {
+      alert("Reminders aren't configured on the server yet.");
+      return;
+    }
+
+    const pad = "=".repeat((4 - (cfg.publicKey.length % 4)) % 4);
+    const raw = atob((cfg.publicKey + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    const appServerKey = Uint8Array.from(raw, (c) => c.charCodeAt(0));
+
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: appServerKey
+    });
+
+    const res = await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/subscribe`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscription: sub.toJSON() })
+    });
+
+    if (!res.ok) throw new Error("Subscribe failed");
+    if (titleEl) titleEl.textContent = "Daily Reminders: On";
+    if (subEl) subEl.textContent = "You're subscribed — tap to turn off";
+    alert("Daily Bible reminders enabled!");
+  } catch (err) {
+    console.error("Push toggle error:", err);
+    alert("Could not update reminder settings. Please try again.");
+  }
+}
 </script>
 <script src="./sabbath-banner.js" data-mode="subtle" data-adventist-url="./adventist/" defer></script>
 </body>

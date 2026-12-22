@@ -8,6 +8,7 @@ const SHELL_FILES = [
 "./privacy/",
 "./terms/",
 "./adventist/",
+  "./sabbath-banner.js"
   "./manifest.json",
   "./selah-study-modules.js",
   "./bible-timeline.json",

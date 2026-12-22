@@ -2782,6 +2782,89 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener("input", updateBroadcastPreview);
       });
+            const pushWorkerUrl = "https://selahscroll.activelifestyle321.workers.dev";
+      contentArea.insertAdjacentHTML("beforeend", `
+        <div class="surface-card rounded-2xl border border-subtle p-5 space-y-4 mt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-primary">Phone Push Notifications (Web Push)</h3>
+              <p class="text-xs text-muted">Sends straight to subscribed phones via your Cloudflare Worker (works even when SelahScroll is closed).</p>
+            </div>
+            <span id="push-sub-count" class="badge-amber rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1 text-[11px] font-bold text-amber-300">Checking subscribers…</span>
+          </div>
+          <div class="grid gap-3 md:grid-cols-2">
+            <label class="block space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Title</span>
+              <input id="push-title" type="text" maxlength="80" placeholder="Happy Friday • SelahScroll" class="w-full rounded-xl border border-subtle bg-subtle px-3 py-2 text-xs text-primary" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Open Link (optional)</span>
+              <input id="push-url" type="url" placeholder="https://selahscrollai.github.io/" value="https://selahscrollai.github.io/" class="w-full rounded-xl border border-subtle bg-subtle px-3 py-2 text-xs text-primary" />
+            </label>
+          </div>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Message</span>
+            <textarea id="push-body" rows="3" maxlength="240" placeholder="Pause in Scripture today and check your local sunset time." class="w-full rounded-xl border border-subtle bg-subtle px-3 py-2 text-xs text-primary"></textarea>
+          </label>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="push-send-btn" class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 transition">Send Push Now</button>
+            <span id="push-send-status" class="text-xs text-muted"></span>
+          </div>
+        </div>
+      `);
+
+      const countEl = document.getElementById("push-sub-count");
+      const statusEl = document.getElementById("push-send-status");
+      const sendBtn = document.getElementById("push-send-btn");
+
+      (async () => {
+        try {
+          if (!state.user) return;
+          const token = await state.user.getIdToken();
+          const res = await fetch(`${pushWorkerUrl}/api/push/stats`, {
+            headers: { "Authorization": `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (res.ok && countEl) countEl.textContent = `${data.subscribers} subscriber${data.subscribers === 1 ? "" : "s"}`;
+          else if (countEl) countEl.textContent = data.error || "Push stats unavailable";
+        } catch {
+          if (countEl) countEl.textContent = "Could not load subscribers";
+        }
+      })();
+
+      if (sendBtn) {
+        sendBtn.addEventListener("click", async () => {
+          const title = (document.getElementById("push-title")?.value || "").trim();
+          const body = (document.getElementById("push-body")?.value || "").trim();
+          const url = (document.getElementById("push-url")?.value || "").trim() || "https://selahscrollai.github.io/";
+          if (!title || !body) {
+            if (statusEl) statusEl.textContent = "Enter both a title and message first.";
+            return;
+          }
+          sendBtn.disabled = true;
+          if (statusEl) statusEl.textContent = "Sending…";
+          try {
+            const token = await state.user.getIdToken();
+            const res = await fetch(`${pushWorkerUrl}/api/push/send`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+              },
+              body: JSON.stringify({ title, body, url })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to send");
+            if (statusEl) statusEl.textContent = `Sent to ${data.sent}/${data.total} (removed ${data.removed} expired).`;
+            if (countEl) countEl.textContent = `${Math.max(0, (data.total || 0) - (data.removed || 0))} subscribers`;
+            showToast(`Push sent to ${data.sent} device(s)!`);
+          } catch (err) {
+            if (statusEl) statusEl.textContent = err?.message || "Could not send push.";
+          } finally {
+            sendBtn.disabled = false;
+          }
+        });
+      }
     }
 
     // System Health & Monitoring View

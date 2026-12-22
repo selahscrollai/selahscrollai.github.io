@@ -1,14 +1,14 @@
-const APP_CACHE = "selah-app-v63";
+const APP_CACHE = "selah-app-v64";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
   "./",
   "./index.html",
   "./about/",
-"./privacy/",
-"./terms/",
-"./adventist/",
-  "./sabbath-banner.js"
+  "./privacy/",
+  "./terms/",
+  "./adventist/",
+  "./sabbath-banner.js",
   "./manifest.json",
   "./selah-study-modules.js",
   "./bible-timeline.json",
@@ -134,6 +134,7 @@ async function cacheFirst(event, req, cacheName) {
   }
   return res;
 }
+
 async function networkFirst(event, req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
@@ -149,6 +150,7 @@ async function networkFirst(event, req, cacheName) {
     throw err;
   }
 }
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -166,15 +168,56 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(cacheFirst(e, req, APP_CACHE));
     return;
   }
-    if (url.origin === self.location.origin && url.pathname.endsWith("/votd.json")) {
+
+  if (url.origin === self.location.origin && url.pathname.endsWith("/votd.json")) {
     e.respondWith(networkFirst(e, req, APP_CACHE));
     return;
   }
+
   if (url.origin === self.location.origin && (req.mode === "navigate" || /\.html$/i.test(url.pathname))) {
     e.respondWith(networkFirst(e, req, APP_CACHE));
     return;
   }
+
   if (url.origin === self.location.origin || STATIC_HOSTS.has(url.hostname)) {
     e.respondWith(staleWhileRevalidate(e, req, APP_CACHE, STATIC_HOSTS.has(url.hostname)));
   }
+});
+
+self.addEventListener("push", (event) => {
+  let data = {
+    title: "SelahScroll",
+    body: "Pause for a moment in Scripture today.",
+    url: "/",
+    tag: "selahscroll"
+  };
+  try {
+    if (event.data) data = { ...data, ...event.data.json() };
+  } catch (_) {}
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || "SelahScroll", {
+      body: data.body || "",
+      tag: data.tag || "selahscroll",
+      icon: "./images/scroll.jpg",
+      badge: "./images/scroll.jpg",
+      data: { url: data.url || "/" }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.includes(self.location.origin) && "focus" in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      return clients.openWindow(targetUrl);
+    })
+  );
 });

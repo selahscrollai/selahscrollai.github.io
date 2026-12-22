@@ -201,6 +201,7 @@ self.addEventListener("push", (event) => {
       tag: data.tag || "selahscroll",
       icon: "./images/scroll.jpg",
       badge: "./images/scroll.jpg",
+      vibrate: [200, 100, 200],
       data: { url: data.url || "/" }
     })
   );

@@ -1,8 +1,9 @@
 /* SelahScroll Shared Sabbath Sunset Banner (100% offline NOAA calculation)
  * Usage:
- *   Home page (subtle, Friday approaching + Sabbath hours only, dismissible):
- *     <script src="./sabbath-banner.js" data-mode="subtle" defer></script>
- *   Adventist Corner (full, always shows next Sabbath + optional location button):
+ *   Home page (subtle, Friday approaching + Sabbath hours only, dismissible, auto-lifts above mobile dock & #plan-reminder):
+ *     <script src="./sabbath-banner.js" data-mode="subtle" data-adventist-url="./adventist/" defer></script>
+ *   Adventist Corner (full, compact bar inside .app-chrome Sun–Thu + full card below .welcome-frame;
+ *                     promotes glowing greeting banner above the fold when Sabbath is approaching/active):
  *     <script src="../sabbath-banner.js" data-mode="full" defer></script>
  */
 (function () {
@@ -35,6 +36,14 @@
     );
   }
 
+  function clearLocation() {
+    try { localStorage.removeItem(LOC_KEY); } catch (_) {}
+  }
+
+  function saveLocation(loc) {
+    try { localStorage.setItem(LOC_KEY, JSON.stringify(loc)); } catch (_) {}
+  }
+
   function loadLocation() {
     try {
       const raw = localStorage.getItem(LOC_KEY);
@@ -44,7 +53,6 @@
         const label = typeof p.label === "string" && p.label.trim() ? p.label.trim() : "Local";
         return { lat: p.lat, lng: p.lng, tz: p.tz, label };
       }
-      // Remove corrupted saved location data so it cannot break future loads
       clearLocation();
     } catch (_) {
       clearLocation();
@@ -52,15 +60,6 @@
     return DEFAULT_LOC;
   }
 
-  function saveLocation(loc) {
-    try { localStorage.setItem(LOC_KEY, JSON.stringify(loc)); } catch (_) {}
-  }
-
-  function clearLocation() {
-    try { localStorage.removeItem(LOC_KEY); } catch (_) {}
-  }
-
-  // Extract local calendar date parts (year, month 1-12, day 1-31, weekday 0=Sun..6=Sat) in a timezone
   function getLocalDateParts(date, timeZone) {
     const fmt = new Intl.DateTimeFormat("en-US", {
       timeZone,
@@ -80,11 +79,11 @@
     };
   }
 
-  // NOAA solar sunset formula (returns approximate UTC Date for sunset on local calendar y/m/d)
+  // NOAA solar sunset approximation (returns UTC Date for sunset on local calendar y/m/d)
   function computeSunsetUTC(year, month, day, lat, lng) {
     const deg2rad = Math.PI / 180;
     const rad2deg = 180 / Math.PI;
-    const zenith = 90.833; // Official sunset zenith (includes refraction + solar radius)
+    const zenith = 90.833;
 
     const n1 = Math.floor((275 * month) / 9);
     const n2 = Math.floor((month + 9) / 12);
@@ -108,7 +107,7 @@
     const cosDec = Math.cos(Math.asin(sinDec));
     const cosH = (Math.cos(zenith * deg2rad) - sinDec * Math.sin(lat * deg2rad)) / (cosDec * Math.cos(lat * deg2rad));
 
-    if (cosH < -1 || cosH > 1) return null; // Polar day/night guard
+    if (cosH < -1 || cosH > 1) return null;
 
     const H = rad2deg * Math.acos(cosH) / 15;
     const T = H + RA - 0.06571 * t - 6.622;
@@ -117,8 +116,7 @@
 
     const utcBase = Date.UTC(year, month - 1, day, 0, 0, 0);
     let sunsetMs = utcBase + UT * 3600 * 1000;
-    // Handle locations where UTC sunset rolls across midnight relative to local date
-    const offsetHint = -lng / 15; // rough local UTC offset in hours
+    const offsetHint = -lng / 15;
     const expectedUtcHour = (18 + offsetHint + 48) % 24;
     if (UT - expectedUtcHour < -12) sunsetMs += 86400000;
     if (UT - expectedUtcHour > 12) sunsetMs -= 86400000;
@@ -152,47 +150,45 @@
 
   function getSabbathState(now, loc) {
     try {
-    if (!loc || !isValidCoords(loc.lat, loc.lng) || !isValidTimezone(loc.tz)) return null;
-    const p = getLocalDateParts(now, loc.tz);
-    // Find nearest relevant Friday relative to current local day
-    let daysToFriday = (5 - p.weekday + 7) % 7;
-    if (p.weekday === 6) daysToFriday = -1; // Saturday: yesterday was Friday
+      if (!loc || !isValidCoords(loc.lat, loc.lng) || !isValidTimezone(loc.tz)) return null;
+      const p = getLocalDateParts(now, loc.tz);
+      let daysToFriday = (5 - p.weekday + 7) % 7;
+      if (p.weekday === 6) daysToFriday = -1;
 
-    const friDate = addCalendarDays(p.year, p.month, p.day, daysToFriday);
-    const satDate = addCalendarDays(friDate.year, friDate.month, friDate.day, 1);
+      const friDate = addCalendarDays(p.year, p.month, p.day, daysToFriday);
+      const satDate = addCalendarDays(friDate.year, friDate.month, friDate.day, 1);
 
-    let friSunset = computeSunsetUTC(friDate.year, friDate.month, friDate.day, loc.lat, loc.lng);
-    let satSunset = computeSunsetUTC(satDate.year, satDate.month, satDate.day, loc.lat, loc.lng);
-    if (!friSunset || !satSunset) return null;
-
-    // If it's Saturday after sunset, advance to next week's Friday/Saturday
-    if (now.getTime() >= satSunset.getTime()) {
-      const nextFri = addCalendarDays(friDate.year, friDate.month, friDate.day, 7);
-      const nextSat = addCalendarDays(nextFri.year, nextFri.month, nextFri.day, 1);
-      friSunset = computeSunsetUTC(nextFri.year, nextFri.month, nextFri.day, loc.lat, loc.lng);
-      satSunset = computeSunsetUTC(nextSat.year, nextSat.month, nextSat.day, loc.lat, loc.lng);
+      let friSunset = computeSunsetUTC(friDate.year, friDate.month, friDate.day, loc.lat, loc.lng);
+      let satSunset = computeSunsetUTC(satDate.year, satDate.month, satDate.day, loc.lat, loc.lng);
       if (!friSunset || !satSunset) return null;
-      return {
-        state: "upcoming",
-        fridayKey: `${nextFri.year}-${nextFri.month}-${nextFri.day}`,
-        friSunset,
-        satSunset,
-        msUntilStart: friSunset.getTime() - now.getTime(),
-        msUntilEnd: satSunset.getTime() - now.getTime()
-      };
-    }
 
-    const fridayKey = `${friDate.year}-${friDate.month}-${friDate.day}`;
-    const msUntilStart = friSunset.getTime() - now.getTime();
-    const msUntilEnd = satSunset.getTime() - now.getTime();
+      if (now.getTime() >= satSunset.getTime()) {
+        const nextFri = addCalendarDays(friDate.year, friDate.month, friDate.day, 7);
+        const nextSat = addCalendarDays(nextFri.year, nextFri.month, nextFri.day, 1);
+        friSunset = computeSunsetUTC(nextFri.year, nextFri.month, nextFri.day, loc.lat, loc.lng);
+        satSunset = computeSunsetUTC(nextSat.year, nextSat.month, nextSat.day, loc.lat, loc.lng);
+        if (!friSunset || !satSunset) return null;
+        return {
+          state: "upcoming",
+          fridayKey: `${nextFri.year}-${nextFri.month}-${nextFri.day}`,
+          friSunset,
+          satSunset,
+          msUntilStart: friSunset.getTime() - now.getTime(),
+          msUntilEnd: satSunset.getTime() - now.getTime()
+        };
+      }
 
-    if (now.getTime() >= friSunset.getTime() && now.getTime() < satSunset.getTime()) {
-      return { state: "active", fridayKey, friSunset, satSunset, msUntilStart: 0, msUntilEnd };
-    }
-    if (msUntilStart > 0 && msUntilStart <= APPROACHING_MS) {
-      return { state: "approaching", fridayKey, friSunset, satSunset, msUntilStart, msUntilEnd };
-    }
-    return { state: "upcoming", fridayKey, friSunset, satSunset, msUntilStart, msUntilEnd };
+      const fridayKey = `${friDate.year}-${friDate.month}-${friDate.day}`;
+      const msUntilStart = friSunset.getTime() - now.getTime();
+      const msUntilEnd = satSunset.getTime() - now.getTime();
+
+      if (now.getTime() >= friSunset.getTime() && now.getTime() < satSunset.getTime()) {
+        return { state: "active", fridayKey, friSunset, satSunset, msUntilStart: 0, msUntilEnd };
+      }
+      if (msUntilStart > 0 && msUntilStart <= APPROACHING_MS) {
+        return { state: "approaching", fridayKey, friSunset, satSunset, msUntilStart, msUntilEnd };
+      }
+      return { state: "upcoming", fridayKey, friSunset, satSunset, msUntilStart, msUntilEnd };
     } catch (_) {
       return null;
     }
@@ -210,11 +206,82 @@
       .selah-sabbath-wrap *, .selah-sabbath-wrap *::before, .selah-sabbath-wrap *::after {
         box-sizing: border-box;
       }
-      /* FULL MODE (in-flow inside Adventist Corner) */
+
+      /* COMPACT BAR (docked inside .app-chrome on Adventist Corner Sun–Thu) */
+      .selah-sabbath-chrome-strip {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 14px 8px;
+      }
+      .selah-sabbath-compact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 191, 36, 0.25);
+        background: linear-gradient(90deg, rgba(251, 191, 36, 0.11), rgba(52, 211, 153, 0.08));
+        color: #fafafa;
+        font-size: 12.5px;
+        line-height: 1.25;
+      }
+      html.light-mode .selah-sabbath-compact,
+      body.light-mode .selah-sabbath-compact {
+        background: linear-gradient(90deg, rgba(254, 243, 199, 0.88), rgba(209, 250, 229, 0.65));
+        border-color: rgba(180, 83, 9, 0.24);
+        color: #1c1917;
+      }
+      .selah-sabbath-compact-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .selah-sabbath-compact-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .selah-sabbath-compact strong {
+        color: #fbbf24;
+        font-weight: 700;
+      }
+      html.light-mode .selah-sabbath-compact strong,
+      body.light-mode .selah-sabbath-compact strong {
+        color: #92400e;
+      }
+      .selah-sabbath-jump {
+        border: 0;
+        background: rgba(251, 191, 36, 0.16);
+        color: #fde68a;
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .selah-sabbath-jump:hover { background: rgba(251, 191, 36, 0.26); }
+      html.light-mode .selah-sabbath-jump,
+      body.light-mode .selah-sabbath-jump {
+        background: rgba(180, 83, 9, 0.12);
+        color: #92400e;
+      }
+
+      /* FULL CARD (below .welcome-frame Sun–Thu, OR promoted inside .app-chrome Fri approaching -> Sat sunset) */
       .selah-sabbath-full {
         max-width: 920px;
-        margin: 10px auto 0;
-        padding: 0 16px;
+        margin: 14px auto 18px;
+        padding: 0;
+      }
+      .selah-sabbath-full.in-chrome {
+        margin: 0 auto;
+        padding: 0 14px 10px;
       }
       .selah-sabbath-card {
         display: flex;
@@ -239,8 +306,9 @@
       .selah-sabbath-card.is-approaching {
         border-color: rgba(251, 191, 36, 0.45);
       }
-      html.light-mode .selah-sabbath-card {
-        background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(209, 250, 229, 0.72));
+      html.light-mode .selah-sabbath-card,
+      body.light-mode .selah-sabbath-card {
+        background: linear-gradient(135deg, rgba(254, 243, 199, 0.94), rgba(209, 250, 229, 0.72));
         border-color: rgba(180, 83, 9, 0.28);
         color: #1c1917;
       }
@@ -268,14 +336,16 @@
         color: #fbbf24;
         margin-right: 6px;
       }
-      html.light-mode .selah-sabbath-title {
+      html.light-mode .selah-sabbath-title,
+      body.light-mode .selah-sabbath-title {
         color: #92400e;
       }
       .selah-sabbath-sub {
-        color: rgba(250, 250, 250, 0.82);
+        color: rgba(250, 250, 250, 0.84);
         font-size: 13px;
       }
-      html.light-mode .selah-sabbath-sub {
+      html.light-mode .selah-sabbath-sub,
+      body.light-mode .selah-sabbath-sub {
         color: #44403c;
       }
       .selah-sabbath-actions {
@@ -298,7 +368,8 @@
         transition: opacity 0.2s, background 0.2s;
       }
       .selah-sabbath-btn:hover { background: rgba(251, 191, 36, 0.24); }
-      html.light-mode .selah-sabbath-btn {
+      html.light-mode .selah-sabbath-btn,
+      body.light-mode .selah-sabbath-btn {
         background: rgba(180, 83, 9, 0.1);
         border-color: rgba(180, 83, 9, 0.3);
         color: #92400e;
@@ -315,7 +386,7 @@
       }
       .selah-sabbath-close:hover { opacity: 1; }
 
-      /* SUBTLE MODE (slim dismissible bottom pill on main Home page) */
+      /* SUBTLE MODE (homepage floating pill — auto-positioned above #mobile-bottom-dock & #plan-reminder) */
       .selah-sabbath-subtle {
         position: fixed;
         bottom: max(14px, env(safe-area-inset-bottom));
@@ -324,6 +395,7 @@
         z-index: 60;
         width: calc(100% - 28px);
         max-width: 480px;
+        transition: bottom 0.22s ease;
       }
       .selah-sabbath-subtle .selah-sabbath-card {
         backdrop-filter: blur(12px);
@@ -333,7 +405,8 @@
         padding: 10px 12px 10px 14px;
         flex-wrap: nowrap;
       }
-      html.light-mode .selah-sabbath-subtle .selah-sabbath-card {
+      html.light-mode .selah-sabbath-subtle .selah-sabbath-card,
+      body.light-mode .selah-sabbath-subtle .selah-sabbath-card {
         background: rgba(255, 251, 235, 0.96);
         box-shadow: 0 10px 26px rgba(180, 83, 9, 0.18);
       }
@@ -344,55 +417,178 @@
     document.head.appendChild(style);
   }
 
-  let container = null;
+  let chromeContainer = null;
+  let fullContainer = null;
+  let subtleContainer = null;
+  let barsObserver = null;
+  let domObserver = null;
+  const observedEls = new WeakSet();
 
-  function render() {
-    const loc = loadLocation();
-    const info = getSabbathState(new Date(), loc);
-    if (!info) {
-      if (container) {
-        container.remove();
-        container = null;
+  function clearAll() {
+    if (chromeContainer) { chromeContainer.remove(); chromeContainer = null; }
+    if (fullContainer) { fullContainer.remove(); fullContainer = null; }
+    if (subtleContainer) { subtleContainer.remove(); subtleContainer = null; }
+  }
+
+  function notifyChromeResize() {
+    // Lets adventist/index.html syncChromeHeight() immediately recalculate --chrome-h
+    try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+  }
+
+  function isElementVisible(el) {
+    if (!el) return false;
+    const style = window.getComputedStyle(el);
+    return (
+      style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      parseFloat(style.opacity || "1") > 0 &&
+      el.getBoundingClientRect().height > 0
+    );
+  }
+
+  // Lift subtle homepage pill above #mobile-bottom-dock and #plan-reminder without ever overlapping either
+  function positionSubtleBanner() {
+    if (!subtleContainer) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    let floorPx = 14;
+
+    const dock = document.getElementById("mobile-bottom-dock");
+    if (isElementVisible(dock)) {
+      const rect = dock.getBoundingClientRect();
+      if (rect.bottom > vh - 40) {
+        floorPx = Math.max(floorPx, Math.ceil(vh - rect.top) + 10);
       }
+    }
+
+    const reminder = document.getElementById("plan-reminder");
+    if (reminder && !reminder.classList.contains("hidden") && isElementVisible(reminder)) {
+      const rect = reminder.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > vh - 220) {
+        floorPx = Math.max(floorPx, Math.ceil(vh - rect.top) + 10);
+      }
+    }
+
+    // Compute safe clearance below any visible top header/chrome element
+    let topClearPx = 10;
+    document.querySelectorAll("header, .app-chrome, [role='banner']").forEach((hdr) => {
+      if (!isElementVisible(hdr)) return;
+      const rect = hdr.getBoundingClientRect();
+      if (rect.top <= 16 && rect.bottom > 0) {
+        topClearPx = Math.max(topClearPx, Math.ceil(rect.bottom) + 10);
+      }
+    });
+
+    const bannerHeight = Math.ceil(subtleContainer.getBoundingClientRect().height || 64);
+    const safeGap = 12;
+    const fitsAboveBottomBars = vh <= 0 || (floorPx + bannerHeight + safeGap <= vh - topClearPx);
+    const fitsBelowHeader = vh > 0 && (topClearPx + bannerHeight + safeGap <= vh - floorPx);
+
+    if (fitsAboveBottomBars) {
+      subtleContainer.style.visibility = "visible";
+      subtleContainer.style.pointerEvents = "auto";
+      subtleContainer.style.top = "auto";
+      subtleContainer.style.bottom = `max(${floorPx}px, env(safe-area-inset-bottom))`;
+    } else if (fitsBelowHeader) {
+      subtleContainer.style.visibility = "visible";
+      subtleContainer.style.pointerEvents = "auto";
+      subtleContainer.style.bottom = "auto";
+      subtleContainer.style.top = `max(${topClearPx}px, env(safe-area-inset-top))`;
+    } else {
+      // Neither position has safe clearance—temporarily hide rather than overlapping UI chrome
+      subtleContainer.style.visibility = "hidden";
+      subtleContainer.style.pointerEvents = "none";
+    }
+  }
+
+  let repositionRaf = null;
+  function scheduleReposition() {
+    if (repositionRaf !== null) return;
+    const run = () => {
+      repositionRaf = null;
+      observeBarElements();
+      positionSubtleBanner();
+    };
+    if (typeof requestAnimationFrame === "function") {
+      repositionRaf = requestAnimationFrame(run);
+    } else {
+      repositionRaf = setTimeout(run, 16);
+    }
+  }
+
+  function findBarsParent() {
+    const dock = document.getElementById("mobile-bottom-dock");
+    const reminder = document.getElementById("plan-reminder");
+    if (dock && reminder && dock.parentNode && dock.parentNode === reminder.parentNode) {
+      return dock.parentNode;
+    }
+    if (dock && reminder) {
+      let node = dock.parentNode;
+      while (node && node !== document) {
+        if (node.contains(reminder)) return node;
+        node = node.parentNode;
+      }
+    }
+    return document.body;
+  }
+
+  function observeBarElements() {
+    if (!barsObserver) return;
+    ["mobile-bottom-dock", "plan-reminder"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !observedEls.has(el)) {
+        barsObserver.observe(el, { attributes: true, attributeFilter: ["class", "style"] });
+        observedEls.add(el);
+      }
+    });
+  }
+
+  function watchHomepageBars() {
+    if (typeof MutationObserver === "undefined") return;
+    if (!barsObserver) {
+      barsObserver = new MutationObserver(() => scheduleReposition());
+    }
+    observeBarElements();
+    if (!domObserver && document.body) {
+      const target = findBarsParent() || document.body;
+      domObserver = new MutationObserver((mutations) => {
+        // Ignore mutations that only touch our own banner node
+        const hasRelevant = mutations.some(
+          (m) => !(subtleContainer && subtleContainer.contains(m.target))
+        );
+        if (hasRelevant) scheduleReposition();
+      });
+      domObserver.observe(target, { childList: true, subtree: true });
+    }
+  }
+
+  function jumpToFullBanner() {
+    if (!fullContainer) return;
+    if (fullContainer.offsetParent !== null) {
+      fullContainer.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-
-    // Subtle mode: show ONLY when approaching or active, and respect per-weekend dismissal
-    if (MODE === "subtle") {
-      if (info.state === "upcoming") {
-        if (container) container.remove(), (container = null);
-        return;
-      }
-      try {
-        if (localStorage.getItem(DISMISS_KEY) === info.fridayKey) {
-          if (container) container.remove(), (container = null);
-          return;
+    const welcomeTab = document.querySelector(
+      '[data-tab="welcome"], #tab-welcome, [aria-controls="view-welcome"]'
+    );
+    if (welcomeTab && typeof welcomeTab.click === "function") {
+      welcomeTab.click();
+      setTimeout(() => {
+        if (fullContainer && fullContainer.offsetParent !== null) {
+          fullContainer.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-      } catch (_) {}
+      }, 60);
     }
+  }
 
-    injectStyles();
-
-    if (!container) {
-      container = document.createElement("div");
-      container.className = `selah-sabbath-wrap ${MODE === "full" ? "selah-sabbath-full" : "selah-sabbath-subtle"}`;
-      if (MODE === "full") {
-        const main = document.querySelector("main");
-        if (main && main.parentNode) main.parentNode.insertBefore(container, main);
-        else document.body.appendChild(container);
-      } else {
-        document.body.appendChild(container);
-      }
-    }
-
+  function buildFullCard(info, loc) {
     const friStr = fmtTime(info.friSunset, loc.tz);
     const satStr = fmtTime(info.satSunset, loc.tz);
+    const isCustomLoc = loc.label !== DEFAULT_LOC.label;
+    const locNote = isCustomLoc ? "device time zone" : loc.label;
 
     let title = "";
     let sub = "";
     let icon = "🕯️";
-    const isCustomLoc = loc.label !== DEFAULT_LOC.label;
-    const locNote = isCustomLoc ? "device time zone" : loc.label;
     if (info.state === "active") {
       title = "Happy Sabbath";
       sub = `Ends Saturday around ${satStr} (approx., ${locNote})`;
@@ -407,7 +603,6 @@
       icon = "🕰️";
     }
 
-    container.innerHTML = "";
     const card = document.createElement("div");
     card.className = `selah-sabbath-card is-${info.state}`;
     card.setAttribute("role", "status");
@@ -442,11 +637,12 @@
       const locBtn = document.createElement("button");
       locBtn.type = "button";
       locBtn.className = "selah-sabbath-btn";
-      const isCustom = loc.label !== DEFAULT_LOC.label;
-      locBtn.textContent = isCustom ? "Reset to Jamaica" : "Use my location";
-      locBtn.title = isCustom ? "Using your device time zone for approximate local sunset" : "Uses your location and device time zone for approximate sunset";
+      locBtn.textContent = isCustomLoc ? "Reset to Jamaica" : "Use my location";
+      locBtn.title = isCustomLoc
+        ? "Using your device time zone for approximate local sunset"
+        : "Uses your location and device time zone for approximate sunset";
       locBtn.addEventListener("click", () => {
-        if (isCustom) {
+        if (isCustomLoc) {
           clearLocation();
           render();
           return;
@@ -492,22 +688,152 @@
       closeBtn.textContent = "×";
       closeBtn.addEventListener("click", () => {
         try { localStorage.setItem(DISMISS_KEY, info.fridayKey); } catch (_) {}
-        if (container) container.remove(), (container = null);
+        clearAll();
       });
       actions.appendChild(closeBtn);
     }
 
     card.appendChild(actions);
-    container.appendChild(card);
+    return card;
   }
 
-  // Expose helper for testing in console if ever needed
-  window.SelahSabbathBanner = { computeSunsetUTC, getSabbathState, isValidCoords, isValidTimezone, refresh: render };
+  function render() {
+    const loc = loadLocation();
+    const info = getSabbathState(new Date(), loc);
+    if (!info) {
+      clearAll();
+      if (MODE === "full") notifyChromeResize();
+      return;
+    }
+
+    injectStyles();
+
+    if (MODE === "subtle") {
+      if (info.state === "upcoming") {
+        clearAll();
+        return;
+      }
+      try {
+        if (localStorage.getItem(DISMISS_KEY) === info.fridayKey) {
+          clearAll();
+          return;
+        }
+      } catch (_) {}
+
+      if (!subtleContainer) {
+        subtleContainer = document.createElement("div");
+        subtleContainer.className = "selah-sabbath-wrap selah-sabbath-subtle";
+        document.body.appendChild(subtleContainer);
+      }
+      subtleContainer.innerHTML = "";
+      subtleContainer.appendChild(buildFullCard(info, loc));
+      watchHomepageBars();
+      positionSubtleBanner();
+      return;
+    }
+
+    // FULL MODE (Adventist Corner)
+    const chrome = document.querySelector(".app-chrome");
+    const welcomeFrame = document.querySelector(".welcome-frame");
+    const isUrgent = info.state === "approaching" || info.state === "active";
+
+    if (isUrgent) {
+      // Promote full glowing greeting banner inside .app-chrome above the fold
+      if (fullContainer) { fullContainer.remove(); fullContainer = null; }
+      if (!chromeContainer) {
+        chromeContainer = document.createElement("div");
+        chromeContainer.className = "selah-sabbath-wrap selah-sabbath-full in-chrome";
+        if (chrome) chrome.appendChild(chromeContainer);
+        else {
+          const main = document.querySelector("main");
+          if (main && main.parentNode) main.parentNode.insertBefore(chromeContainer, main);
+          else document.body.appendChild(chromeContainer);
+        }
+      } else {
+        chromeContainer.className = "selah-sabbath-wrap selah-sabbath-full in-chrome";
+      }
+      chromeContainer.innerHTML = "";
+      chromeContainer.appendChild(buildFullCard(info, loc));
+      notifyChromeResize();
+      return;
+    }
+
+    // Sun–Thu: compact one-line bar inside .app-chrome + full card cleanly below .welcome-frame
+    const friStr = fmtTime(info.friSunset, loc.tz);
+    const isCustomLoc = loc.label !== DEFAULT_LOC.label;
+    const locShort = isCustomLoc ? "Local" : loc.label;
+
+    if (!chromeContainer) {
+      chromeContainer = document.createElement("div");
+      chromeContainer.className = "selah-sabbath-wrap selah-sabbath-chrome-strip";
+      if (chrome) chrome.appendChild(chromeContainer);
+      else {
+        const main = document.querySelector("main");
+        if (main && main.parentNode) main.parentNode.insertBefore(chromeContainer, main);
+        else document.body.appendChild(chromeContainer);
+      }
+    } else {
+      chromeContainer.className = "selah-sabbath-wrap selah-sabbath-chrome-strip";
+    }
+
+    chromeContainer.innerHTML = "";
+    const compact = document.createElement("div");
+    compact.className = "selah-sabbath-compact";
+    compact.setAttribute("role", "status");
+
+    const left = document.createElement("div");
+    left.className = "selah-sabbath-compact-left";
+    const cIcon = document.createElement("span");
+    cIcon.setAttribute("aria-hidden", "true");
+    cIcon.textContent = "🕯️";
+    const cText = document.createElement("span");
+    cText.className = "selah-sabbath-compact-text";
+    const strong = document.createElement("strong");
+    strong.textContent = "Next Sabbath: ";
+    cText.appendChild(strong);
+    cText.appendChild(document.createTextNode(`Fri ~${friStr} • ${locShort}`));
+    left.appendChild(cIcon);
+    left.appendChild(cText);
+    compact.appendChild(left);
+
+    const jumpBtn = document.createElement("button");
+    jumpBtn.type = "button";
+    jumpBtn.className = "selah-sabbath-jump";
+    jumpBtn.textContent = "Details ↓";
+    jumpBtn.addEventListener("click", jumpToFullBanner);
+    compact.appendChild(jumpBtn);
+    chromeContainer.appendChild(compact);
+
+    if (!fullContainer) {
+      fullContainer = document.createElement("div");
+      fullContainer.className = "selah-sabbath-wrap selah-sabbath-full";
+      if (welcomeFrame && welcomeFrame.parentNode) {
+        welcomeFrame.parentNode.insertBefore(fullContainer, welcomeFrame.nextSibling);
+      } else {
+        const main = document.querySelector("main");
+        if (main) main.appendChild(fullContainer);
+        else document.body.appendChild(fullContainer);
+      }
+    }
+    fullContainer.innerHTML = "";
+    fullContainer.appendChild(buildFullCard(info, loc));
+    notifyChromeResize();
+  }
+
+  window.SelahSabbathBanner = {
+    computeSunsetUTC,
+    getSabbathState,
+    isValidCoords,
+    isValidTimezone,
+    refresh: render
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", render);
   } else {
     render();
   }
+  window.addEventListener("resize", () => { if (MODE === "subtle") positionSubtleBanner(); }, { passive: true });
+  window.addEventListener("orientationchange", () => { if (MODE === "subtle") setTimeout(positionSubtleBanner, 120); }, { passive: true });
   setInterval(render, 60000);
 })();

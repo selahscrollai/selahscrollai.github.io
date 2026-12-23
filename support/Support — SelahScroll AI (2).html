@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Help keep SelahScroll AI growing — support hosting, AI Bible study tools, voice narration, and free Scripture access for everyone." />
+  <link rel="canonical" href="https://selahscrollai.github.io/support/" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Support — SelahScroll AI</title>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-SX9QNRF77P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("selahscroll_state_v2");
+        if (raw) {
+          var st = JSON.parse(raw);
+          if (st && st.theme === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #07080e;
+      --topbar-bg: rgba(7, 8, 14, 0.86);
+      --surface: #10131b;
+      --surface-soft: #161a26;
+      --surface-hover: #1d2232;
+      --border: #262c3d;
+      --border-soft: rgba(38, 44, 61, 0.72);
+      --heading: #ffffff;
+      --text: #f4f5f8;
+      --body: #d3d8e4;
+      --text-muted: #949eb5;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f5c451;
+      --gold-strong: #f59e0b;
+      --gold-soft: rgba(245, 196, 81, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
+      --menu-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      --hero-inner:
+        radial-gradient(circle at 16% 10%, rgba(245, 196, 81, 0.25), transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.19), transparent 42%),
+        radial-gradient(circle at 50% 98%, rgba(16, 185, 129, 0.18), transparent 46%),
+        linear-gradient(165deg, #131726 0%, #0c0f18 56%, #0d161b 100%);
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --topbar-bg: rgba(246, 247, 251, 0.9);
+      --surface: #ffffff;
+      --surface-soft: #f1f4fa;
+      --surface-hover: #e5ebf5;
+      --border: #dde3ef;
+      --border-soft: #cbd5e1;
+      --heading: #0f172a;
+      --text: #18181b;
+      --body: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --gold: #b45309;
+      --gold-strong: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.11);
+      --emerald: #047857;
+      --emerald-soft: rgba(16, 185, 129, 0.11);
+      --rose: #e11d48;
+      --shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+      --menu-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --hero-inner:
+        radial-gradient(circle at 16% 10%, rgba(245, 196, 81, 0.28), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 98%, rgba(16, 185, 129, 0.16), transparent 48%),
+        linear-gradient(165deg, #fffdf7 0%, #f7faff 55%, #f2fbf8 100%);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--gold);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 850;
+      color: var(--heading);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.25), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      color: var(--gold);
+    }
+
+    .brand-ai { color: var(--gold); }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* GLOWING HERO FRAME */
+    @keyframes spinGlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    @keyframes pulseEmblem {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.28), 0 12px 30px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 26px 4px rgba(245, 196, 81, 0.24), 0 12px 30px rgba(0, 0, 0, 0.35); }
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: 28px;
+      padding: 3px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow:
+        0 0 38px rgba(245, 196, 81, 0.24),
+        0 0 64px rgba(56, 189, 248, 0.16),
+        0 26px 65px rgba(0, 0, 0, 0.58);
+    }
+
+    html[data-theme="light"] .hero-frame {
+      box-shadow:
+        0 0 30px rgba(245, 158, 11, 0.22),
+        0 0 50px rgba(14, 165, 233, 0.16),
+        0 18px 44px rgba(15, 23, 42, 0.1);
+    }
+
+    .hero-frame-spin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 230%;
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from 0deg,
+        #ffe07a 0deg,
+        #f59e0b 45deg,
+        transparent 95deg,
+        #38bdf8 145deg,
+        #0ea5e9 185deg,
+        transparent 235deg,
+        #34d399 285deg,
+        #10b981 315deg,
+        #ffe07a 360deg
+      );
+      animation: spinGlow 8.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 25.5px;
+      background: var(--hero-inner);
+      padding: 18px 22px 22px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(44px);
+      opacity: 0.36;
+      pointer-events: none;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .hero-orb.gold {
+      width: 190px; height: 190px;
+      background: #f5c451;
+      top: -65px; left: -35px;
+    }
+
+    .hero-orb.sky {
+      width: 160px; height: 160px;
+      background: #38bdf8;
+      top: -30px; right: -55px;
+      animation-delay: -2s;
+    }
+
+    .hero-orb.emerald {
+      width: 190px; height: 190px;
+      background: #10b981;
+      bottom: -80px; right: -30px;
+      animation-delay: -4s;
+    }
+
+    .hero-emblem {
+      position: relative;
+      z-index: 1;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.24), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      color: #f5c451;
+      animation: pulseEmblem 4.5s ease-in-out infinite;
+    }
+
+    html[data-theme="light"] .hero-emblem {
+      color: #b45309;
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.3), rgba(56, 189, 248, 0.18));
+    }
+
+    .pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 760;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto 10px;
+      max-width: 720px;
+      font-size: clamp(26px, 5.8vw, 40px);
+      line-height: 1.09;
+      font-weight: 860;
+      color: var(--heading);
+      letter-spacing: -0.028em;
+    }
+
+    .hero-card h1 span {
+      background: linear-gradient(135deg, #f5c451 0%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="light"] .hero-card h1 span {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto 12px;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--body);
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @keyframes btnShimmer {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      55%, 100% { transform: translateX(260%) skewX(-18deg); }
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 240, 186, 0.85);
+      background: linear-gradient(180deg, #ffe58a 0%, #f5b726 52%, #ea7b10 100%);
+      color: #1a1000;
+      font-size: 15.5px;
+      font-weight: 880;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      box-shadow:
+        0 14px 34px rgba(245, 158, 11, 0.52),
+        0 0 28px rgba(251, 146, 60, 0.32),
+        inset 0 2px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 6px rgba(180, 83, 9, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      animation: btnShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 16px 36px rgba(245, 158, 11, 0.52),
+        0 0 28px rgba(249, 115, 22, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(96, 210, 255, 0.72);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 46%, #059669 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 26px rgba(14, 165, 233, 0.36),
+        0 0 22px rgba(16, 185, 129, 0.24),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -2px 5px rgba(3, 105, 161, 0.32);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    html[data-theme="light"] .btn-secondary {
+      color: #0c4a6e;
+      border-color: rgba(2, 132, 199, 0.5);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(16, 185, 129, 0.16) 100%);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(125, 211, 252, 0.85);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34) 0%, rgba(16, 185, 129, 0.3) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .verse-box {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      border-left: 4px solid #f5c451;
+      background: rgba(245, 196, 81, 0.09);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--heading);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    html[data-theme="light"] .verse-box {
+      border-color: rgba(15, 23, 42, 0.1);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .verse-box strong { color: var(--gold); font-weight: 760; }
+
+    .promise-bar {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 660;
+      max-width: 660px;
+    }
+
+    /* SECTIONS */
+    .section { margin-bottom: 32px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 820;
+      color: var(--heading);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* IMPACT GRID */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .impact-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .impact-card:hover {
+      border-color: rgba(245, 196, 81, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .impact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .impact-card h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 760;
+      color: var(--heading);
+    }
+
+    .impact-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* CURRENCY TOGGLE */
+    .currency-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      gap: 4px;
+    }
+
+    .currency-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 760;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .currency-toggle button.active {
+      background: var(--gold);
+      color: #09090b;
+    }
+
+    /* TIERS */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 13px;
+    }
+
+    .tier-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 196, 81, 0.6);
+    }
+
+    .tier-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.2), var(--shadow);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+
+    .tier-name {
+      margin: 0 0 6px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--heading);
+      padding-right: 72px;
+    }
+
+    .tier-price {
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .tier-price small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tier-alt {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 4px 0 12px;
+    }
+
+    .perk-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--body);
+      flex: 1;
+    }
+
+    .perk-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .perk-check { color: var(--emerald); font-weight: 900; flex-shrink: 0; }
+
+    .tier-select-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tier-card.selected .tier-select-btn {
+      background: linear-gradient(135deg, #f5c451, #f59e0b);
+      border-color: transparent;
+      color: #09090b;
+    }
+
+    /* BUILDER CARD */
+    .builder-card {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 760;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.16);
+    }
+
+    .field input[readonly] {
+      cursor: not-allowed;
+      opacity: 0.9;
+      font-weight: 750;
+      color: var(--gold);
+    }
+
+    /* CUSTOM MODERN DROPDOWN */
+    .custom-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .cs-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .cs-trigger:hover { background: var(--surface-hover); }
+
+    .custom-select.open .cs-trigger {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.18);
+    }
+
+    .field.error .cs-trigger,
+    .field.error input {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+    }
+
+    .cs-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .cs-trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cs-trigger-text.placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cs-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .custom-select.open .cs-chevron {
+      transform: rotate(180deg);
+      color: var(--gold);
+    }
+
+    .cs-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 0;
+      right: 0;
+      z-index: 35;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--menu-shadow);
+      display: none;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .custom-select.open .cs-menu { display: block; }
+
+    .cs-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .cs-option:hover { background: var(--surface-soft); }
+
+    .cs-option.active {
+      background: var(--gold-soft);
+    }
+
+    .cs-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cs-opt-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-soft);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .cs-option.active .cs-opt-icon { background: rgba(245, 196, 81, 0.22); }
+
+    .cs-opt-title {
+      font-size: 13.5px;
+      font-weight: 720;
+      color: var(--heading);
+      line-height: 1.2;
+    }
+
+    .cs-opt-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cs-opt-right {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* LOCKED / CUSTOM AMOUNT DISPLAY */
+    .amount-locked-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(245, 196, 81, 0.42);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .amount-locked-note {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--body);
+    }
+
+    .amount-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--body);
+      font-size: 12.5px;
+      font-weight: 720;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover { border-color: var(--gold); }
+
+    .chip-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hidden { display: none !important; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--body);
+      margin: 6px 0 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: #eab308;
+    }
+
+    .preview-label {
+      font-size: 11.5px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .message-preview {
+      width: 100%;
+      min-height: 74px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-bottom: 12px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .error-msg.show { display: block; }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 13px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 780;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      transition: filter 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 13px;
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--emerald);
+      font-size: 13.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-whatsapp-outline:hover { background: rgba(34, 197, 94, 0.18); }
+
+    .btn-whatsapp-outline.locked {
+      opacity: 0.58;
+      cursor: pointer;
+      border-style: dashed;
+    }
+
+    .status-toast {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .group-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .group-card-text {
+      font-size: 13px;
+      color: var(--body);
+      max-width: 540px;
+    }
+
+    .group-card-text strong { color: var(--heading); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+
+    details.faq-item {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 18px;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--heading);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 19px;
+      color: var(--gold);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after { content: "−"; }
+
+    details.faq-item p {
+      margin: 10px 0 2px;
+      font-size: 13.5px;
+      color: var(--body);
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 560px) {
+      .container {
+        padding-top: 10px;
+      }
+      .hero-frame {
+        margin-bottom: 24px;
+      }
+      .hero-card {
+        min-height: calc(100dvh - 82px);
+        padding: 20px 16px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .hero-card h1 {
+        margin: 0 auto;
+        font-size: clamp(25px, 6.9vw, 31px);
+        line-height: 1.12;
+      }
+      .pill {
+        margin-bottom: 0;
+      }
+      .hero-lead {
+        margin: 0 auto;
+        font-size: 14px;
+        line-height: 1.44;
+      }
+      .verse-box {
+        margin: 0 auto;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        line-height: 1.44;
+      }
+      .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        margin-bottom: 0;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        max-width: 310px;
+      }
+      .promise-bar { border-radius: 14px; text-align: left; }
+      .contact-actions { flex-direction: column; align-items: stretch; }
+      .group-card { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../" class="icon-btn" aria-label="Back to SelahScroll AI">← Home</a>
+    <div class="brand-title">
+      <span class="brand-mark" aria-hidden="true" style="overflow:hidden;padding:0;">
+        <img src="../icon-192.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span style="display:none;font-size:14px;line-height:1;">📖</span>
+      </span>
+      <span>SelahScroll <span class="brand-ai">AI</span></span>
+    </div>
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle light or dark theme">☀️</button>
+  </header>
+
+  <main class="container">
+    <!-- GLOWING HERO -->
+    <div class="hero-frame">
+      <div class="hero-frame-spin" aria-hidden="true"></div>
+      <section class="hero-card">
+        <div class="hero-orb gold" aria-hidden="true"></div>
+        <div class="hero-orb sky" aria-hidden="true"></div>
+        <div class="hero-orb emerald" aria-hidden="true"></div>
+
+        <h1>Help Keep <span>SelahScroll AI</span> Alive &amp; Growing</h1>
+        <div class="pill">✨ Free Forever · Community Supported</div>
+        <p class="hero-lead">
+          We’re building a calm, distraction-free home for Bible study, discovery, and spiritual growth.
+          Your voluntary support covers hosting, Ask Selah AI, voice narration, security, and new tools
+          so everyone can explore Scripture freely.
+        </p>
+        <div class="verse-box">
+          “Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.” <span style="font-style:normal;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12.5px;white-space:nowrap;">— <strong>2 Corinthians 9:7</strong></span>
+        </div>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a href="#support-form" class="btn-primary"><span>💛</span><span>Support the Mission →</span></a>
+          <a href="#support-tiers" class="btn-secondary"><span>✨</span><span>Explore Tiers ↓</span></a>
+        </div>
+      </section>
+    </div>
+    <div style="text-align:center;margin:0 auto 26px;">
+      <div class="promise-bar">
+        <span>🛡️</span>
+        <span>Essential Bible study stays 100% free. Supporting funds the work — never spiritual privilege.</span>
+      </div>
+    </div>
+
+    <!-- IMPACT -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Where Your Support Goes</h2>
+          <p class="section-sub">Every gift directly keeps SelahScroll AI fast, secure, and open to everyone.</p>
+        </div>
+      </div>
+      <div class="impact-grid">
+        <article class="impact-card">
+          <div class="impact-icon">🤖</div>
+          <h3>Ask Selah AI</h3>
+          <p>Funds daily AI Bible study answers, historical context, and cross-reference explanations.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon">🎧</div>
+          <h3>Voice Narration</h3>
+          <p>Keeps natural Read Aloud audio available so readers can listen anywhere.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon">🔒</div>
+          <h3>Hosting &amp; Security</h3>
+          <p>Covers cloud sync, daily push reminders, offline caching, and platform protection.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon">🌱</div>
+          <h3>New Study Features</h3>
+          <p>Helps us keep shipping new Bible study programmes, timelines, and learning tools.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TIERS -->
+    <section id="support-tiers" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Monthly Support Tiers</h2>
+          <p class="section-sub">Tap a tier to select its fixed amount below — or choose a One-Time Gift in the form.</p>
+        </div>
+        <div class="currency-toggle" role="group" aria-label="Display currency">
+          <button type="button" id="curr-jmd" class="active" onclick="setCurrency('JMD')">JMD</button>
+          <button type="button" id="curr-usd" onclick="setCurrency('USD')">USD</button>
+        </div>
+      </div>
+
+      <div class="tiers-grid">
+        <div class="tier-card" data-tier="Supporter" onclick="pickTierCard('Supporter')">
+          <h3 class="tier-name">Supporter</h3>
+          <div class="tier-price" data-jmd="J$1,000" data-usd="US$6.50">J$1,000 <small>/month</small></div>
+          <div class="tier-alt" data-jmd="Approx. US$6.50/month" data-usd="Approx. J$1,000/month">Approx. US$6.50/month</div>
+          <ul class="perk-list">
+            <li><span class="perk-check">✓</span><span>Supporter badge in your account</span></li>
+            <li><span class="perk-check">✓</span><span>Opt-in recognition on Supporters list</span></li>
+            <li><span class="perk-check">✓</span><span>Helps cover hosting &amp; reminders</span></li>
+          </ul>
+          <button type="button" class="tier-select-btn">Choose Supporter</button>
+        </div>
+
+        <div class="tier-card" data-tier="Friend of SelahScroll AI" onclick="pickTierCard('Friend of SelahScroll AI')">
+          <span class="tier-badge">Popular</span>
+          <h3 class="tier-name">Friend of SelahScroll AI</h3>
+          <div class="tier-price" data-jmd="J$2,500" data-usd="US$16">J$2,500 <small>/month</small></div>
+          <div class="tier-alt" data-jmd="Approx. US$16/month" data-usd="Approx. J$2,500/month">Approx. US$16/month</div>
+          <ul class="perk-list">
+            <li><span class="perk-check">✓</span><span>Friend badge in your account</span></li>
+            <li><span class="perk-check">✓</span><span>Early access to new features</span></li>
+            <li><span class="perk-check">✓</span><span>Opt-in recognition on Supporters list</span></li>
+          </ul>
+          <button type="button" class="tier-select-btn">Choose Friend</button>
+        </div>
+
+        <div class="tier-card" data-tier="Ministry Partner" onclick="pickTierCard('Ministry Partner')">
+          <h3 class="tier-name">Ministry Partner</h3>
+          <div class="tier-price" data-jmd="J$5,000" data-usd="US$32">J$5,000 <small>/month</small></div>
+          <div class="tier-alt" data-jmd="Approx. US$32/month" data-usd="Approx. J$5,000/month">Approx. US$32/month</div>
+          <ul class="perk-list">
+            <li><span class="perk-check">✓</span><span>Partner badge for individuals or churches</span></li>
+            <li><span class="perk-check">✓</span><span>Early access &amp; input on upcoming tools</span></li>
+            <li><span class="perk-check">✓</span><span>Opt-in Partner recognition (if agreed)</span></li>
+          </ul>
+          <button type="button" class="tier-select-btn">Choose Partner</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CUSTOM DROPDOWN BUILDER -->
+    <section id="support-form" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Confirm Your Support Privately</h2>
+          <p class="section-sub">Choose your tier and preferred payment method (PayPal coming soon).</p>
+        </div>
+      </div>
+
+      <div class="builder-card">
+        <div class="form-grid">
+          <!-- Custom Tier Dropdown -->
+          <div class="field" id="field-tier">
+            <label>Support Option *</label>
+            <div class="custom-select" id="cs-tier">
+              <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleDropdown('cs-tier')">
+                <span class="cs-trigger-main">
+                  <span id="cs-tier-icon">✨</span>
+                  <span class="cs-trigger-text placeholder" id="cs-tier-label">Choose a support option</span>
+                </span>
+                <svg class="cs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cs-menu" role="listbox" id="cs-tier-menu"></div>
+            </div>
+          </div>
+
+          <!-- Custom Payment Method Dropdown -->
+          <div class="field" id="field-method">
+            <label>Payment Method *</label>
+            <div class="custom-select" id="cs-method">
+              <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleDropdown('cs-method')">
+                <span class="cs-trigger-main">
+                  <span id="cs-method-icon">💳</span>
+                  <span class="cs-trigger-text placeholder" id="cs-method-label">Choose a payment method</span>
+                </span>
+                <svg class="cs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cs-menu" role="listbox" id="cs-method-menu"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locked Tier Amount Banner (shown ONLY for fixed monthly tiers) -->
+        <div class="field hidden" id="locked-amount-wrap" style="margin-bottom: 14px;">
+          <label>Tier Amount (Fixed)</label>
+          <div class="amount-locked-pill">
+            <span id="locked-amount-text">J$1,000 / month</span>
+            <span class="amount-locked-note">🔒 Set by selected tier</span>
+          </div>
+        </div>
+
+        <!-- Custom Amount Input + Quick Chips (shown ONLY for One-Time Gift) -->
+        <div class="field hidden" id="custom-amount-wrap" style="margin-bottom: 14px;">
+          <label for="amount-input">Gift Amount (<span id="amount-currency-label">JMD</span>) *</label>
+          <input id="amount-input" type="text" inputmode="decimal" placeholder="Enter your one-time gift amount" oninput="onCustomAmountInput()" />
+          <div class="amount-chips" id="amount-chips"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="supporter-name">Your Name (optional)</label>
+            <input id="supporter-name" type="text" placeholder="e.g., Andre" oninput="updateMessage()" />
+          </div>
+          <div class="field">
+            <label for="supporter-email">SelahScroll Account Email (for badge)</label>
+            <input id="supporter-email" type="email" placeholder="you@example.com" oninput="updateMessage()" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="supporter-recognition" type="checkbox" onchange="updateMessage()" />
+          <span>It’s okay to list my name on a future Supporters page.</span>
+        </label>
+
+        <div class="preview-label">Ready-to-send private WhatsApp message</div>
+        <textarea id="support-message" class="message-preview" readonly aria-label="Pre-written WhatsApp support message"></textarea>
+
+        <div id="form-error" class="error-msg" role="alert"></div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn-whatsapp" onclick="sendPrivately()">🔒 Send Privately on WhatsApp</button>
+          <button type="button" class="btn-secondary" onclick="copyMessage()">📋 Copy Message</button>
+          <span id="copy-status" class="status-toast" aria-live="polite"></span>
+        </div>
+
+        <!-- Main App Community Group (clearly separate from private payment confirmation) -->
+        <div class="group-card">
+          <div class="group-card-text">
+            <strong>Want to connect with other readers?</strong>
+            <span id="group-hint">Send your confirmation privately first so your payment details stay out of the main group, then join the SelahScroll AI community.</span>
+          </div>
+          <button type="button" id="join-group-btn" class="btn-whatsapp-outline locked" onclick="joinGroup()">🔒 Join Group</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2>Common Questions</h2></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do I have to pay to read the Bible or use SelahScroll AI?</summary>
+          <p>Never. Essential Bible reading, offline chapters, timelines, and study tools stay completely free. Support is voluntary to keep the app running and growing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I receive my Supporter badge?</summary>
+          <p>Send your confirmation and SelahScroll account email privately on WhatsApp. Once verified, we’ll activate your badge and early-access flag on your profile.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are contributions tax-deductible charitable donations?</summary>
+          <p>No. SelahScroll AI is an independent educational project, not a registered charity or church. Contributions are voluntary support for hosting, AI tools, voice narration, and development.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I change or stop supporting anytime?</summary>
+          <p>Yes. Manual transfers never auto-renew, so you’re always in full control.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>© <span id="year"></span> <strong>SelahScroll AI</strong> · Built to help people engage deeply with Scripture.</div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../">Home</a>
+        <a href="../adventist/">Adventist Corner</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const PERSONAL_WHATSAPP_URL = "https://wa.me/18765906218?s=t";
+    const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/EnaYLj8dwXVAAICWXE8nBI?s=cl&p=a&iam=2";
+
+    const TIER_OPTIONS = [
+      { value: "Supporter", icon: "🌱", sub: "Monthly · Supporter badge", JMD: "J$1,000", USD: "US$6.50", suffix: "/mo" },
+      { value: "Friend of SelahScroll AI", icon: "⭐", sub: "Monthly · Badge + early access", JMD: "J$2,500", USD: "US$16", suffix: "/mo" },
+      { value: "Ministry Partner", icon: "🤝", sub: "Monthly · Individuals or churches", JMD: "J$5,000", USD: "US$32", suffix: "/mo" },
+      { value: "One-Time Gift", icon: "💛", sub: "Voluntary · Choose any amount", JMD: "", USD: "", suffix: " one-time" }
+    ];
+
+    const METHOD_OPTIONS = [
+      { value: "Local Jamaican Bank Transfer", icon: "🏦", sub: "JMD transfer inside Jamaica" },
+      { value: "US Checking Account", icon: "🇺🇸", sub: "USD domestic / ACH transfer" },
+      { value: "Western Union", icon: "🌍", sub: "International money transfer" },
+      { value: "BPAY by Barita", icon: "💳", sub: "Direct payment via Barita" },
+      { value: "Lynk", icon: "📱", sub: "Instant digital wallet (Jamaica)" }
+    ];
+
+    const QUICK_AMOUNTS = {
+      JMD: ["J$500", "J$1,000", "J$2,500", "J$5,000", "J$10,000"],
+      USD: ["US$5", "US$10", "US$20", "US$35", "US$50"]
+    };
+
+    let currentCurrency = "JMD";
+    let selectedTier = "";
+    let selectedMethod = "";
+    let sentPrivately = false;
+
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains("open");
+      document.querySelectorAll(".custom-select.open").forEach((el) => {
+        el.classList.remove("open");
+        el.querySelector(".cs-trigger").setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        target.classList.add("open");
+        target.querySelector(".cs-trigger").setAttribute("aria-expanded", "true");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".custom-select")) {
+        document.querySelectorAll(".custom-select.open").forEach((el) => {
+          el.classList.remove("open");
+          el.querySelector(".cs-trigger").setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+
+    function renderDropdownMenus() {
+      const tierMenu = document.getElementById("cs-tier-menu");
+      tierMenu.innerHTML = TIER_OPTIONS.map((opt) => {
+        const right = opt.value === "One-Time Gift" ? "Custom" : `${opt[currentCurrency]}${opt.suffix}`;
+        const active = selectedTier === opt.value ? " active" : "";
+        return `
+          <button type="button" class="cs-option${active}" role="option" onclick="selectTier('${opt.value}')">
+            <span class="cs-opt-left">
+              <span class="cs-opt-icon">${opt.icon}</span>
+              <span>
+                <div class="cs-opt-title">${opt.value}</div>
+                <div class="cs-opt-sub">${opt.sub}</div>
+              </span>
+            </span>
+            <span class="cs-opt-right">${right}</span>
+          </button>`;
+      }).join("");
+
+      const methodMenu = document.getElementById("cs-method-menu");
+      methodMenu.innerHTML = METHOD_OPTIONS.map((opt) => {
+        const active = selectedMethod === opt.value ? " active" : "";
+        return `
+          <button type="button" class="cs-option${active}" role="option" onclick="selectMethod('${opt.value}')">
+            <span class="cs-opt-left">
+              <span class="cs-opt-icon">${opt.icon}</span>
+              <span>
+                <div class="cs-opt-title">${opt.value}</div>
+                <div class="cs-opt-sub">${opt.sub}</div>
+              </span>
+            </span>
+            <span class="cs-opt-right">${selectedMethod === opt.value ? "✓" : ""}</span>
+          </button>`;
+      }).join("");
+    }
+
+    function renderAmountChips() {
+      const wrap = document.getElementById("amount-chips");
+      const curVal = (document.getElementById("amount-input").value || "").trim();
+      wrap.innerHTML = QUICK_AMOUNTS[currentCurrency].map((amt) => {
+        const active = curVal === amt ? " active" : "";
+        return `<button type="button" class="chip-btn${active}" onclick="pickCustomAmount('${amt}')">${amt}</button>`;
+      }).join("");
+    }
+
+    function pickCustomAmount(amt) {
+      document.getElementById("amount-input").value = amt;
+      clearErrors();
+      renderAmountChips();
+      updateMessage();
+    }
+
+    function onCustomAmountInput() {
+      clearErrors();
+      renderAmountChips();
+      updateMessage();
+    }
+
+    function updateAmountUI() {
+      const lockedWrap = document.getElementById("locked-amount-wrap");
+      const customWrap = document.getElementById("custom-amount-wrap");
+      const lockedText = document.getElementById("locked-amount-text");
+
+      if (!selectedTier) {
+        lockedWrap.classList.add("hidden");
+        customWrap.classList.add("hidden");
+        return;
+      }
+
+      if (selectedTier === "One-Time Gift") {
+        lockedWrap.classList.add("hidden");
+        customWrap.classList.remove("hidden");
+        renderAmountChips();
+      } else {
+        const opt = TIER_OPTIONS.find((t) => t.value === selectedTier);
+        lockedText.textContent = `${opt[currentCurrency]} / month`;
+        customWrap.classList.add("hidden");
+        lockedWrap.classList.remove("hidden");
+      }
+    }
+
+    function selectTier(val) {
+      selectedTier = val;
+      const opt = TIER_OPTIONS.find((t) => t.value === val);
+      const labelEl = document.getElementById("cs-tier-label");
+      document.getElementById("cs-tier-icon").textContent = opt ? opt.icon : "✨";
+      labelEl.textContent = val;
+      labelEl.classList.remove("placeholder");
+      document.getElementById("cs-tier").classList.remove("open");
+      document.getElementById("cs-tier").querySelector(".cs-trigger").setAttribute("aria-expanded", "false");
+
+      syncTierCards(val);
+      updateAmountUI();
+      clearErrors();
+      renderDropdownMenus();
+      updateMessage();
+    }
+
+    function selectMethod(val) {
+      selectedMethod = val;
+      const opt = METHOD_OPTIONS.find((m) => m.value === val);
+      const labelEl = document.getElementById("cs-method-label");
+      document.getElementById("cs-method-icon").textContent = opt ? opt.icon : "💳";
+      labelEl.textContent = val;
+      labelEl.classList.remove("placeholder");
+      document.getElementById("cs-method").classList.remove("open");
+      document.getElementById("cs-method").querySelector(".cs-trigger").setAttribute("aria-expanded", "false");
+
+      clearErrors();
+      renderDropdownMenus();
+      updateMessage();
+    }
+
+    function pickTierCard(tier) {
+      selectTier(tier);
+      document.getElementById("support-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function syncTierCards(tier) {
+      document.querySelectorAll(".tier-card").forEach((card) => {
+        const t = card.getAttribute("data-tier");
+        const isSel = t === tier;
+        card.classList.toggle("selected", isSel);
+        const btn = card.querySelector(".tier-select-btn");
+        if (btn) {
+          const shortName = t === "Friend of SelahScroll AI" ? "Friend" : t === "Ministry Partner" ? "Partner" : "Supporter";
+          btn.textContent = isSel ? `Selected: ${shortName} ✓` : `Choose ${shortName}`;
+        }
+      });
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById("curr-jmd").classList.toggle("active", curr === "JMD");
+      document.getElementById("curr-usd").classList.toggle("active", curr === "USD");
+      document.getElementById("amount-currency-label").textContent = curr;
+
+      document.querySelectorAll(".tier-price").forEach((el) => {
+        const val = el.getAttribute(curr === "USD" ? "data-usd" : "data-jmd");
+        el.innerHTML = `${val} <small>/month</small>`;
+      });
+      document.querySelectorAll(".tier-alt").forEach((el) => {
+        el.textContent = el.getAttribute(curr === "USD" ? "data-usd" : "data-jmd");
+      });
+
+      renderDropdownMenus();
+      updateAmountUI();
+      updateMessage();
+    }
+
+    function getEffectiveAmount() {
+      if (!selectedTier) return "";
+      if (selectedTier === "One-Time Gift") {
+        return (document.getElementById("amount-input").value || "").trim();
+      }
+      const opt = TIER_OPTIONS.find((t) => t.value === selectedTier);
+      return opt ? `${opt[currentCurrency]}${opt.suffix}` : "";
+    }
+
+    function clearErrors() {
+      document.getElementById("field-tier").classList.remove("error");
+      document.getElementById("field-method").classList.remove("error");
+      document.getElementById("custom-amount-wrap").classList.remove("error");
+      const err = document.getElementById("form-error");
+      err.classList.remove("show");
+      err.textContent = "";
+    }
+
+    function updateMessage() {
+      const box = document.getElementById("support-message");
+      if (!selectedTier && !selectedMethod) {
+        box.value = "Select a support option and payment method above to build your message.";
+        return;
+      }
+
+      const amt = getEffectiveAmount();
+      const name = (document.getElementById("supporter-name").value || "").trim();
+      const email = (document.getElementById("supporter-email").value || "").trim();
+      const recognize = document.getElementById("supporter-recognition").checked;
+
+      let tierText = selectedTier || "SelahScroll AI";
+      if (selectedTier && amt) {
+        tierText = selectedTier === "One-Time Gift"
+          ? `a One-Time Gift (${amt})`
+          : `${selectedTier} (${amt})`;
+      }
+
+      let msg = `Hi SelahScroll AI${name ? `, I'm ${name}` : ""}. I'd like to support with ${tierText}`;
+      if (selectedMethod) msg += ` via ${selectedMethod}`;
+      msg += ".";
+      if (email) msg += ` Account email: ${email}.`;
+      if (recognize) msg += " Happy to be listed on the Supporters page.";
+      msg += " Please share the details.";
+
+      box.value = msg;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("copy-status");
+      el.textContent = text;
+      setTimeout(() => {
+        if (el.textContent === text) el.textContent = "";
+      }, 3600);
+    }
+
+    async function copyMessage() {
+      const msg = document.getElementById("support-message").value;
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("✓ Copied!");
+      } catch {
+        const box = document.getElementById("support-message");
+        box.select();
+        document.execCommand("copy");
+        showToast("✓ Copied!");
+      }
+    }
+
+    function unlockGroupButton() {
+      sentPrivately = true;
+      const btn = document.getElementById("join-group-btn");
+      btn.classList.remove("locked");
+      btn.textContent = "💬 Join Group";
+      document.getElementById("group-hint").textContent = "Thank you! You can now join the main SelahScroll AI community group.";
+    }
+
+    function sendPrivately() {
+      const err = document.getElementById("form-error");
+      let hasError = false;
+
+      if (!selectedTier) {
+        document.getElementById("field-tier").classList.add("error");
+        hasError = true;
+      }
+      if (!selectedMethod) {
+        document.getElementById("field-method").classList.add("error");
+        hasError = true;
+      }
+      if (selectedTier === "One-Time Gift" && !(document.getElementById("amount-input").value || "").trim()) {
+        document.getElementById("custom-amount-wrap").classList.add("error");
+        hasError = true;
+      }
+
+      if (hasError) {
+        err.textContent = "Please select your support option, amount (for one-time gifts), and payment method first.";
+        err.classList.add("show");
+        return;
+      }
+
+      unlockGroupButton();
+      const msg = document.getElementById("support-message").value;
+      const sep = PERSONAL_WHATSAPP_URL.includes("?") ? "&" : "?";
+      window.open(`${PERSONAL_WHATSAPP_URL}${sep}text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function joinGroup() {
+      if (!sentPrivately) {
+        const err = document.getElementById("form-error");
+        err.textContent = "Please tap “Send Privately on WhatsApp” first so your support details stay private, then Join Group will unlock.";
+        err.classList.add("show");
+        return;
+      }
+      window.open(WHATSAPP_GROUP_URL, "_blank", "noopener,noreferrer");
+    }
+
+    // Theme toggle synced with selahscroll_state_v2
+    const themeToggle = document.getElementById("themeToggle");
+    function syncThemeIcon() {
+      themeToggle.textContent = document.documentElement.getAttribute("data-theme") === "light" ? "🌙" : "☀️";
+    }
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", "light");
+      try {
+        const raw = localStorage.getItem("selahscroll_state_v2");
+        const st = raw ? JSON.parse(raw) : {};
+        st.theme = isLight ? "dark" : "light";
+        localStorage.setItem("selahscroll_state_v2", JSON.stringify(st));
+      } catch {}
+      syncThemeIcon();
+    });
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    syncThemeIcon();
+    renderDropdownMenus();
+    updateAmountUI();
+    updateMessage();
+  </script>
+</body>
+</html>

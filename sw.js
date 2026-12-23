@@ -4,6 +4,7 @@ const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
   "./",
   "./index.html",
+  "./support/",
   "./about/",
   "./privacy/",
   "./terms/",

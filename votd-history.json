@@ -1,12 +1,13 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 3,
-  "lastDateKey": "2026-12-22",
-  "lastReference": "1 Samuel 6:16",
+  "totalUsed": 4,
+  "lastDateKey": "2026-12-23",
+  "lastReference": "Acts 14:17",
   "used": [
     "9:23:22",
     "19:52:9",
-    "9:6:16"
+    "9:6:16",
+    "44:14:17"
   ]
 }

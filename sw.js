@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v68";
+const APP_CACHE = "selah-app-v69";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -20,7 +20,8 @@ const SHELL_FILES = [
   "./images/scroll.jpg",
   "./images/olive.jpg",
   "./images/sea.jpg",
-  "./images/clouds.jpg"
+  "./images/clouds.jpg",
+  "./images/badge-96.png",
 ];
 const STATIC_HOSTS = new Set([
   "cdn.tailwindcss.com",
@@ -200,7 +201,7 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       tag: data.tag || "selahscroll",
       icon: "./images/scroll.jpg",
-      badge: "./images/scroll.jpg",
+      badge: "./images/badge-96.png",
       vibrate: [200, 100, 200],
       data: { url: data.url || "/" }
     })

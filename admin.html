@@ -1772,8 +1772,11 @@
             </label>
           </div>
           <label class="block text-xs font-medium text-secondary">Account Flag
-            <select id="admin-edit-flag" class="input-shell mt-1 w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        <select id="admin-edit-flag" class="input-shell mt-1 w-full rounded-xl px-3 py-2 text-xs font-semibold">
               <option value="" ${!u.adminFlag ? "selected" : ""}>Normal</option>
+              <option value="supporter" ${u.adminFlag === "supporter" ? "selected" : ""}>🌱 Supporter (J$1,000/mo)</option>
+              <option value="friend" ${u.adminFlag === "friend" ? "selected" : ""}>⭐ Friend of SelahScroll AI (J$2,500/mo)</option>
+              <option value="partner" ${u.adminFlag === "partner" ? "selected" : ""}>🤝 Ministry Partner (J$5,000/mo)</option>
               <option value="vip" ${u.adminFlag === "vip" ? "selected" : ""}>VIP / Beta Tester</option>
               <option value="support" ${u.adminFlag === "support" ? "selected" : ""}>Needs Support</option>
               <option value="flagged" ${u.adminFlag === "flagged" ? "selected" : ""}>Flagged for Review</option>
@@ -2335,7 +2338,10 @@
       }).join("") + renderPaginationFooter("suggestions", "suggestions");
     }
 
-    function flagBadge(flag) {
+        function flagBadge(flag) {
+      if (flag === "supporter") return '<span class="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">Supporter</span>';
+      if (flag === "friend") return '<span class="badge-amber rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">Friend</span>';
+      if (flag === "partner") return '<span class="badge-violet rounded-full border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-bold text-violet-300">Partner</span>';
       if (flag === "vip") return '<span class="badge-amber rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">VIP</span>';
       if (flag === "support") return '<span class="badge-sky rounded-full border border-sky-500/35 bg-sky-500/15 px-1.5 py-0.5 text-[9px] font-bold text-sky-300">Support</span>';
       if (flag === "flagged") return '<span class="badge-rose rounded-full border border-rose-500/35 bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-bold text-rose-300">Flagged</span>';

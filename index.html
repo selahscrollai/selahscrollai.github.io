@@ -9819,9 +9819,19 @@ function renderAuthModal() {
         ? `<div class="text-xs font-bold text-amber-300">⚠️ Sync paused — ${escapeHtml(cloudSyncError || "check connection and tap Sync")}</div>`
         : '<div class="text-xs font-bold text-emerald-300">✓ Signed In &amp; Synced</div>';
     body.innerHTML = `
-      <div class="p-3.5 rounded-2xl border space-y-1 ${boxCls}">
+            <div class="p-3.5 rounded-2xl border space-y-1.5 ${boxCls}">
         ${statusLabel}
-        <div class="text-xs text-white font-semibold">${escapeHtml(firebaseUser.displayName || firebaseUser.email || "")}</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="text-xs text-white font-semibold">${escapeHtml(firebaseUser.displayName || firebaseUser.email || "")}</div>
+          ${(() => {
+            const f = window.selahAccountFlag || "";
+            if (f === "supporter") return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">🌱 Supporter</span>';
+            if (f === "friend") return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/45">⭐ Friend of SelahScroll AI</span>';
+            if (f === "partner") return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/45">🤝 Ministry Partner</span>';
+            if (f === "vip") return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/45">✨ VIP / Beta Tester</span>';
+            return "";
+          })()}
+        </div>
         <div class="text-[11px] text-zinc-400">${escapeHtml(firebaseUser.email || "")}</div>
       </div>
       <button type="button" onclick="syncCloudState(true)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs">☁️ Sync Reading History Now</button>

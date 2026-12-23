@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v82";
+const APP_CACHE = "selah-app-v83";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -201,8 +201,8 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(data.title || "SelahScroll", {
       body: data.body || "",
       tag: data.tag || "selahscroll",
-      icon: "./images/scroll.jpg",
-      badge: "./images/badge-96.png",
+            icon: "https://selahscrollai.github.io/images/scroll.jpg",
+      badge: "https://selahscrollai.github.io/images/badge-96.png",
       vibrate: [200, 100, 200],
       data: { url: data.url || "/" }
     })

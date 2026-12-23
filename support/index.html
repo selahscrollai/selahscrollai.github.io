@@ -115,7 +115,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
       background: var(--topbar-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -1152,12 +1152,17 @@
       .container {
         padding-top: 10px;
       }
-      .hero-frame {
+            .hero-frame {
+        height: calc(100svh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
+        height: calc(100dvh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
+        min-height: 460px;
+        display: flex;
         margin-bottom: 24px;
       }
-            .hero-card {
-        min-height: calc(100dvh - 82px);
-        padding: 20px 16px 26px;
+      .hero-card {
+        flex: 1;
+        min-height: 0;
+        padding: 20px 16px 22px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -1198,16 +1203,6 @@
             .promise-bar { border-radius: 14px; text-align: left; }
       .contact-actions { flex-direction: column; align-items: stretch; }
       .group-card { flex-direction: column; align-items: stretch; }
-    }
-
-    /* Installed app (standalone PWA) only — leaves Chrome browser untouched */
-    @media (display-mode: standalone) and (max-width: 560px) {
-      .hero-card {
-        min-height: calc(100svh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-        padding: 24px 16px 28px;
-        justify-content: center;
-        gap: 22px;
-      }
     }
   </style>
 </head>
@@ -1812,7 +1807,20 @@
     syncThemeIcon();
     renderDropdownMenus();
     updateAmountUI();
-    updateMessage();
+        updateMessage();
+
+    // Match Adventist Corner: dynamically measure the real header height on any device/PWA
+    (function syncTopbarHeight() {
+      const bar = document.querySelector(".topbar");
+      if (!bar) return;
+      const update = () => {
+        const h = Math.ceil(bar.getBoundingClientRect().height);
+        if (h > 30) document.documentElement.style.setProperty("--topbar-h", h + "px");
+      };
+      update();
+      window.addEventListener("resize", update, { passive: true });
+      window.addEventListener("orientationchange", () => setTimeout(update, 120), { passive: true });
+    })();
   </script>
 </body>
 </html>

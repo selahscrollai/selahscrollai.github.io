@@ -1695,9 +1695,9 @@ body.light-mode #ask-selah-drawer {
                 <span class="text-lg">⭐</span>
                 <div><div class="text-xs font-bold text-amber-200">Reviews &amp; Suggestions</div><div class="text-[10px] text-zinc-300">Rate SelahScroll &amp; share ideas</div></div>
               </button>
-              <button type="button" id="menu-donate-btn" onclick="openDonateModal()" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 text-left transition">
+                            <button type="button" id="menu-donate-btn" onclick="closeMenuDrawer(); window.location.href='support/';" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 text-left transition">
                 <span class="text-lg">❤️</span>
-                <div><div class="text-xs font-bold text-rose-200">Donate</div><div class="text-[10px] text-zinc-300">Support SelahScroll via PayPal, Lynk or BPAY By Barita</div></div>
+                <div><div class="text-xs font-bold text-rose-200">Support SelahScroll AI</div><div class="text-[10px] text-zinc-300">Help keep the app free &amp; growing</div></div>
               </button>
             </div>
 
@@ -2809,7 +2809,7 @@ const TOUR_STEPS = [
     { el: "menu-push-btn", title: "Daily Bible Reminders", desc: "Tap here to turn on calm 9 AM Scripture reminders, daily verses, and special updates from SelahScroll AI -even when the app is closed. You can turn them off anytime.", pointer: "👆", openMenu: true },
   { el: "menu-auth-btn", title: "Sign In & Cloud Sync (Guest = Not Saved)", desc: "Activity done as a guest is session-only and is NOT saved. Sign in with Google or Email so everything you do while signed in—XP, notes, bookmarks, and history—is stored securely in your account.", pointer: "👆", openMenu: true },
   { el: "menu-community-btn", title: "Community Reviews & Suggestions", desc: "Rate SelahScroll with stars, read reviews from other readers, or send your ideas directly to improve the app.", pointer: "👆", openMenu: true },
-  { el: "menu-donate-btn", title: "Support SelahScroll (Donate)", desc: "If SelahScroll blesses your Bible study, tap Donate in the Menu for PayPal, Lynk, or BPAY By Barita options.", pointer: "👆", openMenu: true },
+    { el: "menu-donate-btn", title: "Support SelahScroll AI", desc: "If SelahScroll AI blesses your Bible study, tap here to explore monthly tiers, one-time gifts, and ways to support the mission.", pointer: "👆", openMenu: true },
   { el: "reel-feed", title: "Swipe Up & Down Like a Reel", desc: "Just like TikTok or Instagram Reels, swipe up or down to scroll through all 66 Bible books—double-tap any card to favorite it!", pointer: "👆", isCenter: true, isReelDemo: true }
 ];
 let tourIndex = 0;

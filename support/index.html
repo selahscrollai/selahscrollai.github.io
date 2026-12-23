@@ -1152,9 +1152,9 @@
       .container {
         padding-top: 10px;
       }
-            .hero-frame {
-        height: calc(100svh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
-        height: calc(100dvh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
+                  .hero-frame {
+        height: calc(100svh - var(--topbar-h, 64px) - 48px - env(safe-area-inset-bottom, 0px));
+        height: calc(100dvh - var(--topbar-h, 64px) - 48px - env(safe-area-inset-bottom, 0px));
         min-height: 460px;
         display: flex;
         margin-bottom: 24px;
@@ -1162,10 +1162,11 @@
       .hero-card {
         flex: 1;
         min-height: 0;
-        padding: 20px 16px 22px;
+        padding: 24px 16px 20px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
+        gap: 18px;
         align-items: center;
       }
       .hero-card h1 {
@@ -1187,12 +1188,12 @@
         font-size: 13.5px;
         line-height: 1.44;
       }
-      .hero-actions {
+            .hero-actions {
         width: 100%;
         flex-direction: column;
         align-items: center;
         gap: 10px;
-        margin-top: 8px;
+        margin-top: auto;
         margin-bottom: 0;
       }
       .hero-actions .btn-primary,

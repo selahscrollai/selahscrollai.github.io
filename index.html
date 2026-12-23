@@ -10057,8 +10057,15 @@ function updateAuthMenuBadge() {
   const subEl = document.getElementById("menu-auth-sub");
   if (!titleEl || !subEl) return;
   if (firebaseUser) {
+    const flagMap = {
+      supporter: "🌱 Supporter",
+      friend: "⭐ Friend of SelahScroll AI",
+      partner: "🤝 Ministry Partner",
+      vip: "✨ VIP / Beta Tester"
+    };
+    const badge = flagMap[window.selahAccountFlag || ""] || "";
     titleEl.textContent = firebaseUser.displayName || firebaseUser.email || "Signed In";
-    subEl.textContent = "Cloud sync active across devices";
+    subEl.textContent = badge ? `${badge} · Cloud sync active` : "Cloud sync active across devices";
   } else {
     titleEl.textContent = "Sign In & Cloud Sync";
     subEl.textContent = "Save reading history across devices";
@@ -10255,7 +10262,7 @@ window.addEventListener("DOMContentLoaded", () => {
 async function startSelahFirebase() {
   let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult;
   let signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged;
-  let getFirestore, doc, getDoc, getDocFromServer, setDoc, collection, addDoc, getDocs, query, where, orderBy, limit;
+    let getFirestore, doc, getDoc, getDocFromServer, setDoc, updateDoc, collection, addDoc, getDocs, query, where, orderBy, limit;
   try {
     const [appMod, authMod, dbMod] = await Promise.all([
       import("https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js"),
@@ -10280,7 +10287,8 @@ async function startSelahFirebase() {
       doc,
       getDoc,
       getDocFromServer,
-      setDoc,
+            setDoc,
+      updateDoc,
       collection,
       addDoc,
       getDocs,
@@ -10316,7 +10324,8 @@ async function startSelahFirebase() {
         emailSignUp: (email, pass) => createUserWithEmailAndPassword(auth, email, pass),
         sendPasswordReset: (email) => sendPasswordResetEmail(auth, email),
         signOut: () => signOut(auth),
-        saveUserDoc: (uid, payload) => setDoc(doc(db, "users", uid), payload),
+                createUserDoc: (uid, payload) => setDoc(doc(db, "users", uid), payload),
+        saveUserDoc: (uid, payload) => updateDoc(doc(db, "users", uid), payload),
         submitReview: (uid, entry) => setDoc(doc(db, "reviews", uid), entry),
         submitSuggestion: (entry) => addDoc(collection(db, "suggestions"), entry),
         async listPublishedReviews() {
@@ -10400,7 +10409,8 @@ async function startSelahFirebase() {
         } else {
           let hadUid = "";
           try { hadUid = localStorage.getItem("selah_last_uid") || ""; } catch (e) {}
-          firebaseUser = null;
+                    firebaseUser = null;
+          window.selahAccountFlag = "";
           if (hadUid) {
             try {
               localStorage.removeItem("selah_last_uid");
@@ -10426,15 +10436,20 @@ async function startSelahFirebase() {
               snap = await getDoc(doc(db, "users", user.uid));
             }
             let restoredFromCloud = false;
-            if (snap && snap.exists() && typeof mergeCloudPayload === "function") {
-              restoredFromCloud = mergeCloudPayload(snap.data(), false);
+                        if (snap && snap.exists()) {
+              const cloudData = snap.data();
+              window.selahAccountFlag = cloudData.adminFlag || "";
+              if (typeof updateAuthMenuBadge === "function") updateAuthMenuBadge();
+              if (typeof mergeCloudPayload === "function") {
+                restoredFromCloud = mergeCloudPayload(cloudData, false);
+              }
             }
             if (!serverConfirmed) {
               throw new Error("Offline or unable to reach cloud server—sync paused to protect your saved progress.");
             }
             cloudHydratedUid = user.uid;
-            if (!snap.exists()) {
-              await window._selahFb.saveUserDoc(user.uid, buildCloudPayload());
+                        if (!snap.exists()) {
+              await window._selahFb.createUserDoc(user.uid, buildCloudPayload());
             }
             if (restoredFromCloud) {
               const sDrawer = document.getElementById("study-drawer");

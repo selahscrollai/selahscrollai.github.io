@@ -10239,7 +10239,10 @@ window.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.add("tw-ready");
   document.dispatchEvent(new Event("selah-ready"));
   try {
-    if (window.location.hash === "#ask-selah" || localStorage.getItem("selah_ask_open") === "1") {
+    if (window.location.hash === "#votd") {
+      if (typeof openVotdModal === "function") openVotdModal();
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } else if (window.location.hash === "#ask-selah" || localStorage.getItem("selah_ask_open") === "1") {
       openAskSelah();
     } else if (localStorage.getItem("selah_tour_done") !== "1") {
       setTimeout(startInteractiveTour, 250);

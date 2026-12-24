@@ -2817,7 +2817,20 @@ let tourIndex = 0;
 function startInteractiveTour() {
   closeAllOverlays("tour-overlay");
   tourIndex = 0;
-  document.getElementById("tour-overlay").classList.remove("hidden");
+
+  const overlay = document.getElementById("tour-overlay");
+  const spot = document.getElementById("tour-spotlight");
+
+  if (spot) {
+    spot.style.transition = "none";
+    spot.dataset.initialPositioned = "1";
+  }
+
+  if (overlay) {
+    overlay.style.visibility = "hidden";
+    overlay.classList.remove("hidden");
+  }
+
   renderTourStep();
 }
 
@@ -2939,8 +2952,19 @@ function renderTourStep() {
         const desiredTop = spaceBelow >= cardH + 16
           ? top + height + 16
           : top - cardH - 18;
+        
         card.style.top = `${Math.max(12, Math.min(maxCardTop, desiredTop))}px`;
         card.style.bottom = "auto";
+      }
+
+      // Reveal the first spotlight after its correct position is calculated.
+      if (spot.dataset.initialPositioned === "1") {
+        overlay.style.visibility = "visible";
+
+        requestAnimationFrame(() => {
+          spot.style.transition = "";
+          delete spot.dataset.initialPositioned;
+        });
       }
     };
 

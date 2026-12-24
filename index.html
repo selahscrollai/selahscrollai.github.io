@@ -1566,6 +1566,7 @@ body.light-mode #ask-selah-drawer {
             <button type="button" onclick="closeVerseImageModal()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">✕</button>
           </div>
           <canvas id="verse-card-canvas" width="720" height="900" class="w-full rounded-2xl border border-white/10 shadow-xl"></canvas>
+          <button type="button" onclick="shareVerseImageCard()" class="block w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition">Share to WhatsApp / Status</button>
           <a id="verse-card-download" download="selahscroll-verse.png" href="#" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Download Verse Card (PNG)</a>
         </div>
       </div>
@@ -9413,9 +9414,11 @@ function explainSelectedVerse() {
   closeStudyDrawer();
   openAskSelah(prompt);
 }
+let verseCardReady = false;
 
 function openVerseImageModal() {
   if (!selectedVerseCtx) return;
+  verseCardReady = false;
   const canvas = document.getElementById("verse-card-canvas");
   const ctx = canvas.getContext("2d");
   const bgKey = getBookBgKey(selectedVerseCtx.book);
@@ -9451,17 +9454,57 @@ function openVerseImageModal() {
     ctx.fillStyle = "rgba(255,255,255,0.65)";
     ctx.font = "600 22px Inter, sans-serif";
     ctx.fillText("✦ SelahScroll", 60, 840);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(255,255,255,0.48)";
+    ctx.font = "500 18px Inter, sans-serif";
+    ctx.fillText("selahscrollai.github.io", canvas.width - 60, 840);
+    ctx.textAlign = "left";
+
     document.getElementById("verse-card-download").href = canvas.toDataURL("image/png");
+    verseCardReady = true;
+  };
+  img.onerror = () => {
+    verseCardReady = false;
+    alert("Couldn't load the verse card background image. Please try again.");
   };
   img.src = BG_IMAGES[bgKey];
   closeVerseActionSheet();
   document.getElementById("verse-image-modal").classList.remove("hidden");
 }
 
+function shareVerseImageCard() {
+  if (!verseCardReady) {
+    alert("Your verse card is still loading. Please wait a moment and try again.");
+    return;
+  }
+  const canvas = document.getElementById("verse-card-canvas");
+  if (!canvas) return;
+  const ref = selectedVerseCtx ? selectedVerseCtx.ref : "Daily Verse";
+  const shareText = `${ref} — Read & study free on SelahScroll: https://selahscrollai.github.io/`;
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) {
+      alert("Unable to create the verse card. Please try again.");
+      return;
+    }
+    const file = new File([blob], "selahscroll-verse.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: ref, text: shareText });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    const link = document.getElementById("verse-card-download");
+    if (link) link.click();
+  }, "image/png");
+}
+
 function closeVerseImageModal() {
   document.getElementById("verse-image-modal").classList.add("hidden");
 }
-
 // ==================== PWA INSTALL (IPHONE & ANDROID) ====================
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {

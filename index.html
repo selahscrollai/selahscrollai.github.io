@@ -9452,22 +9452,42 @@ function getVerseCardBgOptions() {
 function drawVerseCardTextAndFooter(ctx, canvas) {
   ctx.fillStyle = "#fbbf24";
   ctx.font = "bold 26px Inter, sans-serif";
-  ctx.fillText(selectedVerseCtx.ref.toUpperCase(), 60, 120);
+  ctx.fillText(selectedVerseCtx.ref.toUpperCase(), 60, 110);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "italic 36px Georgia, serif";
   const words = (`“${selectedVerseCtx.text}”`).split(" ");
-  let line = "", y = 220;
-  for (const w of words) {
-    const test = line + w + " ";
-    if (ctx.measureText(test).width > 600 && line) {
-      ctx.fillText(line, 60, y);
-      line = w + " ";
-      y += 50;
-      if (y > 740) break;
-    } else line = test;
+  const maxWidth = 600;
+  const maxBottomY = 780;
+  let fontSize = 36;
+  let lineHeight = 50;
+  let lines = [];
+
+  while (fontSize >= 18) {
+    ctx.font = `italic ${fontSize}px Georgia, serif`;
+    lineHeight = Math.round(fontSize * 1.38);
+    lines = [];
+    let current = "";
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+
+    const startY = fontSize >= 32 ? 210 : 175;
+    if (startY + (lines.length - 1) * lineHeight <= maxBottomY) break;
+    fontSize -= 2;
   }
-  if (y <= 740) ctx.fillText(line, 60, y);
+
+  let y = fontSize >= 32 ? 210 : 175;
+  for (const l of lines) {
+    ctx.fillText(l, 60, y);
+    y += lineHeight;
+  }
 
   ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.font = "600 22px Inter, sans-serif";

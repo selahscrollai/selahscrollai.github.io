@@ -1566,6 +1566,7 @@ body.light-mode #ask-selah-drawer {
             <button type="button" onclick="closeVerseImageModal()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">✕</button>
           </div>
           <canvas id="verse-card-canvas" width="720" height="900" class="w-full rounded-2xl border border-white/10 shadow-xl"></canvas>
+          <button type="button" id="verse-card-bg-btn" onclick="cycleVerseCardBg()" class="block w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 text-xs font-semibold transition">🎨 Change Background</button>
           <button type="button" onclick="shareVerseImageCard()" class="block w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition">Share to WhatsApp / Status</button>
           <a id="verse-card-download" download="selahscroll-verse.png" href="#" class="block w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Download Verse Card (PNG)</a>
         </div>
@@ -9415,15 +9416,101 @@ function explainSelectedVerse() {
   openAskSelah(prompt);
 }
 let verseCardReady = false;
+let verseCardBgIndex = 0;
+let verseCardRenderToken = 0;
 
-function openVerseImageModal() {
+const VERSE_CARD_GRADIENTS = [
+  { label: "Midnight Gold", colors: ["#0b0f1a", "#1f1b10", "#3d2f0e"] },
+  { label: "Royal Sapphire", colors: ["#061126", "#0d254c", "#163b6e"] },
+  { label: "Deep Emerald", colors: ["#051a14", "#0a3326", "#134e3a"] },
+  { label: "Warm Sunset", colors: ["#1b0d14", "#4a1c28", "#7c3f1d"] },
+  { label: "Velvet Burgundy", colors: ["#1a0912", "#3b1024", "#120c1c"] }
+];
+
+function getVerseCardBgOptions() {
+  const photos = BG_KEYS.map((key) => ({
+    type: "image",
+    key,
+    label: key.charAt(0).toUpperCase() + key.slice(1)
+  }));
+  const grads = VERSE_CARD_GRADIENTS.map((g) => ({
+    type: "gradient",
+    colors: g.colors,
+    label: g.label
+  }));
+  return [...photos, ...grads];
+}
+
+function drawVerseCardTextAndFooter(ctx, canvas) {
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 26px Inter, sans-serif";
+  ctx.fillText(selectedVerseCtx.ref.toUpperCase(), 60, 120);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "italic 36px Georgia, serif";
+  const words = (`“${selectedVerseCtx.text}”`).split(" ");
+  let line = "", y = 220;
+  for (const w of words) {
+    const test = line + w + " ";
+    if (ctx.measureText(test).width > 600 && line) {
+      ctx.fillText(line, 60, y);
+      line = w + " ";
+      y += 50;
+      if (y > 740) break;
+    } else line = test;
+  }
+  if (y <= 740) ctx.fillText(line, 60, y);
+
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.font = "600 22px Inter, sans-serif";
+  ctx.fillText("✦ SelahScroll", 60, 840);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(255,255,255,0.48)";
+  ctx.font = "500 18px Inter, sans-serif";
+  ctx.fillText("selahscrollai.github.io", canvas.width - 60, 840);
+  ctx.textAlign = "left";
+
+  document.getElementById("verse-card-download").href = canvas.toDataURL("image/png");
+  verseCardReady = true;
+}
+
+function renderVerseCardCurrentBg() {
   if (!selectedVerseCtx) return;
-  verseCardReady = false;
   const canvas = document.getElementById("verse-card-canvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const bgKey = getBookBgKey(selectedVerseCtx.book);
+  const options = getVerseCardBgOptions();
+  const choice = options[verseCardBgIndex % options.length];
+  const btn = document.getElementById("verse-card-bg-btn");
+  if (btn) {
+    btn.textContent = `🎨 Background: ${choice.label} (${(verseCardBgIndex % options.length) + 1}/${options.length})`;
+  }
+
+  verseCardReady = false;
+  const token = ++verseCardRenderToken;
+
+  if (choice.type === "gradient") {
+    const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    bgGrad.addColorStop(0, choice.colors[0]);
+    bgGrad.addColorStop(0.55, choice.colors[1]);
+    bgGrad.addColorStop(1, choice.colors[2]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const vignette = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    vignette.addColorStop(0, "rgba(0,0,0,0.20)");
+    vignette.addColorStop(1, "rgba(0,0,0,0.45)");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawVerseCardTextAndFooter(ctx, canvas);
+    return;
+  }
+
   const img = new Image();
   img.onload = () => {
+    if (token !== verseCardRenderToken) return;
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
     grad.addColorStop(0, "rgba(9,9,11,0.55)");
@@ -9431,44 +9518,28 @@ function openVerseImageModal() {
     grad.addColorStop(1, "rgba(9,9,11,0.92)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "#fbbf24";
-    ctx.font = "bold 26px Inter, sans-serif";
-    ctx.fillText(selectedVerseCtx.ref.toUpperCase(), 60, 120);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "italic 36px Georgia, serif";
-    const words = (`“${selectedVerseCtx.text}”`).split(" ");
-    let line = "", y = 220;
-    for (const w of words) {
-      const test = line + w + " ";
-      if (ctx.measureText(test).width > 600 && line) {
-        ctx.fillText(line, 60, y);
-        line = w + " ";
-        y += 50;
-        if (y > 740) break;
-      } else line = test;
-    }
-    if (y <= 740) ctx.fillText(line, 60, y);
-
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
-    ctx.font = "600 22px Inter, sans-serif";
-    ctx.fillText("✦ SelahScroll", 60, 840);
-
-    ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(255,255,255,0.48)";
-    ctx.font = "500 18px Inter, sans-serif";
-    ctx.fillText("selahscrollai.github.io", canvas.width - 60, 840);
-    ctx.textAlign = "left";
-
-    document.getElementById("verse-card-download").href = canvas.toDataURL("image/png");
-    verseCardReady = true;
+    drawVerseCardTextAndFooter(ctx, canvas);
   };
   img.onerror = () => {
+    if (token !== verseCardRenderToken) return;
     verseCardReady = false;
     alert("Couldn't load the verse card background image. Please try again.");
   };
-  img.src = BG_IMAGES[bgKey];
+  img.src = BG_IMAGES[choice.key];
+}
+
+function cycleVerseCardBg() {
+  const options = getVerseCardBgOptions();
+  verseCardBgIndex = (verseCardBgIndex + 1) % options.length;
+  renderVerseCardCurrentBg();
+}
+
+function openVerseImageModal() {
+  if (!selectedVerseCtx) return;
+  const bookKey = getBookBgKey(selectedVerseCtx.book);
+  const idx = BG_KEYS.indexOf(bookKey);
+  verseCardBgIndex = idx >= 0 ? idx : 0;
+  renderVerseCardCurrentBg();
   closeVerseActionSheet();
   document.getElementById("verse-image-modal").classList.remove("hidden");
 }

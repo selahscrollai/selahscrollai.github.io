@@ -2849,8 +2849,12 @@ function skipInteractiveTour() {
   } catch (e) {}
   closeMenuDrawer();
   document.getElementById("tour-overlay").classList.add("hidden");
+  if (window._pendingSelahBroadcast) {
+    const pending = window._pendingSelahBroadcast;
+    window._pendingSelahBroadcast = null;
+    setTimeout(() => window.showSelahBroadcast(pending), 600);
+  }
 }
-
 function nextTourStep() {
   if (tourIndex >= TOUR_STEPS.length - 1) {
     skipInteractiveTour();
@@ -10711,7 +10715,10 @@ window.showSelahBroadcast = function (data) {
     if (localStorage.getItem(KEY) === String(data.id)) return;
 if (document.getElementById("selah-broadcast-overlay")) return;
     const tourEl = document.getElementById("tour-overlay");
-    if (tourEl && !tourEl.classList.contains("hidden")) return;
+    if (tourEl && !tourEl.classList.contains("hidden")) {
+      window._pendingSelahBroadcast = data;
+      return;
+    }
     const isLight = document.body.classList.contains("light-mode");
     const overlay = document.createElement("div");
     overlay.id = "selah-broadcast-overlay";

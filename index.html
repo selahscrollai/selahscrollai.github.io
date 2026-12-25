@@ -3265,7 +3265,7 @@ function renderFeed() {
         <div class="reel-scrim"></div>
 
         <!-- Canonical Progress Line -->
-        <div class="absolute top-0 inset-x-0 z-10 h-1 bg-white/10" title="Your journey: ${state.explored.size} of 66 books opened" aria-label="Your journey, ${state.explored.size} of 66 books opened">
+        <div role="progressbar" aria-valuemin="0" aria-valuemax="66" aria-valuenow="${state.explored.size}" class="absolute top-0 inset-x-0 z-10 h-1 bg-white/10" title="Your journey: ${state.explored.size} of 66 books opened" aria-label="Your journey, ${state.explored.size} of 66 books opened">
           <div class="h-full bg-amber-400/90 transition-all duration-300" style="width: ${progressPct}%"></div>
         </div>
 

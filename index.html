@@ -10845,18 +10845,18 @@ if (document.getElementById("selah-broadcast-overlay")) return;
     ].join(";");
 
     const iconEl = document.createElement("span");
-    iconEl.style.fontSize = "18px";
+    iconEl.style.fontSize = "19px";
     iconEl.textContent = tier.icon;
 
     const textWrap = document.createElement("div");
     textWrap.style.cssText = "display:flex;flex-direction:column;line-height:1.2;";
 
     const titleEl = document.createElement("span");
-    titleEl.style.cssText = "font-size:13px;font-weight:700;";
+    titleEl.style.cssText = "font-size:14px;font-weight:700;";
     titleEl.textContent = `Welcome back, ${firstName}!`;
 
     const subEl = document.createElement("span");
-    subEl.style.cssText = `font-size:11px;font-weight:600;color:${tier.accent};`;
+    subEl.style.cssText = `font-size:12px;font-weight:600;color:${tier.accent};`;
     subEl.textContent = `${tier.label} · Thank you for supporting SelahScroll`;
 
     textWrap.appendChild(titleEl);
@@ -10876,7 +10876,7 @@ if (document.getElementById("selah-broadcast-overlay")) return;
       banner.style.transform = "translate(-50%, 0)";
       banner.style.opacity = "1";
     }));
-    setTimeout(dismiss, 4200);
+    setTimeout(dismiss, 5500);
   } catch (e) {}
 };
     const SELAH_PUSH_WORKER_URL = "https://selahscroll.activelifestyle321.workers.dev";

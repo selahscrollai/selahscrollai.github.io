@@ -9405,7 +9405,7 @@ function renderReadingPlansModal() {
 
 function copySelectedVerse() {
   if (!selectedVerseCtx) return;
-  copyText(`"${selectedVerseCtx.text}" — ${selectedVerseCtx.ref}`, "Verse Copied!");
+  copyText(`"${selectedVerseCtx.text}" — ${selectedVerseCtx.ref}\nRead free on SelahScroll: https://selahscrollai.github.io/`, "Verse Copied!");
 }
 
 function askSelahAboutSelectedVerse() {
@@ -9499,7 +9499,12 @@ function drawVerseCardTextAndFooter(ctx, canvas) {
   ctx.fillText("selahscrollai.github.io", canvas.width - 60, 840);
   ctx.textAlign = "left";
 
-  document.getElementById("verse-card-download").href = canvas.toDataURL("image/png");
+  const slug = selectedVerseCtx.ref.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const dl = document.getElementById("verse-card-download");
+  if (dl) {
+    dl.download = `selahscroll-${slug || "verse"}.png`;
+    dl.href = canvas.toDataURL("image/png");
+  }
   verseCardReady = true;
 }
 
@@ -9614,7 +9619,8 @@ function shareVerseImageCard() {
       alert("Unable to create the verse card. Please try again.");
       return;
     }
-    const file = new File([blob], "selahscroll-verse.png", { type: "image/png" });
+    const slug = ref.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const file = new File([blob], `selahscroll-${slug || "verse"}.png`, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: ref, text: shareText });

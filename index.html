@@ -10764,6 +10764,43 @@ if (document.getElementById("selah-broadcast-overlay")) return;
       try { localStorage.setItem(KEY, String(data.id)); } catch (e) {}
       overlay.remove();
     };
+    
+    const safeUrl = (typeof data.buttonUrl === "string" && /^(https?:\/\/|\/)/i.test(data.buttonUrl.trim()))
+      ? data.buttonUrl.trim() : "";
+
+    if (data.buttonText && safeUrl) {
+      const cta = document.createElement("a");
+      cta.href = safeUrl;
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      cta.textContent = data.buttonText;
+      cta.style.cssText = "flex:1;min-width:140px;text-align:center;text-decoration:none;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:800;background:#f59e0b;color:#09090b;";
+      cta.addEventListener("click", dismiss);
+      actions.appendChild(cta);
+    }
+
+    const okBtn = document.createElement("button");
+    okBtn.type = "button";
+    okBtn.textContent = "Got it";
+    okBtn.style.cssText = `padding:12px 18px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid ${isLight ? "rgba(24,24,27,0.14)" : "rgba(255,255,255,0.16)"};background:${isLight ? "#f4f4f5" : "rgba(255,255,255,0.08)"};color:${isLight ? "#18181b" : "#f4f4f5"};`;
+    okBtn.addEventListener("click", dismiss);
+    actions.appendChild(okBtn);
+
+    closeBtn.addEventListener("click", dismiss);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) dismiss(); });
+
+    top.appendChild(badge);
+    top.appendChild(closeBtn);
+    body.appendChild(top);
+    body.appendChild(title);
+    body.appendChild(msg);
+    body.appendChild(actions);
+    card.appendChild(bar);
+    card.appendChild(body);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+  } catch (e) {}
+};
     window.showSelahSupporterWelcome = function (user, flag) {
   try {
     const tiers = {
@@ -10840,43 +10877,6 @@ if (document.getElementById("selah-broadcast-overlay")) return;
       banner.style.opacity = "1";
     }));
     setTimeout(dismiss, 4200);
-  } catch (e) {}
-};
-
-    const safeUrl = (typeof data.buttonUrl === "string" && /^(https?:\/\/|\/)/i.test(data.buttonUrl.trim()))
-      ? data.buttonUrl.trim() : "";
-
-    if (data.buttonText && safeUrl) {
-      const cta = document.createElement("a");
-      cta.href = safeUrl;
-      cta.target = "_blank";
-      cta.rel = "noopener noreferrer";
-      cta.textContent = data.buttonText;
-      cta.style.cssText = "flex:1;min-width:140px;text-align:center;text-decoration:none;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:800;background:#f59e0b;color:#09090b;";
-      cta.addEventListener("click", dismiss);
-      actions.appendChild(cta);
-    }
-
-    const okBtn = document.createElement("button");
-    okBtn.type = "button";
-    okBtn.textContent = "Got it";
-    okBtn.style.cssText = `padding:12px 18px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid ${isLight ? "rgba(24,24,27,0.14)" : "rgba(255,255,255,0.16)"};background:${isLight ? "#f4f4f5" : "rgba(255,255,255,0.08)"};color:${isLight ? "#18181b" : "#f4f4f5"};`;
-    okBtn.addEventListener("click", dismiss);
-    actions.appendChild(okBtn);
-
-    closeBtn.addEventListener("click", dismiss);
-    overlay.addEventListener("click", (e) => { if (e.target === overlay) dismiss(); });
-
-    top.appendChild(badge);
-    top.appendChild(closeBtn);
-    body.appendChild(top);
-    body.appendChild(title);
-    body.appendChild(msg);
-    body.appendChild(actions);
-    card.appendChild(bar);
-    card.appendChild(body);
-    overlay.appendChild(card);
-    document.body.appendChild(overlay);
   } catch (e) {}
 };
     const SELAH_PUSH_WORKER_URL = "https://selahscroll.activelifestyle321.workers.dev";

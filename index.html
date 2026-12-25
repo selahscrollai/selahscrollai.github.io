@@ -10033,7 +10033,14 @@ function renderAuthModal() {
             return "";
           })()}
         </div>
-        <div class="text-[11px] text-zinc-400">${escapeHtml(firebaseUser.email || "")}</div>
+                <div class="text-[11px] text-zinc-400">${escapeHtml(firebaseUser.email || "")}</div>
+        ${(() => {
+          const f = String(window.selahAccountFlag || "").trim().toLowerCase();
+          if (f === "supporter" || f === "friend" || f === "partner") {
+            return '<div class="pt-1.5 mt-1 border-t border-emerald-500/25 text-[11px] text-emerald-200 leading-snug">Thank you for helping keep SelahScroll free for everyone.</div>';
+          }
+          return "";
+        })()}
       </div>
       <button type="button" onclick="syncCloudState(true)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs">☁️ Sync Reading History Now</button>
       <button type="button" onclick="signOutAccount()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-200 font-semibold text-xs">Sign Out</button>

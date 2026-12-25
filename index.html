@@ -10651,6 +10651,9 @@ async function startSelahFirebase() {
               const cloudData = snap.data();
               window.selahAccountFlag = cloudData.adminFlag || "";
               if (typeof updateAuthMenuBadge === "function") updateAuthMenuBadge();
+              if (typeof window.showSelahSupporterWelcome === "function") {
+                window.showSelahSupporterWelcome(user, window.selahAccountFlag);
+              }
               if (typeof mergeCloudPayload === "function") {
                 restoredFromCloud = mergeCloudPayload(cloudData, false);
               }
@@ -10761,6 +10764,84 @@ if (document.getElementById("selah-broadcast-overlay")) return;
       try { localStorage.setItem(KEY, String(data.id)); } catch (e) {}
       overlay.remove();
     };
+    window.showSelahSupporterWelcome = function (user, flag) {
+  try {
+    const tiers = {
+      supporter: { icon: "🌱", label: "SelahScroll Supporter", accent: "#34d399" },
+      friend:    { icon: "🤝", label: "SelahScroll Friend",    accent: "#38bdf8" },
+      partner:   { icon: "👑", label: "Ministry Partner",      accent: "#fbbf24" }
+    };
+    const tier = tiers[String(flag || "").trim().toLowerCase()];
+    if (!tier || !user) return;
+
+    const rawName = (user.displayName || "").trim();
+    const firstName = rawName ? rawName.split(/\s+/)[0] : "Friend";
+    const isLight = document.body.classList.contains("light-mode");
+
+    const existing = document.getElementById("selah-supporter-banner");
+    if (existing) existing.remove();
+
+    const banner = document.createElement("div");
+    banner.id = "selah-supporter-banner";
+    banner.setAttribute("role", "status");
+    banner.style.cssText = [
+      "position:fixed",
+      "top:calc(16px + env(safe-area-inset-top, 0px))",
+      "left:50%",
+      "z-index:9980",
+      "max-width:calc(100vw - 24px)",
+      "width:max-content",
+      "display:flex",
+      "align-items:center",
+      "gap:10px",
+      "padding:10px 16px",
+      "border-radius:999px",
+      `background:${isLight ? "#ffffff" : "#18181b"}`,
+      `color:${isLight ? "#18181b" : "#f4f4f5"}`,
+      `border:1px solid ${tier.accent}`,
+      "box-shadow:0 12px 32px rgba(0,0,0,0.4)",
+      "font-family:inherit",
+      "cursor:pointer",
+      "transform:translate(-160%, 0)",
+      "opacity:0",
+      "transition:transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease"
+    ].join(";");
+
+    const iconEl = document.createElement("span");
+    iconEl.style.fontSize = "18px";
+    iconEl.textContent = tier.icon;
+
+    const textWrap = document.createElement("div");
+    textWrap.style.cssText = "display:flex;flex-direction:column;line-height:1.2;";
+
+    const titleEl = document.createElement("span");
+    titleEl.style.cssText = "font-size:13px;font-weight:700;";
+    titleEl.textContent = `Welcome back, ${firstName}!`;
+
+    const subEl = document.createElement("span");
+    subEl.style.cssText = `font-size:11px;font-weight:600;color:${tier.accent};`;
+    subEl.textContent = `${tier.label} · Thank you for supporting SelahScroll`;
+
+    textWrap.appendChild(titleEl);
+    textWrap.appendChild(subEl);
+    banner.appendChild(iconEl);
+    banner.appendChild(textWrap);
+    document.body.appendChild(banner);
+
+    const dismiss = () => {
+      banner.style.transform = "translate(160%, 0)";
+      banner.style.opacity = "0";
+      setTimeout(() => banner.remove(), 500);
+    };
+    banner.addEventListener("click", dismiss);
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      banner.style.transform = "translate(-50%, 0)";
+      banner.style.opacity = "1";
+    }));
+    setTimeout(dismiss, 4200);
+  } catch (e) {}
+};
 
     const safeUrl = (typeof data.buttonUrl === "string" && /^(https?:\/\/|\/)/i.test(data.buttonUrl.trim()))
       ? data.buttonUrl.trim() : "";

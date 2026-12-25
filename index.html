@@ -6191,12 +6191,14 @@ function openVotdPrayerLineModal(ref, text) {
       ? `Write a warm, heartfelt, Scripture-specific guided prayer (4–6 sentences) grounded in ${ref} ("${text}") that lifts up this personal prayer request: "${req}". Speak directly with compassion and end with Amen.`
       : `Write a warm, heartfelt, Scripture-specific guided prayer (4–6 sentences) grounded directly in ${ref} ("${text}"). Reflect the imagery and message of this verse and end with Amen.`;
 
+        const displayMsg = req
+      ? `🙏 Prayer Request (${ref}): ${req}`
+      : `🙏 Personal Prayer for ${ref}`;
+
     close();
     closeVotdModal();
     openAskSelah();
-    const inputEl = document.getElementById("ask-selah-input");
-    if (inputEl) inputEl.value = prompt;
-    submitAskSelah(null, prompt);
+    submitAskSelah(null, prompt, false, displayMsg);
   });
 
   top.appendChild(heading);
@@ -7474,7 +7476,7 @@ function closeAskSelah() {
   document.getElementById("ask-selah-drawer").classList.add("hidden");
 }
 
-async function submitAskSelah(e, directText = null, fromVoice = false) {
+async function submitAskSelah(e, directText = null, fromVoice = false, displayText = null) {
   if (e) e.preventDefault();
   stopSelahSpeech();
   const inp = document.getElementById("ask-selah-input");
@@ -7482,7 +7484,7 @@ async function submitAskSelah(e, directText = null, fromVoice = false) {
   if (!q) return;
   inp.value = "";
   toggleAskHistoryPanel(false);
-  state.askHistory.push({ role: "user", body: q, fromVoice });
+  state.askHistory.push({ role: "user", body: displayText || q, fromVoice });
   saveCurrentAskThread();
   saveState();
   state.askHistory.push({ role: "assistant", title: "Thinking & checking context...", body: "Searching Scripture and study notes...", isLoading: true });

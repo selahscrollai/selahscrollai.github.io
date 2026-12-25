@@ -6065,9 +6065,10 @@ function renderVotdModalContent(result) {
       <p class="text-base text-white leading-relaxed">“${esc(text)}”</p>
     </div>
     ${book?.summary ? `<p class="text-xs text-zinc-300 leading-relaxed">${esc(book.summary)}</p>` : ""}
-    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 p-3 space-y-1">
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 p-3 space-y-2">
       <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">🙏 Today's Guided Prayer</div>
       <p class="text-sm text-emerald-100/90 leading-relaxed">${esc(prayer)}</p>
+      <button id="votd-prayer-line-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-[11px] font-bold text-emerald-200 transition">🙏 Personalize Prayer</button>
     </div>
     <div class="flex gap-2 pt-1">
       <button id="votd-open-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold transition">Open ${esc(ref)} →</button>
@@ -6080,8 +6081,11 @@ function renderVotdModalContent(result) {
     openVotdInReader(v.bookId, v.chapter, v.verse);
   });
   document.getElementById("votd-share-btn")?.addEventListener("click", () => shareVotd());
-  document.getElementById("votd-copy-btn")?.addEventListener("click", () => {
+    document.getElementById("votd-copy-btn")?.addEventListener("click", () => {
     copyText(`${ref}: ${text}`, "Verse Copied!");
+  });
+  document.getElementById("votd-prayer-line-btn")?.addEventListener("click", () => {
+    openVotdPrayerLineModal(ref, text);
   });
 }
 
@@ -6093,9 +6097,123 @@ function openVotdModal() {
   refreshGlobalVotdAndUi();
   scheduleJamaicaMidnightRefresh();
 }
-
 function closeVotdModal() {
   document.getElementById("votd-modal").classList.add("hidden");
+}
+
+function openVotdPrayerLineModal(ref, text) {
+  const existing = document.getElementById("selah-prayer-line-overlay");
+  if (existing) existing.remove();
+
+  const isLight = document.body.classList.contains("light-mode");
+  const overlay = document.createElement("div");
+  overlay.id = "selah-prayer-line-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "selah-prayer-line-title");
+  overlay.style.cssText = "position:fixed;inset:0;z-index:9995;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);";
+
+  const card = document.createElement("div");
+  card.style.cssText = `width:100%;max-width:420px;border-radius:20px;overflow:hidden;border:1px solid ${isLight ? "rgba(16,185,129,0.4)" : "rgba(52,211,153,0.35)"};background:${isLight ? "#ffffff" : "#18181b"};color:${isLight ? "#18181b" : "#f4f4f5"};box-shadow:0 24px 60px -12px rgba(0,0,0,0.55);font-family:inherit;`;
+
+  const bar = document.createElement("div");
+  bar.style.cssText = "height:4px;width:100%;background:linear-gradient(90deg,#10b981,#34d399,#38bdf8);";
+
+  const body = document.createElement("div");
+  body.style.cssText = "padding:20px;display:flex;flex-direction:column;gap:12px;";
+
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;";
+
+  const heading = document.createElement("h3");
+  heading.id = "selah-prayer-line-title";
+  heading.textContent = "🙏 Welcome to the Prayer Line";
+  heading.style.cssText = "margin:0;font-size:17px;font-weight:800;line-height:1.3;";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.textContent = "✕";
+  closeBtn.setAttribute("aria-label", "Close prayer line");
+  closeBtn.style.cssText = `width:32px;height:32px;border-radius:999px;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;background:${isLight ? "rgba(24,24,27,0.08)" : "rgba(255,255,255,0.1)"};color:${isLight ? "#3f3f46" : "#d4d4d8"};`;
+
+  const verseBox = document.createElement("div");
+  verseBox.style.cssText = `padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.45;background:${isLight ? "#ecfdf5" : "rgba(16,185,129,0.1)"};border:1px solid ${isLight ? "rgba(5,150,105,0.25)" : "rgba(52,211,153,0.25)"};color:${isLight ? "#065f46" : "#d1fae5"};`;
+  verseBox.textContent = `${ref}: “${text}”`;
+
+  const label = document.createElement("label");
+  label.setAttribute("for", "selah-prayer-line-input");
+  label.textContent = "Share what's on your heart (optional):";
+  label.style.cssText = `font-size:12px;font-weight:700;color:${isLight ? "#3f3f46" : "#d4d4d8"};`;
+
+  const textarea = document.createElement("textarea");
+  textarea.id = "selah-prayer-line-input";
+  textarea.rows = 3;
+  textarea.maxLength = 1000;
+  textarea.placeholder = "e.g., Praying for peace at work, healing for a loved one, or wisdom for a decision...";
+  textarea.style.cssText = `width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;resize:vertical;font-family:inherit;background:${isLight ? "#f4f4f5" : "#09090b"};color:${isLight ? "#18181b" : "#f4f4f5"};border:1px solid ${isLight ? "rgba(24,24,27,0.18)" : "rgba(255,255,255,0.18)"};`;
+
+  const hint = document.createElement("p");
+  hint.textContent = "When you tap Send & Pray, your request and today's verse are sent to Ask Selah AI for processing. Please avoid sharing sensitive personal details.";
+  hint.style.cssText = `margin:0;font-size:11px;line-height:1.4;color:${isLight ? "#52525b" : "#a1a1aa"};`;
+
+  const actions = document.createElement("div");
+  actions.style.cssText = "display:flex;gap:8px;padding-top:2px;";
+
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "button";
+  submitBtn.textContent = "Send & Pray";
+  submitBtn.style.cssText = "flex:1;padding:11px 16px;border-radius:12px;border:none;cursor:pointer;font-size:13px;font-weight:800;background:#10b981;color:#052e16;";
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.style.cssText = `padding:11px 14px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;border:1px solid ${isLight ? "rgba(24,24,27,0.15)" : "rgba(255,255,255,0.16)"};background:${isLight ? "#f4f4f5" : "rgba(255,255,255,0.08)"};color:${isLight ? "#18181b" : "#f4f4f5"};`;
+
+  const onKeyDown = (e) => {
+    if (e.key === "Escape") close();
+  };
+  const close = () => {
+    document.removeEventListener("keydown", onKeyDown);
+    overlay.remove();
+  };
+
+  document.addEventListener("keydown", onKeyDown);
+  closeBtn.addEventListener("click", close);
+  cancelBtn.addEventListener("click", close);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+
+  submitBtn.addEventListener("click", () => {
+    if (submitBtn.disabled) return;
+    submitBtn.disabled = true;
+
+    const req = textarea.value.trim();
+    const prompt = req
+      ? `Write a warm, heartfelt, Scripture-specific guided prayer (4–6 sentences) grounded in ${ref} ("${text}") that lifts up this personal prayer request: "${req}". Speak directly with compassion and end with Amen.`
+      : `Write a warm, heartfelt, Scripture-specific guided prayer (4–6 sentences) grounded directly in ${ref} ("${text}"). Reflect the imagery and message of this verse and end with Amen.`;
+
+    close();
+    closeVotdModal();
+    openAskSelah();
+    const inputEl = document.getElementById("ask-selah-input");
+    if (inputEl) inputEl.value = prompt;
+    submitAskSelah(null, prompt);
+  });
+
+  top.appendChild(heading);
+  top.appendChild(closeBtn);
+  actions.appendChild(submitBtn);
+  actions.appendChild(cancelBtn);
+  body.appendChild(top);
+  body.appendChild(verseBox);
+  body.appendChild(label);
+  body.appendChild(textarea);
+  body.appendChild(hint);
+  body.appendChild(actions);
+  card.appendChild(bar);
+  card.appendChild(body);
+  overlay.appendChild(card);
+  document.body.appendChild(overlay);
+  setTimeout(() => textarea.focus(), 50);
 }
 
 scheduleJamaicaMidnightRefresh();

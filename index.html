@@ -10962,8 +10962,12 @@ if (document.getElementById("selah-broadcast-overlay")) return;
       "border-radius:999px",
       `background:${isLight ? "#ffffff" : "#18181b"}`,
       `color:${isLight ? "#18181b" : "#f4f4f5"}`,
-      `border:1px solid ${tier.accent}`,
-      "box-shadow:0 12px 32px rgba(0,0,0,0.4)",
+      tier.label === "Ministry Partner"
+        ? `border:2px solid ${tier.accent}`
+        : `border:1px solid ${tier.accent}`,
+      tier.label === "Ministry Partner"
+        ? "box-shadow:0 12px 32px rgba(0,0,0,0.45), 0 0 10px rgba(251,191,36,0.55), 0 0 28px rgba(251,191,36,0.38)"
+        : "box-shadow:0 12px 32px rgba(0,0,0,0.4)",
       "font-family:inherit",
       "cursor:pointer",
       "transform:translate(-160%, 0)",

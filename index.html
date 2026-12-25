@@ -1010,8 +1010,7 @@ body.light-mode #ask-selah-drawer {
         </div>
         <div class="flex items-center gap-2 pt-1">
           <span class="text-[10px] text-zinc-400">Vol</span>
-          <input id="desk-vol-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.3" oninput="setAmbientVolume(this.value)" class="w-full accent-amber-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
-        </div>
+          <input id="desk-vol-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.3" aria-label="Ambient volume" oninput="setAmbientVolume(this.value)" class="w-full accent-amber-400 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
         <div class="pt-1 border-t border-white/10 flex items-center justify-between text-[11px]">
           <span>Navigate Reels</span>
           <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[10px]">↑ / ↓ / Space</span>

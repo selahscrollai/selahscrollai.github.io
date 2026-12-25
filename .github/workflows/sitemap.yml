@@ -1,0 +1,73 @@
+name: Update Sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - ".github/workflows/sitemap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 - << 'EOF'
+          import os, subprocess
+          from xml.sax.saxutils import escape
+
+          BASE = "https://selahscrollai.github.io"
+          EXCLUDE = {"admin.html", "404.html"}
+
+          urls = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if not d.startswith(".")]
+              for f in files:
+                  if not f.endswith(".html") or f in EXCLUDE:
+                      continue
+                  path = os.path.normpath(os.path.join(root, f)).replace(os.sep, "/")
+                  if path == "index.html":
+                      loc = f"{BASE}/"
+                  elif path.endswith("/index.html"):
+                      loc = f"{BASE}/{path[:-len('index.html')]}"
+                  else:
+                      loc = f"{BASE}/{path}"
+                  lastmod = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%cs", "--", path]
+                  ).decode().strip()
+                  urls.append((loc, lastmod))
+
+          urls.sort()
+          lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ]
+          for loc, lastmod in urls:
+              lines.append("  <url>")
+              lines.append(f"    <loc>{escape(loc)}</loc>")
+              if lastmod:
+                  lines.append(f"    <lastmod>{lastmod}</lastmod>")
+              lines.append("  </url>")
+          lines.append("</urlset>")
+
+          with open("sitemap.xml", "w", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Commit updated sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update sitemap.xml"
+            git push
+          fi

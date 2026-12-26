@@ -638,8 +638,15 @@
   body.light-mode .bg-zinc-950\/70,
   body.light-mode .bg-zinc-950\/60,
   body.light-mode .bg-zinc-950\/50,
-  body.light-mode .bg-\[\#0b0f1c\]\/90 {
+    body.light-mode .bg-\[\#0b0f1c\]\/90 {
     background-color: rgba(255, 255, 255, 0.97) !important;
+  }
+  body.light-mode #fs-reader-overlay {
+    background-color: #ffffff !important;
+  }
+  body.light-mode #fs-reader-topbar,
+  body.light-mode #fs-reader-bottombar {
+    background-color: #ffffff !important;
   }
   body.light-mode .bg-zinc-900,
   body.light-mode .bg-zinc-900\/95,
@@ -1126,10 +1133,10 @@ body.light-mode #ask-selah-drawer {
 
           <!-- Clean 3-Column Segmented Sub-Tabs (never clips or overlaps) -->
           <div class="shrink-0 px-4 py-2.5 border-b border-white/10 bg-zinc-900/95">
-            <div class="grid grid-cols-3 gap-1.5 bg-zinc-950/80 p-1 rounded-2xl border border-white/10">
-              <button type="button" id="subtab-overview" onclick="switchStudyTab('overview')" class="py-1.5 px-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition text-center truncate">Study Guide</button>
-              <button type="button" id="subtab-reader" onclick="switchStudyTab('reader')" class="py-1.5 px-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white transition text-center truncate">Read Full Chapters</button>
-              <button type="button" id="subtab-notes" onclick="switchStudyTab('notes')" class="py-1.5 px-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white transition text-center truncate">My Note</button>
+                        <div class="grid grid-cols-3 gap-1.5 bg-zinc-950/80 p-1 rounded-2xl border border-white/10">
+              <button type="button" id="subtab-overview" onclick="switchStudyTab('overview')" class="py-1.5 px-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition text-center whitespace-nowrap">Guide</button>
+              <button type="button" id="subtab-reader" onclick="switchStudyTab('reader')" class="py-1.5 px-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white transition text-center whitespace-nowrap">Read</button>
+              <button type="button" id="subtab-notes" onclick="switchStudyTab('notes')" class="py-1.5 px-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white transition text-center whitespace-nowrap">Notes</button>
             </div>
           </div>
 
@@ -2039,15 +2046,17 @@ body.light-mode #ask-selah-drawer {
     </div>
 
     <!-- Floating Bottom Navigation Bar (revealed on tap or scroll down) -->
-    <div id="fs-reader-bottombar" class="fixed bottom-0 inset-x-0 z-20 bg-zinc-950/92 backdrop-blur-md border-t border-white/10 transition-all duration-250 transform translate-y-full opacity-0 pointer-events-none">
-      <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-        <button type="button" id="fs-prev-ch-btn" onclick="fsNavigateChapter(-1)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-semibold transition">← Prev Ch</button>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="fs-read-aloud-btn" onclick="toggleChapterReadAloud()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition">🔊 Read Aloud</button>
-          <button type="button" id="fs-mark-read-btn" onclick="fsMarkCurrentRead()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Mark Read</button>
-          <button type="button" onclick="fsOpenAskSelah()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-200 text-xs font-semibold transition">✨ Ask Selah</button>
+        <div id="fs-reader-bottombar" class="fixed bottom-0 inset-x-0 z-20 bg-zinc-950 border-t border-white/10 transition-all duration-250 transform translate-y-full opacity-0 pointer-events-none">
+      <div class="max-w-3xl mx-auto px-3.5 py-2.5 space-y-2">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="fs-read-aloud-btn" onclick="toggleChapterReadAloud()" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition whitespace-nowrap text-center">🔊 Listen</button>
+          <button type="button" id="fs-mark-read-btn" onclick="fsMarkCurrentRead()" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition whitespace-nowrap text-center">Mark Read</button>
+          <button type="button" onclick="fsOpenAskSelah()" class="py-2 px-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-200 text-xs font-semibold transition whitespace-nowrap text-center">✨ Ask Selah</button>
         </div>
-        <button type="button" id="fs-next-ch-btn" onclick="fsNavigateChapter(1)" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-30 text-zinc-950 text-xs font-bold transition">Next Ch →</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="fs-prev-ch-btn" onclick="fsNavigateChapter(-1)" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-semibold transition whitespace-nowrap text-center">← Prev Ch</button>
+          <button type="button" id="fs-next-ch-btn" onclick="fsNavigateChapter(1)" class="py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-30 text-zinc-950 text-xs font-bold transition whitespace-nowrap text-center">Next Ch →</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3767,22 +3776,33 @@ function switchStudyTab(tab) {
               <span id="reader-verse-caret" class="text-[10px]">▾</span>
             </button>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" id="reader-read-aloud-btn" onclick="toggleChapterReadAloud()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition" title="Read Chapter Aloud">
-              <span>🔊</span><span>Read Aloud</span>
+                  <div class="space-y-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="reader-ch-toggle-btn" onclick="toggleReaderChapterGrid()" class="flex-1 min-w-0 flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-xs font-bold text-amber-200 transition">
+              <span id="reader-ch-label" class="truncate">📖 Chapter 1 of ${b.chapters}</span>
+              <span id="reader-ch-caret" class="text-[10px] shrink-0">▾</span>
             </button>
-            <button type="button" id="reader-split-btn" onclick="toggleReaderSplit()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl ${state.readerSplit ? "bg-amber-400 text-zinc-950 border border-amber-300" : "bg-white/10 hover:bg-white/20 border border-white/15 text-white"} text-xs font-semibold transition" title="Read two translations side by side">
-              <span>${state.readerSplit ? "Split On" : "Side by Side"}</span>
+            <button type="button" id="reader-verse-toggle-btn" onclick="toggleReaderVerseGrid()" class="shrink-0 flex items-center gap-1 px-2.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-bold text-sky-200 transition whitespace-nowrap">
+              <span id="reader-verse-label">🔢 Verse</span>
+              <span id="reader-verse-caret" class="text-[10px]">▾</span>
             </button>
-            <button type="button" onclick="enterFullScreenReader()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition" title="Open Full-Screen Reading Mode">
-              <span>⛶</span><span>Reading Mode</span>
+            <select onchange="setTranslation(this.value); loadChapter(${b.id}, (state.lastRead && state.lastRead.bookId === ${b.id}) ? state.lastRead.chapter : 1)" class="shrink-0 bg-zinc-800 text-xs font-semibold text-white rounded-xl px-2 py-2 border border-white/10">
+              <option value="web" ${state.translation === "web" ? "selected" : ""}>WEB</option>
+              <option value="kjv" ${state.translation === "kjv" ? "selected" : ""}>KJV</option>
+              <option value="asv" ${state.translation === "asv" ? "selected" : ""}>ASV</option>
+              <option value="bbe" ${state.translation === "bbe" ? "selected" : ""}>BBE</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="reader-read-aloud-btn" onclick="toggleChapterReadAloud()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Read Chapter Aloud">
+              <span>🔊</span><span>Listen</span>
             </button>
-            <select onchange="setTranslation(this.value); loadChapter(${b.id}, (state.lastRead && state.lastRead.bookId === ${b.id}) ? state.lastRead.chapter : 1)" class="bg-zinc-800 text-xs text-white rounded-lg px-2 py-1.5 border border-white/10">
-            <option value="web" ${state.translation === "web" ? "selected" : ""}>WEB</option>
-            <option value="kjv" ${state.translation === "kjv" ? "selected" : ""}>KJV</option>
-            <option value="asv" ${state.translation === "asv" ? "selected" : ""}>ASV</option>
-            <option value="bbe" ${state.translation === "bbe" ? "selected" : ""}>BBE</option>
-          </select>
+            <button type="button" id="reader-split-btn" onclick="toggleReaderSplit()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl ${state.readerSplit ? "bg-amber-400 text-zinc-950 border border-amber-300" : "bg-white/10 hover:bg-white/20 border border-white/15 text-white"} text-xs font-semibold transition whitespace-nowrap" title="Read two translations side by side">
+              <span>${state.readerSplit ? "Split On" : "⇄ Split"}</span>
+            </button>
+            <button type="button" onclick="enterFullScreenReader()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Open Full-Screen Reading Mode">
+              <span>⛶</span><span>Full</span>
+            </button>
           </div>
         </div>
         <div id="reader-ch-grid-wrap" class="hidden rounded-2xl bg-zinc-950/70 border border-white/10 p-2">

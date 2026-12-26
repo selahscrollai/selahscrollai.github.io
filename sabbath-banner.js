@@ -702,12 +702,16 @@
     function playSabbathSunsetIntro(fridayKey) {
     if (document.getElementById("sabbath-sunset-intro")) return;
 
-    const key = "selah_sabbath_intro_" + fridayKey;
-    if (sabbathIntroPlayedKey === key) return;
+        const key = "selah_sabbath_intro_" + fridayKey;
+    if (sabbathIntroPlayedKey === key) {
+      document.documentElement.classList.remove("sabbath-preload");
+      return;
+    }
 
     try {
       if (sessionStorage.getItem(key)) {
         sabbathIntroPlayedKey = key;
+        document.documentElement.classList.remove("sabbath-preload");
         return;
       }
       sessionStorage.setItem(key, "1");
@@ -899,7 +903,8 @@
       <div class="ssi-sub">Enter into His rest</div>
       <div class="ssi-skip">Tap to continue</div>
     `;
-    document.body.appendChild(overlay);
+        document.body.appendChild(overlay);
+    document.documentElement.classList.remove("sabbath-preload");
 
     let dismissed = false;
     const onKeyDown = (event) => {
@@ -924,7 +929,8 @@
   function render() {
     const loc = loadLocation();
     const info = getSabbathState(new Date(), loc);
-    if (!info) {
+        if (!info) {
+      document.documentElement.classList.remove("sabbath-preload");
       clearAll();
       if (MODE === "full") notifyChromeResize();
       return;
@@ -979,8 +985,10 @@
             chromeContainer.innerHTML = "";
       chromeContainer.appendChild(buildFullCard(info, loc));
       notifyChromeResize();
-      if (info.state === "active") {
+            if (info.state === "active") {
         playSabbathSunsetIntro(info.fridayKey);
+      } else {
+        document.documentElement.classList.remove("sabbath-preload");
       }
       return;
     }

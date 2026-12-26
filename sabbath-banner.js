@@ -697,6 +697,123 @@
     return card;
   }
 
+    let sabbathIntroPlayedKey = "";
+
+  function playSabbathSunsetIntro(fridayKey) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.getElementById("sabbath-sunset-intro")) return;
+
+    const key = "selah_sabbath_intro_" + fridayKey;
+    if (sabbathIntroPlayedKey === key) return;
+
+    try {
+      if (sessionStorage.getItem(key)) {
+        sabbathIntroPlayedKey = key;
+        return;
+      }
+      sessionStorage.setItem(key, "1");
+    } catch (_) {}
+
+    sabbathIntroPlayedKey = key;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      #sabbath-sunset-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: linear-gradient(180deg, #0b1026 0%, #1d1a3b 48%, #3b2232 76%, #0b0f1c 100%);
+        opacity: 1;
+        transition: opacity 0.9s ease;
+        cursor: pointer;
+      }
+      #sabbath-sunset-intro.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ssi-scene {
+        position: relative;
+        width: 240px;
+        height: 150px;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      }
+      .ssi-sun {
+        position: absolute;
+        left: 50%;
+        width: 84px;
+        height: 84px;
+        margin-left: -42px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fde68a 0%, #f59e0b 55%, rgba(234, 88, 12, 0.1) 100%);
+        box-shadow: 0 0 48px rgba(251, 191, 36, 0.65);
+        animation: ssi-set 2.8s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+      }
+      .ssi-text {
+        margin-top: 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.45rem;
+        letter-spacing: 0.08em;
+        color: #fef3c7;
+        opacity: 0;
+        animation: ssi-reveal 1.4s ease 0.8s forwards;
+      }
+      .ssi-sub {
+        margin-top: 6px;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        color: rgba(254, 243, 199, 0.72);
+        opacity: 0;
+        animation: ssi-reveal 1.2s ease 1.15s forwards;
+      }
+      @keyframes ssi-set {
+        0%   { bottom: 52px; opacity: 1; }
+        75%  { bottom: -18px; opacity: 0.85; }
+        100% { bottom: -52px; opacity: 0; }
+      }
+      @keyframes ssi-reveal {
+        to { opacity: 1; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement("div");
+    overlay.id = "sabbath-sunset-intro";
+    overlay.setAttribute("role", "status");
+    overlay.setAttribute("aria-label", "Happy Sabbath");
+    overlay.innerHTML = `
+      <div class="ssi-scene"><div class="ssi-sun"></div></div>
+      <div class="ssi-text">Happy Sabbath</div>
+      <div class="ssi-sub">Enter into His rest</div>
+    `;
+    document.body.appendChild(overlay);
+
+    let dismissed = false;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") dismiss();
+    };
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      document.removeEventListener("keydown", onKeyDown);
+      overlay.classList.add("fade-out");
+      setTimeout(() => {
+        overlay.remove();
+        style.remove();
+      }, 950);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    overlay.addEventListener("click", dismiss, { once: true });
+    setTimeout(dismiss, 3400);
+  }
+
   function render() {
     const loc = loadLocation();
     const info = getSabbathState(new Date(), loc);
@@ -752,9 +869,12 @@
       } else {
         chromeContainer.className = "selah-sabbath-wrap selah-sabbath-full in-chrome";
       }
-      chromeContainer.innerHTML = "";
+            chromeContainer.innerHTML = "";
       chromeContainer.appendChild(buildFullCard(info, loc));
       notifyChromeResize();
+      if (info.state === "active") {
+        playSabbathSunsetIntro(info.fridayKey);
+      }
       return;
     }
 

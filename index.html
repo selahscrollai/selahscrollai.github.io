@@ -2328,7 +2328,7 @@ try {
     if (pr.translation) state.translation = pr.translation;
     if (pr.soundscape) state.soundscape = pr.soundscape;
     if (pr.theme === "light" || pr.theme === "dark") state.theme = pr.theme;
-    if (typeof pr.readerSplit === "boolean") state.readerSplit = pr.readerSplit;
+        state.readerSplit = false;
   }
   const activeUid = localStorage.getItem("selah_last_uid") || "";
   const raw = localStorage.getItem("selahscroll_state_v2");
@@ -2357,7 +2357,7 @@ try {
       if (typeof p.activeThreadId === "string" && p.activeThreadId) state.activeThreadId = p.activeThreadId;
       if (Array.isArray(p.studyNotebook)) state.studyNotebook = p.studyNotebook;
       if (p.memorizedVerses && typeof p.memorizedVerses === "object") state.memorizedVerses = p.memorizedVerses;
-      if (typeof p.readerSplit === "boolean") state.readerSplit = p.readerSplit;
+          state.readerSplit = false;
       if (p.breathXpDate) state.breathXpDate = p.breathXpDate;
       if (typeof p.breathXpCount === "number") state.breathXpCount = p.breathXpCount;
       if (typeof p.localUpdatedAt === "number") state.localUpdatedAt = p.localUpdatedAt;
@@ -3776,7 +3776,8 @@ function switchStudyTab(tab) {
               <span id="reader-verse-caret" class="text-[10px]">▾</span>
             </button>
           </div>
-                  <div class="space-y-2">
+                        <div class="space-y-2.5">
+        <div class="space-y-2">
           <div class="flex items-center gap-1.5">
             <button type="button" id="reader-ch-toggle-btn" onclick="toggleReaderChapterGrid()" class="flex-1 min-w-0 flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-xs font-bold text-amber-200 transition">
               <span id="reader-ch-label" class="truncate">📖 Chapter 1 of ${b.chapters}</span>
@@ -3793,15 +3794,12 @@ function switchStudyTab(tab) {
               <option value="bbe" ${state.translation === "bbe" ? "selected" : ""}>BBE</option>
             </select>
           </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" id="reader-read-aloud-btn" onclick="toggleChapterReadAloud()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Read Chapter Aloud">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="reader-read-aloud-btn" onclick="toggleChapterReadAloud()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Read Chapter Aloud">
               <span>🔊</span><span>Listen</span>
             </button>
-            <button type="button" id="reader-split-btn" onclick="toggleReaderSplit()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl ${state.readerSplit ? "bg-amber-400 text-zinc-950 border border-amber-300" : "bg-white/10 hover:bg-white/20 border border-white/15 text-white"} text-xs font-semibold transition whitespace-nowrap" title="Read two translations side by side">
-              <span>${state.readerSplit ? "Split On" : "⇄ Split"}</span>
-            </button>
-            <button type="button" onclick="enterFullScreenReader()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Open Full-Screen Reading Mode">
-              <span>⛶</span><span>Full</span>
+            <button type="button" onclick="enterFullScreenReader()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition whitespace-nowrap" title="Open Full-Screen Reading Mode">
+              <span>⛶</span><span>Full Reading</span>
             </button>
           </div>
         </div>

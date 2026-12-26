@@ -1,15 +1,16 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 6,
-  "lastDateKey": "2026-12-25",
-  "lastReference": "Luke 1:30",
+  "totalUsed": 7,
+  "lastDateKey": "2026-12-26",
+  "lastReference": "Acts 3:19",
   "used": [
     "9:23:22",
     "19:52:9",
     "9:6:16",
     "44:14:17",
     "9:1:10",
-    "42:1:30"
+    "42:1:30",
+    "44:3:19"
   ]
 }

@@ -52,8 +52,40 @@
           }
         }
       } catch (e) {}
-    })();
+        })();
 
+  </script>
+  <style>
+    html.sabbath-preload {
+      background: #070b1a !important;
+    }
+    html.sabbath-preload body {
+      visibility: hidden !important;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var now = new Date();
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Jamaica",
+          weekday: "short",
+          hour: "2-digit",
+          hour12: false
+        }).formatToParts(now);
+        var wd = "", hr = 0;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "weekday") wd = parts[i].value;
+          if (parts[i].type === "hour") hr = parseInt(parts[i].value, 10) || 0;
+        }
+        if (wd === "Sat" || (wd === "Fri" && hr >= 17)) {
+          document.documentElement.classList.add("sabbath-preload");
+          setTimeout(function () {
+            document.documentElement.classList.remove("sabbath-preload");
+          }, 2500);
+        }
+      } catch (e) {}
+    })();
   </script>
   <style>
     :root {

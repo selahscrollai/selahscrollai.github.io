@@ -699,8 +699,7 @@
 
     let sabbathIntroPlayedKey = "";
 
-  function playSabbathSunsetIntro(fridayKey) {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function playSabbathSunsetIntro(fridayKey) {
     if (document.getElementById("sabbath-sunset-intro")) return;
 
     const key = "selah_sabbath_intro_" + fridayKey;
@@ -716,6 +715,8 @@
 
     sabbathIntroPlayedKey = key;
 
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const style = document.createElement("style");
     style.textContent = `
       #sabbath-sunset-intro {
@@ -726,60 +727,152 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        background: linear-gradient(180deg, #0b1026 0%, #1d1a3b 48%, #3b2232 76%, #0b0f1c 100%);
+        padding: 24px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: linear-gradient(180deg, #070b1a 0%, #16183a 38%, #402138 66%, #7c3a2d 84%, #10101e 100%);
         opacity: 1;
-        transition: opacity 0.9s ease;
+        transition: opacity 1.1s ease;
         cursor: pointer;
+        overflow: hidden;
       }
       #sabbath-sunset-intro.fade-out {
         opacity: 0;
         pointer-events: none;
       }
+      .ssi-sky-veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #050814 0%, #0d122d 55%, #19172e 100%);
+        opacity: 0;
+        animation: ssi-dusk 4.8s ease forwards;
+        pointer-events: none;
+      }
+      .ssi-stars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        animation: ssi-stars-in 2.6s ease 1.4s forwards;
+      }
+      .ssi-star {
+        position: absolute;
+        border-radius: 999px;
+        background: #fef9c3;
+        box-shadow: 0 0 8px rgba(254, 249, 195, 0.85);
+        animation: ssi-twinkle 2.8s ease-in-out infinite alternate;
+      }
       .ssi-scene {
         position: relative;
-        width: 240px;
-        height: 150px;
+        z-index: 1;
+        width: 280px;
+        height: 170px;
         overflow: hidden;
-        border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+        border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+        box-shadow: 0 18px 36px -18px rgba(245, 158, 11, 0.45);
+      }
+      .ssi-glow {
+        position: absolute;
+        left: 50%;
+        bottom: -45px;
+        width: 220px;
+        height: 120px;
+        margin-left: -110px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(251, 146, 60, 0.55) 0%, rgba(251, 191, 36, 0.18) 45%, transparent 72%);
+        animation: ssi-glow-fade 4.4s ease forwards;
       }
       .ssi-sun {
         position: absolute;
         left: 50%;
-        width: 84px;
-        height: 84px;
-        margin-left: -42px;
+        width: 92px;
+        height: 92px;
+        margin-left: -46px;
         border-radius: 50%;
-        background: radial-gradient(circle, #fde68a 0%, #f59e0b 55%, rgba(234, 88, 12, 0.1) 100%);
-        box-shadow: 0 0 48px rgba(251, 191, 36, 0.65);
-        animation: ssi-set 2.8s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+        background: radial-gradient(circle at 50% 42%, #fef9c3 0%, #fbbf24 42%, #ea580c 82%, rgba(234, 88, 12, 0.15) 100%);
+        box-shadow: 0 0 40px rgba(251, 191, 36, 0.85), 0 0 88px rgba(234, 88, 12, 0.45);
+        animation: ssi-set 4.2s cubic-bezier(0.32, 0, 0.25, 1) forwards;
+      }
+      .ssi-water {
+        position: relative;
+        z-index: 1;
+        width: 240px;
+        height: 22px;
+        margin-top: 2px;
+        background: radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.42) 0%, rgba(234, 88, 12, 0.16) 45%, transparent 78%);
+        animation: ssi-water-fade 4.4s ease forwards;
       }
       .ssi-text {
-        margin-top: 22px;
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.45rem;
+        font-size: 1.75rem;
+        font-weight: 700;
         letter-spacing: 0.08em;
         color: #fef3c7;
+        text-shadow: 0 2px 24px rgba(251, 191, 36, 0.38);
         opacity: 0;
-        animation: ssi-reveal 1.4s ease 0.8s forwards;
+        transform: translateY(8px);
+        animation: ssi-reveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
       }
       .ssi-sub {
-        margin-top: 6px;
-        font-size: 0.82rem;
-        letter-spacing: 0.06em;
-        color: rgba(254, 243, 199, 0.72);
+        position: relative;
+        z-index: 1;
+        margin-top: 8px;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        color: rgba(254, 243, 199, 0.82);
         opacity: 0;
-        animation: ssi-reveal 1.2s ease 1.15s forwards;
+        transform: translateY(6px);
+        animation: ssi-reveal 1s ease 0.75s forwards;
+      }
+      .ssi-skip {
+        position: fixed;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(254, 243, 199, 0.5);
+        opacity: 0;
+        animation: ssi-reveal 0.8s ease 1.3s forwards;
       }
       @keyframes ssi-set {
-        0%   { bottom: 52px; opacity: 1; }
-        75%  { bottom: -18px; opacity: 0.85; }
-        100% { bottom: -52px; opacity: 0; }
+        0%   { bottom: 68px; opacity: 1; transform: scale(1); }
+        68%  { bottom: -16px; opacity: 0.92; transform: scale(1.03); }
+        100% { bottom: -66px; opacity: 0; transform: scale(0.96); }
+      }
+      @keyframes ssi-glow-fade {
+        0%   { opacity: 0.95; transform: scale(1); }
+        70%  { opacity: 0.65; transform: scale(1.08); }
+        100% { opacity: 0.15; transform: scale(0.92); }
+      }
+      @keyframes ssi-water-fade {
+        0%   { opacity: 0.9; transform: scaleX(1.05); }
+        100% { opacity: 0.12; transform: scaleX(0.6); }
+      }
+      @keyframes ssi-dusk {
+        0%   { opacity: 0; }
+        100% { opacity: 0.78; }
+      }
+      @keyframes ssi-stars-in {
+        to { opacity: 0.9; }
+      }
+      @keyframes ssi-twinkle {
+        0%   { opacity: 0.35; transform: scale(0.85); }
+        100% { opacity: 1; transform: scale(1.2); }
       }
       @keyframes ssi-reveal {
-        to { opacity: 1; }
+        to { opacity: 1; transform: translateY(0); }
       }
+      ${reduceMotion ? `
+        #sabbath-sunset-intro * { animation: none !important; }
+        .ssi-sun { bottom: 6px; opacity: 0.95; }
+        .ssi-text, .ssi-sub, .ssi-skip { opacity: 1; transform: none; }
+      ` : ""}
     `;
     document.head.appendChild(style);
 
@@ -788,9 +881,23 @@
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-label", "Happy Sabbath");
     overlay.innerHTML = `
-      <div class="ssi-scene"><div class="ssi-sun"></div></div>
+      <div class="ssi-sky-veil" aria-hidden="true"></div>
+      <div class="ssi-stars" aria-hidden="true">
+        <span class="ssi-star" style="top:14%;left:18%;width:3px;height:3px;animation-delay:0s"></span>
+        <span class="ssi-star" style="top:22%;right:20%;width:2.5px;height:2.5px;animation-delay:0.8s"></span>
+        <span class="ssi-star" style="top:11%;left:52%;width:2px;height:2px;animation-delay:1.4s"></span>
+        <span class="ssi-star" style="top:28%;left:32%;width:2.5px;height:2.5px;animation-delay:0.4s"></span>
+        <span class="ssi-star" style="top:19%;right:36%;width:3px;height:3px;animation-delay:1.1s"></span>
+        <span class="ssi-star" style="top:34%;right:14%;width:2px;height:2px;animation-delay:1.8s"></span>
+      </div>
+      <div class="ssi-scene" aria-hidden="true">
+        <div class="ssi-glow"></div>
+        <div class="ssi-sun"></div>
+      </div>
+      <div class="ssi-water" aria-hidden="true"></div>
       <div class="ssi-text">Happy Sabbath</div>
       <div class="ssi-sub">Enter into His rest</div>
+      <div class="ssi-skip">Tap to continue</div>
     `;
     document.body.appendChild(overlay);
 
@@ -806,13 +913,13 @@
       setTimeout(() => {
         overlay.remove();
         style.remove();
-      }, 950);
+      }, 1150);
     };
 
     document.addEventListener("keydown", onKeyDown);
     overlay.addEventListener("click", dismiss, { once: true });
-    setTimeout(dismiss, 3400);
-  }
+    setTimeout(dismiss, reduceMotion ? 3200 : 5400);
+  } 
 
   function render() {
     const loc = loadLocation();

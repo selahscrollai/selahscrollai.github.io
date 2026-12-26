@@ -1288,7 +1288,7 @@ body.light-mode #ask-selah-drawer {
               <div class="flex items-center justify-between">
                 <span class="text-zinc-300">Default Translation</span>
                 <select id="translation-select" onchange="setTranslation(this.value)" class="bg-zinc-800 text-xs text-white rounded-xl px-2.5 py-1.5 border border-white/10">
-                                    <option value="kjv" selected>KJV (Classic)</option>
+                  <option value="kjv" selected>KJV (Classic)</option>
                   <option value="web">WEB (Modern)</option>
                   <option value="asv">ASV (Literal)</option>
                   <option value="bbe">BBE (Basic English)</option>
@@ -1296,7 +1296,7 @@ body.light-mode #ask-selah-drawer {
               </div>
               <div class="rounded-xl bg-zinc-950/70 border border-white/10 p-2.5 space-y-1.5">
                 <div class="flex items-center gap-1.5">
-                                    <button type="button" id="offline-download-btn" onclick="downloadSelectedTranslationOffline()" class="flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-100 text-[11px] font-semibold transition">Download KJV for Offline</button>
+                                    <button type="button" id="offline-download-btn" onclick="downloadSelectedTranslationOffline()" class="flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-100 text-[11px] font-semibold transition">Download Selected Translation for Offline</button>
                   <button type="button" id="offline-remove-btn" onclick="removeSelectedTranslationOffline()" class="hidden py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-rose-500/25 border border-white/10 text-zinc-300 hover:text-rose-200 text-[11px] font-semibold transition">Remove</button>
                 </div>
                 <div id="offline-progress-track" class="hidden w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
@@ -2013,8 +2013,8 @@ body.light-mode #ask-selah-drawer {
             <span id="fs-reader-ch-caret" class="text-[10px]">▾</span>
           </button>
           <select id="fs-reader-translation" onchange="setTranslation(this.value); loadChapter(state.currentStudyBookId, (state.lastRead && state.lastRead.bookId === state.currentStudyBookId) ? state.lastRead.chapter : 1)" class="bg-zinc-800 text-xs text-white rounded-lg px-2 py-1.5 border border-white/10">
-            <option value="web">WEB</option>
             <option value="kjv">KJV</option>
+            <option value="web">WEB</option>
             <option value="asv">ASV</option>
             <option value="bbe">BBE</option>
           </select>

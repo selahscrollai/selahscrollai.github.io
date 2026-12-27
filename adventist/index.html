@@ -40,7 +40,9 @@
   <title>Welcome to the Seventh Day Adventist Corner — SelahScroll AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="prefetch" href="../21dayfast/" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <script>
     (function () {
       try {
@@ -2735,7 +2737,7 @@
     const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
     const views = Array.from(document.querySelectorAll(".view"));
     function switchTab(tabId) {
-          tabBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.tab) switchTab(b.dataset.tab); }));
+                tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       views.forEach(v => v.classList.toggle("active", v.id === "view-" + tabId));
       const activeBtn = tabBtns.find(b => b.dataset.tab === tabId);
       if (activeBtn && activeBtn.scrollIntoView) {
@@ -2743,7 +2745,7 @@
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+        tabBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.tab) switchTab(b.dataset.tab); }));
     document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => switchTab(el.dataset.jump)));
 
     // ==================== MODAL ====================

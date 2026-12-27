@@ -1491,7 +1491,7 @@
     <div class="auth-gate-card">
       <div class="auth-gate-head">
         <div class="auth-gate-icon">🥗</div>
-        <h1 id="heroTitleText">21-Day <span>Plant-Based Fast</span></h1>
+                <h1>21-Day <span>Plant-Based Fast</span></h1>
         <p>Sign in or create a free SelahScroll account to enter and start January 1–21.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
@@ -1541,7 +1541,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-pill" id="heroDatePill">🥗 January 1–21, 2027 • 3 Weeks</div>
-      <h1>21-Day <span>Plant-Based Fast</span></h1>
+            <h1 id="heroTitleText">21-Day <span>Plant-Based Fast</span></h1>
       <p id="heroSubText">
         Reset your habits with wholesome plant-based meals, daily check-ins, and encouraging reflection—one week at a time. New batches of 7 recipes unlock each week.
       </p>
@@ -1588,7 +1588,7 @@
         </div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:7px;">
+            <div id="scoringInfoText" style="font-size:12px;color:var(--muted);margin-top:7px;">
         Scoring: <strong>10 pts</strong> per daily check-in (210 max) + <strong>10 pts</strong> per weekly question answered (60 max).
       </div>
     </section>
@@ -1654,7 +1654,7 @@
               <button type="button" class="btn btn-sm" id="admAddImgRowBtn">+ Add Filename / URL</button>
             </div>
             <span class="field-hint">
-              Each photo gets its own SEO <code>alt</code> text. Picking a photo previews it live and fills its clean filename—upload the actual file to <code>21dayfast/images/</code> in GitHub (or paste any <code>https://</code> image URL).
+                            Each photo gets its own SEO <code>alt</code> text. Picking a photo previews it live and fills its clean filename—upload the actual file to <code>images/</code> in GitHub (or paste any <code>https://</code> image URL).
             </span>
             <div class="img-manager-list" id="admImgManagerList"></div>
           </div>
@@ -1801,10 +1801,6 @@
       <div class="modal-footer" id="rmFooter"></div>
     </div>
   </div>
-
-  </div>
-
-  
   <!-- ADMIN USER ACTIVITY MODAL -->
   <div class="modal-backdrop" id="userActivityModal" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1968,7 +1964,7 @@
       const s = String(raw || "").trim();
       if (!s) return "";
       if (/^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("../") || s.startsWith("/")) return s;
-      return "./images/" + s;
+            return "../images/" + s;
     }
 
     function escapeHtml(str) {
@@ -2082,7 +2078,11 @@
         const { daysDone, qDone, score } = getCounts();
         document.getElementById("statDays").textContent = `${daysDone}/21`;
         document.getElementById("statQuestions").textContent = `${qDone}/6`;
-        const maxPts = (21 * PTS_PER_DAY) + (6 * PTS_PER_QUESTION);
+                const maxPts = (21 * PTS_PER_DAY) + (6 * PTS_PER_QUESTION);
+        const scoringEl = document.getElementById("scoringInfoText");
+        if (scoringEl) {
+          scoringEl.innerHTML = `Scoring: <strong>${PTS_PER_DAY} pts</strong> per daily check-in (${21 * PTS_PER_DAY} max) + <strong>${PTS_PER_QUESTION} pts</strong> per weekly question answered (${6 * PTS_PER_QUESTION} max).`;
+        }
         document.getElementById("statScore").textContent = String(score);
         const scoreLbl = document.getElementById("statScoreLbl");
         if (scoreLbl) scoreLbl.textContent = `Total Score / ${maxPts}`;
@@ -2192,7 +2192,7 @@
           </div>
           <p style="margin:0;font-size:13.5px;color:var(--muted);">
             ${wCfg.unlocked
-              ? "Multiple choice — earn <strong>10 pts</strong> for answering each question."
+                            ? `Multiple choice — earn <strong>${PTS_PER_QUESTION} pts</strong> for answering each question.`
               : "These 2 end-of-week questions unlock when Week " + wNum + " opens."}
           </p>
         `;
@@ -2286,7 +2286,7 @@
       footer.innerHTML = `
         <button type="button" class="btn btn-sm" onclick="closeModal('recipeModal')">Close</button>
         <button type="button" class="btn btn-sm ${isChecked ? "" : "btn-green"}" id="rmCheckBtn">
-          ${isChecked ? "✓ Checked In (Tap to Undo)" : "✓ Check In for Day " + dayNum + " (+10 pts)"}
+                    ${isChecked ? "✓ Checked In (Tap to Undo)" : `✓ Check In for Day ${dayNum} (+${PTS_PER_DAY} pts)`}
         </button>
       `;
       document.getElementById("rmCheckBtn").addEventListener("click", async () => {
@@ -2298,9 +2298,8 @@
 
     // ==================== MUTATIONS (AUTH-GATED) ====================
     async function toggleCheckIn(dayNum) {
-      if (!currentUser) {
+            if (!currentUser) {
         showToast("Please sign in or create an account to check in.");
-        openModal("authModal");
         return;
       }
       const list = new Set(Array.isArray(participantData.checkIns) ? participantData.checkIns : []);
@@ -2325,9 +2324,8 @@
     }
 
     async function submitWeeklyAnswer(wNum, qIdx, optIdx) {
-      if (!currentUser) {
+            if (!currentUser) {
         showToast("Please sign in or create an account to answer questions.");
-        openModal("authModal");
         return;
       }
       if (!participantData.weeklyAnswers) participantData.weeklyAnswers = {};
@@ -2393,7 +2391,7 @@
               ${idx > 0 ? `<button type="button" data-img-up="${idx}">↑ Up</button>` : ""}
               ${idx < admDraftImages.length - 1 ? `<button type="button" data-img-down="${idx}">↓ Down</button>` : ""}
               <button type="button" class="del" data-img-del="${idx}">Remove</button>
-              ${imgObj.previewUrl ? `<span style="font-size:11px;color:var(--accent);align-self:center;">Upload "${escapeHtml(imgObj.src)}" to 21dayfast/images/</span>` : ""}
+                            ${imgObj.previewUrl ? `<span style="font-size:11px;color:var(--accent);align-self:center;">Upload "${escapeHtml(imgObj.src)}" to images/</span>` : ""}
             </div>
           </div>
         `;
@@ -2447,7 +2445,7 @@
       });
       renderAdminImgManager();
       if (files.length) {
-        showToast(`${files.length} photo(s) added! Type SEO alt text, then upload the file(s) to 21dayfast/images/.`);
+                showToast(`${files.length} photo(s) added! Type SEO alt text, then upload the file(s) to images/.`);
       }
       e.target.value = "";
     });

@@ -1663,14 +1663,46 @@
             <label for="admDaySummary">Short Card Summary</label>
             <input type="text" id="admDaySummary" placeholder="1-sentence teaser shown on the day card" />
           </div>
-          <div class="admin-grid">
-            <div class="field">
-              <label for="admDayIngredients">Ingredients (one per line)</label>
-              <textarea id="admDayIngredients" placeholder="1 cup rolled oats&#10;1 ripe banana&#10;1 tsp cinnamon"></textarea>
+                    <div class="field" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+            <label style="color:var(--accent);font-weight:700;margin-bottom:6px;display:block;">🌅 Breakfast</label>
+            <input type="text" id="admBTitle" placeholder="Breakfast name (e.g., Warm Cinnamon Banana Oats)" style="margin-bottom:8px;" />
+            <div class="admin-grid">
+              <div class="field">
+                <label for="admBIng">Ingredients (one per line)</label>
+                <textarea id="admBIng" placeholder="1 cup rolled oats&#10;1 ripe banana&#10;1 tsp cinnamon"></textarea>
+              </div>
+              <div class="field">
+                <label for="admBSteps">Instructions (one step per line)</label>
+                <textarea id="admBSteps" placeholder="Simmer oats in water for 5 minutes.&#10;Top with sliced banana."></textarea>
+              </div>
             </div>
-            <div class="field">
-              <label for="admDaySteps">Instructions (one step per line)</label>
-              <textarea id="admDaySteps" placeholder="Simmer oats in water for 5 minutes.&#10;Top with sliced banana and cinnamon."></textarea>
+          </div>
+          <div class="field" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+            <label style="color:var(--accent);font-weight:700;margin-bottom:6px;display:block;">☀️ Lunch</label>
+            <input type="text" id="admLTitle" placeholder="Lunch name (e.g., Quinoa &amp; Chickpea Bowl)" style="margin-bottom:8px;" />
+            <div class="admin-grid">
+              <div class="field">
+                <label for="admLIng">Ingredients (one per line)</label>
+                <textarea id="admLIng" placeholder="1 cup cooked quinoa&#10;1 cup chickpeas&#10;Cucumber &amp; lime"></textarea>
+              </div>
+              <div class="field">
+                <label for="admLSteps">Instructions (one step per line)</label>
+                <textarea id="admLSteps" placeholder="Toss quinoa, chickpeas, and veggies.&#10;Squeeze fresh lime on top."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+            <label style="color:var(--accent);font-weight:700;margin-bottom:6px;display:block;">🌙 Dinner</label>
+            <input type="text" id="admDTitle" placeholder="Dinner name (e.g., Roasted Vegetable &amp; Lentil Stew)" style="margin-bottom:8px;" />
+            <div class="admin-grid">
+              <div class="field">
+                <label for="admDIng">Ingredients (one per line)</label>
+                <textarea id="admDIng" placeholder="1 cup brown lentils&#10;Carrots &amp; sweet potato&#10;Fresh thyme"></textarea>
+              </div>
+              <div class="field">
+                <label for="admDSteps">Instructions (one step per line)</label>
+                <textarea id="admDSteps" placeholder="Simmer lentils and veggies until tender.&#10;Season with herbs and serve warm."></textarea>
+              </div>
             </div>
           </div>
           <div class="field">
@@ -1953,8 +1985,8 @@
           const s = item.trim();
           return s ? { src: s, alt: fallbackAlt } : null;
         }
-        if (item && typeof item === "object" && item.src) {
-          return { src: String(item.src).trim(), alt: String(item.alt || fallbackAlt).trim() };
+                if (item && typeof item === "object" && item.src) {
+          return { src: String(item.src).trim(), alt: String(item.alt || fallbackAlt).trim(), meal: String(item.meal || "").trim() };
         }
         return null;
       }).filter(Boolean);
@@ -2260,24 +2292,68 @@
       document.getElementById("rmSub").textContent = formatFastDate(dayNum);
       document.getElementById("rmSummary").textContent = d.summary || "";
 
+            const imgs = normalizeImages(d);
       const gallery = document.getElementById("rmGallery");
-      gallery.innerHTML = "";
-      normalizeImages(d).forEach((imgObj, idx) => {
-        const img = document.createElement("img");
-        img.src = resolveImageUrl(imgObj.src);
-        img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
-        gallery.appendChild(img);
-      });
-
       const ingWrap = document.getElementById("rmIngredientsWrap");
-      ingWrap.innerHTML = (d.ingredients && d.ingredients.length)
-        ? `<div class="modal-section-title">Ingredients</div><ul class="recipe-list">${d.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`
-        : "";
-
       const stepWrap = document.getElementById("rmStepsWrap");
-      stepWrap.innerHTML = (d.steps && d.steps.length)
-        ? `<div class="modal-section-title">Preparation</div><ol class="recipe-list">${d.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`
-        : "";
+      gallery.innerHTML = "";
+
+      const mealDefs = [
+        { key: "breakfast", label: "🌅 Breakfast" },
+        { key: "lunch", label: "☀️ Lunch" },
+        { key: "dinner", label: "🌙 Dinner" }
+      ];
+      const legacyBreakfast = {
+        ingredients: d.ingredients || [],
+        steps: d.steps || []
+      };
+      const hasMeals = (!d.meals && (
+        legacyBreakfast.ingredients.length || legacyBreakfast.steps.length
+      )) || (d.meals && mealDefs.some(m => {
+        const md = d.meals[m.key];
+        return md && (md.title || (md.ingredients && md.ingredients.length) || (md.steps && md.steps.length));
+      })) || imgs.some(x => x.meal === "breakfast" || x.meal === "lunch" || x.meal === "dinner");
+
+      if (hasMeals) {
+        const generalImgs = imgs.filter(x => !["breakfast", "lunch", "dinner"].includes(x.meal));
+        generalImgs.forEach((imgObj, idx) => {
+          const img = document.createElement("img");
+          img.src = resolveImageUrl(imgObj.src);
+          img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
+          gallery.appendChild(img);
+        });
+        ingWrap.innerHTML = mealDefs.map(m => {
+          const md = (d.meals && d.meals[m.key]) || (m.key === "breakfast" && !d.meals ? legacyBreakfast : {});
+          const mealImgs = imgs.filter(x => x.meal === m.key);
+          const hasAny = mealImgs.length || md.title || (md.ingredients && md.ingredients.length) || (md.steps && md.steps.length);
+          if (!hasAny) return "";
+          const imgsHtml = mealImgs.map((imgObj, i) =>
+            `<img src="${escapeHtml(resolveImageUrl(imgObj.src))}" alt="${escapeHtml(imgObj.alt || `${m.label} photo ${i + 1}`)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin:6px 0;" />`
+          ).join("");
+          return `
+            <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;">
+              <div style="font-weight:700;color:var(--accent);font-size:13px;letter-spacing:0.03em;margin-bottom:6px;">${m.label}${md.title ? ` — <span style="color:var(--text);">${escapeHtml(md.title)}</span>` : ""}</div>
+              ${imgsHtml}
+              ${(md.ingredients && md.ingredients.length) ? `<div class="modal-section-title" style="margin-top:8px;">Ingredients</div><ul class="recipe-list">${md.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>` : ""}
+              ${(md.steps && md.steps.length) ? `<div class="modal-section-title" style="margin-top:10px;">Preparation</div><ol class="recipe-list">${md.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : ""}
+            </div>
+          `;
+        }).join("");
+        stepWrap.innerHTML = "";
+      } else {
+        imgs.forEach((imgObj, idx) => {
+          const img = document.createElement("img");
+          img.src = resolveImageUrl(imgObj.src);
+          img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
+          gallery.appendChild(img);
+        });
+        ingWrap.innerHTML = (d.ingredients && d.ingredients.length)
+          ? `<div class="modal-section-title">Ingredients</div><ul class="recipe-list">${d.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`
+          : "";
+        stepWrap.innerHTML = (d.steps && d.steps.length)
+          ? `<div class="modal-section-title">Preparation</div><ol class="recipe-list">${d.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`
+          : "";
+      }
 
       const noteWrap = document.getElementById("rmNoteWrap");
       noteWrap.innerHTML = d.note ? `<div class="callout">${escapeHtml(d.note)}</div>` : "";
@@ -2384,7 +2460,13 @@
         const previewSrc = imgObj.previewUrl || resolveImageUrl(imgObj.src);
         row.innerHTML = `
           <div class="img-row-thumb">${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="" onerror="this.remove();this.parentNode.textContent='🖼️';" />` : "🖼️"}</div>
-          <div class="img-row-fields">
+                    <div class="img-row-fields">
+            <select data-img-meal="${idx}" aria-label="Assign photo ${idx + 1} to meal" style="width:100%;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;">
+              <option value="breakfast" ${imgObj.meal === "breakfast" ? "selected" : ""}>🌅 Breakfast</option>
+              <option value="lunch" ${imgObj.meal === "lunch" ? "selected" : ""}>☀️ Lunch</option>
+              <option value="dinner" ${imgObj.meal === "dinner" ? "selected" : ""}>🌙 Dinner</option>
+              <option value="" ${!["breakfast","lunch","dinner"].includes(imgObj.meal) ? "selected" : ""}>📌 General / Top Gallery</option>
+            </select>
             <input type="text" data-img-src="${idx}" value="${escapeHtml(imgObj.src)}" placeholder="filename.jpg or https://..." aria-label="Image filename or URL" />
             <input type="text" data-img-alt="${idx}" value="${escapeHtml(imgObj.alt)}" placeholder="SEO alt text describing this photo" aria-label="SEO alt text for image ${idx + 1}" />
             <div class="img-row-actions">
@@ -2396,6 +2478,11 @@
           </div>
         `;
         list.appendChild(row);
+      });
+            list.querySelectorAll("[data-img-meal]").forEach(sel => {
+        sel.addEventListener("change", e => {
+          admDraftImages[Number(e.target.dataset.imgMeal)].meal = e.target.value;
+        });
       });
       list.querySelectorAll("[data-img-src]").forEach(inp => {
         inp.addEventListener("input", e => {
@@ -2432,7 +2519,7 @@
     }
 
     document.getElementById("admAddImgRowBtn").addEventListener("click", () => {
-      admDraftImages.push({ src: "", alt: "" });
+            admDraftImages.push({ src: "", alt: "", meal: "breakfast" });
       renderAdminImgManager();
     });
 
@@ -2441,7 +2528,7 @@
       files.forEach(file => {
         const cleanName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
         const previewUrl = URL.createObjectURL(file);
-        admDraftImages.push({ src: cleanName, alt: "", previewUrl });
+                admDraftImages.push({ src: cleanName, alt: "", meal: "breakfast", previewUrl });
       });
       renderAdminImgManager();
       if (files.length) {
@@ -2455,19 +2542,31 @@
       const d = fastConfig.days[k] || buildDefaultConfig().days[k];
       document.getElementById("admDayUnlocked").checked = Boolean(d.unlocked);
       document.getElementById("admDayTitle").value = d.title || "";
-      admDraftImages = normalizeImages(d).map(x => ({ src: x.src, alt: x.alt }));
+            admDraftImages = normalizeImages(d).map(x => ({ src: x.src, alt: x.alt, meal: x.meal || "" }));
       renderAdminImgManager();
       document.getElementById("admDaySummary").value = d.summary || "";
-      document.getElementById("admDayIngredients").value = (d.ingredients || []).join("\n");
-      document.getElementById("admDaySteps").value = (d.steps || []).join("\n");
+      const m = d.meals || {};
+      const bf = m.breakfast || {};
+      const ln = m.lunch || {};
+      const dn = m.dinner || {};
+      document.getElementById("admBTitle").value = bf.title || "";
+      document.getElementById("admBIng").value = (bf.ingredients || (!d.meals ? (d.ingredients || []) : [])).join("\n");
+      document.getElementById("admBSteps").value = (bf.steps || (!d.meals ? (d.steps || []) : [])).join("\n");
+      document.getElementById("admLTitle").value = ln.title || "";
+      document.getElementById("admLIng").value = (ln.ingredients || []).join("\n");
+      document.getElementById("admLSteps").value = (ln.steps || []).join("\n");
+      document.getElementById("admDTitle").value = dn.title || "";
+      document.getElementById("admDIng").value = (dn.ingredients || []).join("\n");
+      document.getElementById("admDSteps").value = (dn.steps || []).join("\n");
       document.getElementById("admDayNote").value = d.note || "";
     }
     admDaySelect.addEventListener("change", populateAdminDayForm);
 
     function collectCurrentAdminDayDraft() {
       const k = admDaySelect.value;
+      const splitLines = (id) => document.getElementById(id).value.split("\n").map(s => s.trim()).filter(Boolean);
       const cleanImages = admDraftImages
-        .map(img => ({ src: String(img.src || "").trim(), alt: String(img.alt || "").trim() }))
+        .map(img => ({ src: String(img.src || "").trim(), alt: String(img.alt || "").trim(), meal: String(img.meal || "").trim() }))
         .filter(img => img.src);
       return {
         day: Number(k),
@@ -2475,8 +2574,11 @@
         title: document.getElementById("admDayTitle").value.trim() || `Day ${k}`,
         images: cleanImages,
         summary: document.getElementById("admDaySummary").value.trim(),
-        ingredients: document.getElementById("admDayIngredients").value.split("\n").map(s => s.trim()).filter(Boolean),
-        steps: document.getElementById("admDaySteps").value.split("\n").map(s => s.trim()).filter(Boolean),
+        meals: {
+          breakfast: { title: document.getElementById("admBTitle").value.trim(), ingredients: splitLines("admBIng"), steps: splitLines("admBSteps") },
+          lunch: { title: document.getElementById("admLTitle").value.trim(), ingredients: splitLines("admLIng"), steps: splitLines("admLSteps") },
+          dinner: { title: document.getElementById("admDTitle").value.trim(), ingredients: splitLines("admDIng"), steps: splitLines("admDSteps") }
+        },
         note: document.getElementById("admDayNote").value.trim()
       };
     }
@@ -2507,10 +2609,11 @@
 
     document.getElementById("admClearDayBtn").addEventListener("click", () => {
       const k = admDaySelect.value;
-      document.getElementById("admDayTitle").value = "";
+            document.getElementById("admDayTitle").value = "";
       document.getElementById("admDaySummary").value = "";
-      document.getElementById("admDayIngredients").value = "";
-      document.getElementById("admDaySteps").value = "";
+      ["admBTitle","admBIng","admBSteps","admLTitle","admLIng","admLSteps","admDTitle","admDIng","admDSteps"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
       document.getElementById("admDayNote").value = "";
       admDraftImages = [];
       renderAdminImgManager();

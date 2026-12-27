@@ -1114,11 +1114,341 @@
     }
     .week-flow-nav .btn { flex: 1; max-width: 240px; }
 
+
+    /* === UPGRADED INTRO ANIMATION (BIGGER FONT + AMBIENT GLOW + PROGRESS BAR) === */
+    #fastIntroOverlay {
+      overflow: hidden;
+    }
+    .intro-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.36;
+      pointer-events: none;
+      animation: introOrbFloat 9s ease-in-out infinite alternate;
+    }
+    .intro-orb.o1 { width: 320px; height: 320px; background: #34d399; top: -90px; left: -80px; }
+    .intro-orb.o2 { width: 290px; height: 290px; background: #fbbf24; bottom: -80px; right: -70px; animation-delay: 1.5s; }
+    @keyframes introOrbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.16); }
+    }
+    .intro-progress-wrap {
+      position: absolute;
+      top: calc(18px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(88vw, 340px);
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+    .intro-seg {
+      flex: 1;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .intro-seg-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+    }
+    .intro-seg.done .intro-seg-fill { width: 100%; transition: none; }
+    .intro-seg.active .intro-seg-fill { width: 100%; transition: width 3.3s linear; }
+    .intro-stage { max-width: 640px !important; min-height: 300px !important; z-index: 2; }
+    .intro-slide {
+      gap: 16px !important;
+      opacity: 0;
+      transform: translateX(64px) scale(0.94) !important;
+      transition: opacity 0.48s ease, transform 0.56s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .intro-slide.active {
+      opacity: 1 !important;
+      transform: translateX(0) scale(1) !important;
+    }
+    .intro-slide.exit {
+      opacity: 0 !important;
+      transform: translateX(-64px) scale(0.95) !important;
+    }
+    .intro-icon {
+      width: 80px !important;
+      height: 80px !important;
+      border-radius: 24px !important;
+      font-size: 38px !important;
+      animation: introIconBob 2.8s ease-in-out infinite;
+    }
+    @keyframes introIconBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .intro-kicker { font-size: 13.5px !important; letter-spacing: 0.14em !important; }
+    .intro-title {
+      font-size: clamp(34px, 8.6vw, 54px) !important;
+      line-height: 1.12 !important;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+    }
+    .intro-sub {
+      font-size: clamp(16.5px, 4.3vw, 19.5px) !important;
+      line-height: 1.5 !important;
+      color: #d4d4d8 !important;
+      max-width: 490px !important;
+    }
+
+    /* === BIGGER READABLE TEXT ON HERO & DANIEL FAST / EGW CARD === */
+    .hero p { font-size: 17px !important; line-height: 1.62 !important; }
+    .inspiration-card { padding: 24px 20px !important; }
+    .inspiration-kicker { font-size: 12.5px !important; }
+    .inspiration-card h2 { font-size: clamp(23px, 5vw, 27px) !important; margin-bottom: 10px !important; }
+    .inspiration-card p { font-size: 16.5px !important; line-height: 1.66 !important; }
+    .egw-quote {
+      font-size: 16.8px !important;
+      line-height: 1.62 !important;
+      padding: 16px 18px !important;
+    }
+    .egw-cite { font-size: 13.5px !important; margin-top: 8px !important; }
+
+    /* === ADVANCED ADMIN IMAGE MANAGER === */
+    .adm-status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .adm-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .adm-stat strong { display: block; font-size: 18px; color: var(--green); }
+    .adm-stat span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .img-manager-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .img-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-items: start;
+    }
+    .img-row-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--muted);
+    }
+    .img-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-row-fields { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .img-row-fields input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .img-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .img-row-actions button {
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+    }
+    .img-row-actions button:hover { border-color: var(--accent); color: var(--text); }
+    .img-row-actions button.del { color: var(--rose); border-color: rgba(251, 113, 133, 0.35); }
+    .adm-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+
+    /* === ADMIN SUB-TABS & USER ACTIVITY === */
+    .adm-subtabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      scrollbar-width: none;
+    }
+    .adm-subtabs::-webkit-scrollbar { display: none; }
+    .adm-subtab {
+      flex: 1 0 auto;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .adm-subtab:hover { color: var(--text); }
+    .adm-subtab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: var(--accent-ink);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.28);
+    }
+    .adm-pane { display: none; }
+    .adm-pane.active { display: block; animation: viewIn 0.18s ease; }
+
+    .adm-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .adm-search {
+      flex: 1;
+      min-width: 170px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .adm-search:focus { border-color: var(--accent); }
+    .adm-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .adm-pill.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .user-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .u-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .u-card.missing-name { border-color: rgba(251, 191, 36, 0.45); }
+    .u-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .u-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .u-meta { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+    .u-badge-warn {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .u-badge-ok {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .u-stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-soft);
+    }
+    .u-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .u-name-edit {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .u-name-edit input {
+      flex: 1;
+      min-width: 150px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .activity-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .act-day {
+      padding: 7px 0;
+      border-radius: 9px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .act-day.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
   </style>
 </head>
 <body>
   <!-- FULL-SCREEN INTRO ANIMATION -->
   <div id="fastIntroOverlay" role="dialog" aria-label="Welcome to the 21-Day Fast">
+    <div class="intro-orb o1" aria-hidden="true"></div>
+    <div class="intro-orb o2" aria-hidden="true"></div>
+    <div class="intro-progress-wrap" aria-hidden="true">
+      <div class="intro-seg active"><div class="intro-seg-fill"></div></div>
+      <div class="intro-seg"><div class="intro-seg-fill"></div></div>
+      <div class="intro-seg"><div class="intro-seg-fill"></div></div>
+      <div class="intro-seg"><div class="intro-seg-fill"></div></div>
+    </div>
     
     <div class="intro-stage">
       <div class="intro-slide active" data-intro="0">
@@ -1161,7 +1491,7 @@
     <div class="auth-gate-card">
       <div class="auth-gate-head">
         <div class="auth-gate-icon">🥗</div>
-        <h1>21-Day <span>Plant-Based Fast</span></h1>
+        <h1 id="heroTitleText">21-Day <span>Plant-Based Fast</span></h1>
         <p>Sign in or create a free SelahScroll account to enter and start January 1–21.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
@@ -1207,11 +1537,12 @@
   </div>
 
   <main>
+    <div id="homeHeaderGroup">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-pill">🥗 January 1–21, 2027 • 3 Weeks</div>
+      <div class="hero-pill" id="heroDatePill">🥗 January 1–21, 2027 • 3 Weeks</div>
       <h1>21-Day <span>Plant-Based Fast</span></h1>
-      <p>
+      <p id="heroSubText">
         Reset your habits with wholesome plant-based meals, daily check-ins, and encouraging reflection—one week at a time. New batches of 7 recipes unlock each week.
       </p>
 
@@ -1253,7 +1584,7 @@
         </div>
         <div class="stat-box">
           <span class="stat-val" id="statScore">0</span>
-          <span class="stat-lbl">Total Score / 270</span>
+          <span class="stat-lbl" id="statScoreLbl">Total Score / 270</span>
         </div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
@@ -1262,104 +1593,174 @@
       </div>
     </section>
 
+    </div><!-- /#homeHeaderGroup -->
+
     <!-- WEEKS CONTAINER -->
     <div id="weeksContainer"></div>
 
     <!-- ADMIN VIEW (Hidden unless UID === ADMIN_UID) -->
     <section class="view" id="view-admin">
-      <div class="admin-card">
-        <h3>Batch Unlock Controls</h3>
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-soft);">
-          Upload your compressed recipe photos into the GitHub folder <code>21dayfast/images/</code>, then type the filename (e.g. <code>day1-oats.jpg</code>) or full URL below. Add SEO <code>alt</code> text for accessibility and search.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(1, true)">Unlock Week 1 (1–7)</button>
-          <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(2, true)">Unlock Week 2 (8–14)</button>
-          <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(3, true)">Unlock Week 3 (15–21)</button>
-          <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(2, false)">Lock Week 2</button>
-          <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(3, false)">Lock Week 3</button>
+      <div class="adm-subtabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="adm-subtab active" data-adm-pane="days">📅 Days &amp; Recipes</button>
+        <button type="button" class="adm-subtab" data-adm-pane="questions">📝 Questions</button>
+        <button type="button" class="adm-subtab" data-adm-pane="users">👥 Users &amp; Activity</button>
+        <button type="button" class="adm-subtab" data-adm-pane="settings">⚙️ Settings</button>
+      </div>
+
+      <!-- ADMIN PANE 1: DAYS & RECIPES -->
+      <div class="adm-pane active" id="adm-pane-days">
+        <div class="admin-card">
+          <h3>Week Batch Controls</h3>
+          <div class="adm-status-strip" id="admStatusStrip">
+            <div class="adm-stat"><strong id="admW1Stat">0/7</strong><span>Week 1 Open</span></div>
+            <div class="adm-stat"><strong id="admW2Stat">0/7</strong><span>Week 2 Open</span></div>
+            <div class="adm-stat"><strong id="admW3Stat">0/7</strong><span>Week 3 Open</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(1, true)">Unlock W1</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(2, true)">Unlock W2</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(3, true)">Unlock W3</button>
+            <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(2, false)">Lock W2</button>
+            <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(3, false)">Lock W3</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Edit Daily Recipe (Days 1–21)</h3>
+          <div class="admin-grid">
+            <div class="field">
+              <label for="admDaySelect">Select Day</label>
+              <select id="admDaySelect"></select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="toggle-row">
+                <input type="checkbox" id="admDayUnlocked" />
+                <span>Day Unlocked (visible to users)</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="admDayTitle">Recipe Title</label>
+            <input type="text" id="admDayTitle" placeholder="e.g., Warm Cinnamon Banana Oats" />
+          </div>
+
+          <div class="field">
+            <label>Recipe Images &amp; Individual SEO Alt Text</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+              <label class="btn btn-green btn-sm adm-upload-btn" for="admPhotoPicker">
+                📷 Pick Photo(s) from Phone
+              </label>
+              <input type="file" id="admPhotoPicker" accept="image/*" multiple class="hidden" />
+              <button type="button" class="btn btn-sm" id="admAddImgRowBtn">+ Add Filename / URL</button>
+            </div>
+            <span class="field-hint">
+              Each photo gets its own SEO <code>alt</code> text. Picking a photo previews it live and fills its clean filename—upload the actual file to <code>21dayfast/images/</code> in GitHub (or paste any <code>https://</code> image URL).
+            </span>
+            <div class="img-manager-list" id="admImgManagerList"></div>
+          </div>
+
+          <div class="field">
+            <label for="admDaySummary">Short Card Summary</label>
+            <input type="text" id="admDaySummary" placeholder="1-sentence teaser shown on the day card" />
+          </div>
+          <div class="admin-grid">
+            <div class="field">
+              <label for="admDayIngredients">Ingredients (one per line)</label>
+              <textarea id="admDayIngredients" placeholder="1 cup rolled oats&#10;1 ripe banana&#10;1 tsp cinnamon"></textarea>
+            </div>
+            <div class="field">
+              <label for="admDaySteps">Instructions (one step per line)</label>
+              <textarea id="admDaySteps" placeholder="Simmer oats in water for 5 minutes.&#10;Top with sliced banana and cinnamon."></textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label for="admDayNote">Scripture / Devotional Note (optional)</label>
+            <textarea id="admDayNote" placeholder="e.g., Genesis 1:29 — Start Day 1 with gratitude..." style="min-height:64px;"></textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="admSaveDayBtn">Save Day</button>
+            <button type="button" class="btn btn-sm" id="admPreviewDayBtn">👁 Preview</button>
+            <button type="button" class="btn btn-danger btn-sm" id="admClearDayBtn">Clear Day</button>
+          </div>
         </div>
       </div>
 
-      <div class="admin-card">
-        <h3>Edit Daily Recipe (Days 1–21)</h3>
-        <div class="admin-grid">
-          <div class="field">
-            <label for="admDaySelect">Select Day</label>
-            <select id="admDaySelect"></select>
+      <!-- ADMIN PANE 2: WEEKLY QUESTIONS -->
+      <div class="adm-pane" id="adm-pane-questions">
+        <div class="admin-card">
+          <h3>Weekly Check-In Questions (2 per Week)</h3>
+          <div class="admin-grid">
+            <div class="field">
+              <label for="admWeekSelect">Select Week</label>
+              <select id="admWeekSelect">
+                <option value="1">Week 1 (Jan 1–7)</option>
+                <option value="2">Week 2 (Jan 8–14)</option>
+                <option value="3">Week 3 (Jan 15–21)</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="toggle-row">
+                <input type="checkbox" id="admWeekQuizUnlocked" />
+                <span>Weekly Questions Unlocked</span>
+              </label>
+            </div>
           </div>
-          <div class="field" style="justify-content:flex-end;">
-            <label class="toggle-row">
-              <input type="checkbox" id="admDayUnlocked" />
-              <span>Day Unlocked (visible to users)</span>
-            </label>
-          </div>
-        </div>
-        <div class="field">
-          <label for="admDayTitle">Recipe Title</label>
-          <input type="text" id="admDayTitle" placeholder="e.g., Warm Cinnamon Banana Oats" />
-        </div>
-        <div class="field">
-          <label for="admDayImages">Image Filename(s) or URL(s) — one per line</label>
-          <textarea id="admDayImages" placeholder="day1-oats.jpg&#10;day1-oats-bowl.jpg" style="min-height:64px;"></textarea>
-          <span class="field-hint">Relative filenames automatically load from <code>./images/&lt;filename&gt;</code>. Full <code>https://</code> URLs also work.</span>
-        </div>
-        <div class="field">
-          <label for="admDayAlt">SEO Image Alt Text</label>
-          <input type="text" id="admDayAlt" placeholder="e.g., Bowl of plant-based cinnamon banana oatmeal topped with chia seeds" />
-        </div>
-        <div class="field">
-          <label for="admDaySummary">Short Card Summary</label>
-          <input type="text" id="admDaySummary" placeholder="1-sentence teaser shown on the day card" />
-        </div>
-        <div class="admin-grid">
-          <div class="field">
-            <label for="admDayIngredients">Ingredients (one per line)</label>
-            <textarea id="admDayIngredients" placeholder="1 cup rolled oats&#10;1 ripe banana&#10;1 tsp cinnamon"></textarea>
-          </div>
-          <div class="field">
-            <label for="admDaySteps">Instructions (one step per line)</label>
-            <textarea id="admDaySteps" placeholder="Simmer oats in water for 5 minutes.&#10;Top with sliced banana and cinnamon."></textarea>
-          </div>
-        </div>
-        <div class="field">
-          <label for="admDayNote">Scripture / Devotional Note (optional)</label>
-          <textarea id="admDayNote" placeholder="e.g., Genesis 1:29 — Start Day 1 with gratitude..." style="min-height:64px;"></textarea>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" id="admSaveDayBtn">Save Day to Firestore</button>
+          <div id="admQuestionsWrap"></div>
+          <button type="button" class="btn btn-gold" id="admSaveWeekBtn">Save Week Questions</button>
         </div>
       </div>
 
-      <div class="admin-card">
-        <h3>Edit Weekly Check-In Questions (2 per Week)</h3>
-        <div class="admin-grid">
-          <div class="field">
-            <label for="admWeekSelect">Select Week</label>
-            <select id="admWeekSelect">
-              <option value="1">Week 1 (Jan 1–7)</option>
-              <option value="2">Week 2 (Jan 8–14)</option>
-              <option value="3">Week 3 (Jan 15–21)</option>
-            </select>
+      <!-- ADMIN PANE 3: USERS & ACTIVITY -->
+      <div class="adm-pane" id="adm-pane-users">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">All Users &amp; Fast Activity</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm" id="admRefreshParticipantsBtn">Refresh Users ↻</button>
+              <button type="button" class="btn btn-sm" id="admExportCsvBtn">Export CSV</button>
+            </div>
           </div>
-          <div class="field" style="justify-content:flex-end;">
-            <label class="toggle-row">
-              <input type="checkbox" id="admWeekQuizUnlocked" />
-              <span>Weekly Questions Unlocked</span>
-            </label>
+          <div class="adm-status-strip">
+            <div class="adm-stat"><strong id="admTotalUsers">0</strong><span>Total Users</span></div>
+            <div class="adm-stat"><strong id="admMissingNames" style="color:var(--accent);">0</strong><span>Missing Name</span></div>
+            <div class="adm-stat"><strong id="admActiveFast">0</strong><span>Active in Fast</span></div>
+          </div>
+          <div class="adm-filter-bar">
+            <input type="search" class="adm-search" id="admUserSearch" placeholder="Search name, email, or UID..." />
+            <button type="button" class="adm-pill active" data-ufilter="all">All</button>
+            <button type="button" class="adm-pill" data-ufilter="missing">Missing Name</button>
+            <button type="button" class="adm-pill" data-ufilter="active">Active</button>
+            <button type="button" class="adm-pill" data-ufilter="notstarted">Not Started</button>
+          </div>
+          <div id="admParticipantsWrap" style="font-size:13.5px;color:var(--muted);">
+            Tap <strong>Refresh Users ↻</strong> to load all accounts (existing + new) and view check-in activity.
           </div>
         </div>
-        <div id="admQuestionsWrap"></div>
-        <button type="button" class="btn btn-gold" id="admSaveWeekBtn">Save Week Questions</button>
       </div>
 
-      <div class="admin-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <h3 style="margin:0;">Participants Overview</h3>
-          <button type="button" class="btn btn-sm" id="admRefreshParticipantsBtn">Refresh List ↻</button>
-        </div>
-        <div id="admParticipantsWrap" style="margin-top:10px;font-size:13.5px;color:var(--muted);">
-          Click Refresh List to load participant check-ins and scores.
+      <!-- ADMIN PANE 4: SETTINGS -->
+      <div class="adm-pane" id="adm-pane-settings">
+        <div class="admin-card">
+          <h3>Fast Display &amp; Scoring Settings</h3>
+          <div class="field">
+            <label for="admDatePillInput">Date Banner Text</label>
+            <input type="text" id="admDatePillInput" placeholder="🥗 January 1–21, 2027 • 3 Weeks" />
+          </div>
+          <div class="field">
+            <label for="admFastSubInput">Hero Description</label>
+            <textarea id="admFastSubInput" style="min-height:70px;"></textarea>
+          </div>
+          <div class="admin-grid">
+            <div class="field">
+              <label for="admPtsDay">Points per Day Checked In</label>
+              <input type="number" id="admPtsDay" min="1" max="100" value="10" />
+            </div>
+            <div class="field">
+              <label for="admPtsQuestion">Points per Question Answered</label>
+              <input type="number" id="admPtsQuestion" min="1" max="100" value="10" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" id="admSaveSettingsBtn">Save Settings</button>
         </div>
       </div>
     </section>
@@ -1403,13 +1804,29 @@
 
   </div>
 
+  
+  <!-- ADMIN USER ACTIVITY MODAL -->
+  <div class="modal-backdrop" id="userActivityModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="uamTitle">User Activity</h3>
+          <div class="modal-sub" id="uamSub"></div>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('userActivityModal')" aria-label="Close">✕</button>
+      </div>
+      <div id="uamBody"></div>
+      <div class="modal-footer" id="uamFooter"></div>
+    </div>
+  </div>
+
   <div id="toast"></div>
 
   <script>
     // ==================== CONSTANTS & DEFAULT DATA ====================
     const ADMIN_UID = "YGFNuCISZzbobdcYbErUnJyHhGL2";
-    const PTS_PER_DAY = 10;
-    const PTS_PER_QUESTION = 10;
+    let PTS_PER_DAY = 10;
+    let PTS_PER_QUESTION = 10;
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBI37N7r_SZAfsS1zbLKUfMuuMUaUWzCpk",
       authDomain: "selahscroll-ca606.firebaseapp.com",
@@ -1528,8 +1945,24 @@
       bd.addEventListener("click", e => { if (e.target === bd) closeModal(bd.id); });
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeModal("recipeModal"); }
+      if (e.key === "Escape") { closeModal("recipeModal"); closeModal("userActivityModal"); }
     });
+
+
+    function normalizeImages(d) {
+      const raw = Array.isArray(d?.images) ? d.images : [];
+      const fallbackAlt = d?.alt || d?.title || "21-Day Plant-Based Fast recipe photo";
+      return raw.map(item => {
+        if (typeof item === "string") {
+          const s = item.trim();
+          return s ? { src: s, alt: fallbackAlt } : null;
+        }
+        if (item && typeof item === "object" && item.src) {
+          return { src: String(item.src).trim(), alt: String(item.alt || fallbackAlt).trim() };
+        }
+        return null;
+      }).filter(Boolean);
+    }
 
     function resolveImageUrl(raw) {
       const s = String(raw || "").trim();
@@ -1604,16 +2037,21 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
       const adminSec = document.getElementById("view-admin");
       const weeksWrap = document.getElementById("weeksContainer");
+      const homeHeader = document.getElementById("homeHeaderGroup");
       if (view === "admin") {
         adminSec.classList.add("active");
         weeksWrap.classList.add("hidden");
+        if (homeHeader) homeHeader.classList.add("hidden");
+        updateAdminStatusStrip();
         populateAdminDayForm();
         populateAdminWeekForm();
+        populateAdminSettingsForm();
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       adminSec.classList.remove("active");
       weeksWrap.classList.remove("hidden");
+      if (homeHeader) homeHeader.classList.remove("hidden");
       renderWeeks();
       const target = document.getElementById("week-" + view.replace("week", ""));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1644,72 +2082,13 @@
         const { daysDone, qDone, score } = getCounts();
         document.getElementById("statDays").textContent = `${daysDone}/21`;
         document.getElementById("statQuestions").textContent = `${qDone}/6`;
+        const maxPts = (21 * PTS_PER_DAY) + (6 * PTS_PER_QUESTION);
         document.getElementById("statScore").textContent = String(score);
-        document.getElementById("overallProgress").style.width = Math.min(100, (score / 270) * 100) + "%";
+        const scoreLbl = document.getElementById("statScoreLbl");
+        if (scoreLbl) scoreLbl.textContent = `Total Score / ${maxPts}`;
+        document.getElementById("overallProgress").style.width = Math.min(100, maxPts ? (score / maxPts) * 100 : 0) + "%";
       }
-      // ==================== FULL-SCREEN INTRO ANIMATION ====================
-    (function runFastIntro() {
-      const overlay = document.getElementById("fastIntroOverlay");
-      if (!overlay) return;
-      const slides = Array.from(overlay.querySelectorAll(".intro-slide"));
-      const dots = Array.from(overlay.querySelectorAll(".intro-dot"));
-      const nextBtn = document.getElementById("introNextBtn");
-      const SLIDE_MS = 4200;
-      let idx = 0;
-      let timer = null;
-      let finished = false;
-
-      function finishIntro() {
-        if (finished) return;
-        finished = true;
-        if (timer) clearTimeout(timer);
-        overlay.classList.add("fade-out");
-        document.body.style.overflow = "";
-        setTimeout(() => { overlay.style.display = "none"; }, 700);
-      }
-
-      function showSlide(nextIdx) {
-        idx = nextIdx;
-        slides.forEach((s, i) => {
-          s.classList.toggle("active", i === nextIdx);
-          s.classList.toggle("exit", i < nextIdx);
-        });
-        dots.forEach((d, i) => d.classList.toggle("active", i === nextIdx));
-        if (nextBtn) {
-          nextBtn.textContent = nextIdx >= slides.length - 1 ? "Get Started →" : "Next →";
-        }
-      }
-
-      function scheduleNext() {
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => {
-          if (finished) return;
-          if (idx >= slides.length - 1) {
-            finishIntro();
-          } else {
-            showSlide(idx + 1);
-            scheduleNext();
-          }
-        }, SLIDE_MS);
-      }
-
-      document.body.style.overflow = "hidden";
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (idx >= slides.length - 1) finishIntro();
-          else { showSlide(idx + 1); scheduleNext(); }
-        });
-      }
-      dots.forEach((d, i) => {
-        d.addEventListener("click", () => {
-          showSlide(i);
-          scheduleNext();
-        });
-      });
-      showSlide(0);
-      scheduleNext();
-    })();
-
+      updateWeekTabLabels();
     renderWeeks();
     }
 
@@ -1758,8 +2137,9 @@
           const d = fastConfig.days[String(dNum)] || buildDefaultConfig().days[String(dNum)];
           const isUnlocked = Boolean(d.unlocked);
           const isChecked = checkInsSet.has(dNum);
-          const imgs = Array.isArray(d.images) ? d.images.filter(Boolean) : [];
-          const firstImg = imgs.length ? resolveImageUrl(imgs[0]) : "";
+          const imgs = normalizeImages(d);
+          const firstImgObj = imgs.length ? imgs[0] : null;
+          const firstImg = firstImgObj ? resolveImageUrl(firstImgObj.src) : "";
 
           const card = document.createElement("article");
           card.className = "day-card" + (isUnlocked ? "" : " locked") + (isChecked ? " checked" : "");
@@ -1768,7 +2148,7 @@
           if (!isUnlocked) {
             imgHtml = `<div class="day-placeholder"><span>🔒</span>Unlocks with next batch</div>`;
           } else if (firstImg) {
-            imgHtml = `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(d.alt || d.title)}" loading="lazy" />`;
+            imgHtml = `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(firstImgObj.alt || d.title)}" loading="lazy" />`;
             if (imgs.length > 1) imgHtml += `<span class="day-multi-badge">${imgs.length} photos</span>`;
           } else {
             imgHtml = `<div class="day-placeholder"><span>🥗</span>Recipe photo coming soon</div>`;
@@ -1882,10 +2262,10 @@
 
       const gallery = document.getElementById("rmGallery");
       gallery.innerHTML = "";
-      (d.images || []).filter(Boolean).forEach((raw, idx) => {
+      normalizeImages(d).forEach((imgObj, idx) => {
         const img = document.createElement("img");
-        img.src = resolveImageUrl(raw);
-        img.alt = d.alt || `${d.title} photo ${idx + 1}`;
+        img.src = resolveImageUrl(imgObj.src);
+        img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
         gallery.appendChild(img);
       });
 
@@ -1980,13 +2360,105 @@
       admDaySelect.appendChild(opt);
     }
 
+    let admDraftImages = [];
+    let lastParticipantsRows = [];
+
+    function updateAdminStatusStrip() {
+      [1, 2, 3].forEach(w => {
+        const el = document.getElementById("admW" + w + "Stat");
+        if (!el) return;
+        const open = WEEK_META[w].days.filter(d => fastConfig.days[String(d)]?.unlocked).length;
+        el.textContent = `${open}/7`;
+      });
+    }
+
+    function renderAdminImgManager() {
+      const list = document.getElementById("admImgManagerList");
+      if (!list) return;
+      list.innerHTML = "";
+      if (!admDraftImages.length) {
+        list.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:8px 0;">No images added yet. Tap <strong>Pick Photo(s) from Phone</strong> or <strong>+ Add Image Filename / URL</strong>.</div>`;
+        return;
+      }
+      admDraftImages.forEach((imgObj, idx) => {
+        const row = document.createElement("div");
+        row.className = "img-row";
+        const previewSrc = imgObj.previewUrl || resolveImageUrl(imgObj.src);
+        row.innerHTML = `
+          <div class="img-row-thumb">${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="" onerror="this.remove();this.parentNode.textContent='🖼️';" />` : "🖼️"}</div>
+          <div class="img-row-fields">
+            <input type="text" data-img-src="${idx}" value="${escapeHtml(imgObj.src)}" placeholder="filename.jpg or https://..." aria-label="Image filename or URL" />
+            <input type="text" data-img-alt="${idx}" value="${escapeHtml(imgObj.alt)}" placeholder="SEO alt text describing this photo" aria-label="SEO alt text for image ${idx + 1}" />
+            <div class="img-row-actions">
+              ${idx > 0 ? `<button type="button" data-img-up="${idx}">↑ Up</button>` : ""}
+              ${idx < admDraftImages.length - 1 ? `<button type="button" data-img-down="${idx}">↓ Down</button>` : ""}
+              <button type="button" class="del" data-img-del="${idx}">Remove</button>
+              ${imgObj.previewUrl ? `<span style="font-size:11px;color:var(--accent);align-self:center;">Upload "${escapeHtml(imgObj.src)}" to 21dayfast/images/</span>` : ""}
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      list.querySelectorAll("[data-img-src]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.imgSrc);
+          admDraftImages[i].src = e.target.value;
+        });
+      });
+      list.querySelectorAll("[data-img-alt]").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.imgAlt);
+          admDraftImages[i].alt = e.target.value;
+        });
+      });
+      list.querySelectorAll("[data-img-up]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.imgUp);
+          [admDraftImages[i - 1], admDraftImages[i]] = [admDraftImages[i], admDraftImages[i - 1]];
+          renderAdminImgManager();
+        });
+      });
+      list.querySelectorAll("[data-img-down]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.imgDown);
+          [admDraftImages[i + 1], admDraftImages[i]] = [admDraftImages[i], admDraftImages[i + 1]];
+          renderAdminImgManager();
+        });
+      });
+      list.querySelectorAll("[data-img-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          admDraftImages.splice(Number(btn.dataset.imgDel), 1);
+          renderAdminImgManager();
+        });
+      });
+    }
+
+    document.getElementById("admAddImgRowBtn").addEventListener("click", () => {
+      admDraftImages.push({ src: "", alt: "" });
+      renderAdminImgManager();
+    });
+
+    document.getElementById("admPhotoPicker").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const cleanName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+        const previewUrl = URL.createObjectURL(file);
+        admDraftImages.push({ src: cleanName, alt: "", previewUrl });
+      });
+      renderAdminImgManager();
+      if (files.length) {
+        showToast(`${files.length} photo(s) added! Type SEO alt text, then upload the file(s) to 21dayfast/images/.`);
+      }
+      e.target.value = "";
+    });
+
     function populateAdminDayForm() {
       const k = admDaySelect.value || "1";
       const d = fastConfig.days[k] || buildDefaultConfig().days[k];
       document.getElementById("admDayUnlocked").checked = Boolean(d.unlocked);
       document.getElementById("admDayTitle").value = d.title || "";
-      document.getElementById("admDayImages").value = (d.images || []).join("\n");
-      document.getElementById("admDayAlt").value = d.alt || "";
+      admDraftImages = normalizeImages(d).map(x => ({ src: x.src, alt: x.alt }));
+      renderAdminImgManager();
       document.getElementById("admDaySummary").value = d.summary || "";
       document.getElementById("admDayIngredients").value = (d.ingredients || []).join("\n");
       document.getElementById("admDaySteps").value = (d.steps || []).join("\n");
@@ -1994,27 +2466,57 @@
     }
     admDaySelect.addEventListener("change", populateAdminDayForm);
 
-    document.getElementById("admSaveDayBtn").addEventListener("click", async () => {
-      if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
+    function collectCurrentAdminDayDraft() {
       const k = admDaySelect.value;
-      fastConfig.days[k] = {
+      const cleanImages = admDraftImages
+        .map(img => ({ src: String(img.src || "").trim(), alt: String(img.alt || "").trim() }))
+        .filter(img => img.src);
+      return {
         day: Number(k),
         unlocked: document.getElementById("admDayUnlocked").checked,
         title: document.getElementById("admDayTitle").value.trim() || `Day ${k}`,
-        images: document.getElementById("admDayImages").value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean),
-        alt: document.getElementById("admDayAlt").value.trim(),
+        images: cleanImages,
         summary: document.getElementById("admDaySummary").value.trim(),
         ingredients: document.getElementById("admDayIngredients").value.split("\n").map(s => s.trim()).filter(Boolean),
         steps: document.getElementById("admDaySteps").value.split("\n").map(s => s.trim()).filter(Boolean),
         note: document.getElementById("admDayNote").value.trim()
       };
+    }
+
+    document.getElementById("admSaveDayBtn").addEventListener("click", async () => {
+      if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
+      const k = admDaySelect.value;
+      fastConfig.days[k] = collectCurrentAdminDayDraft();
       try {
         await fb.saveConfig(fastConfig);
-        showToast(`Day ${k} saved!`);
+        updateAdminStatusStrip();
         renderWeeks();
+        showToast(`Day ${k} saved with ${fastConfig.days[k].images.length} image(s)!`);
       } catch (e) {
         showToast("Save failed: check Firestore rules for fast21Config.");
       }
+    });
+
+    document.getElementById("admPreviewDayBtn").addEventListener("click", () => {
+      const k = admDaySelect.value;
+      const prev = fastConfig.days[k];
+      const draft = collectCurrentAdminDayDraft();
+      draft.unlocked = true;
+      fastConfig.days[k] = draft;
+      openRecipeModal(Number(k));
+      fastConfig.days[k] = prev;
+    });
+
+    document.getElementById("admClearDayBtn").addEventListener("click", () => {
+      const k = admDaySelect.value;
+      document.getElementById("admDayTitle").value = "";
+      document.getElementById("admDaySummary").value = "";
+      document.getElementById("admDayIngredients").value = "";
+      document.getElementById("admDaySteps").value = "";
+      document.getElementById("admDayNote").value = "";
+      admDraftImages = [];
+      renderAdminImgManager();
+      showToast(`Cleared Day ${k} form (tap Save to persist).`);
     });
 
     async function adminSetWeekLock(wNum, unlock) {
@@ -2027,6 +2529,7 @@
       fastConfig.weeks[String(wNum)].unlocked = unlock;
       try {
         await fb.saveConfig(fastConfig);
+        updateAdminStatusStrip();
         populateAdminDayForm();
         populateAdminWeekForm();
         renderWeeks();
@@ -2078,37 +2581,347 @@
       }
     });
 
-    document.getElementById("admRefreshParticipantsBtn").addEventListener("click", async () => {
-      if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
-      const wrap = document.getElementById("admParticipantsWrap");
-      wrap.textContent = "Loading...";
-      try {
-        const rows = await fb.listParticipants();
-        if (!rows.length) {
-          wrap.textContent = "No participants have checked in yet.";
-          return;
+    // Admin sub-tab switching
+    document.querySelectorAll(".adm-subtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pane = btn.dataset.admPane;
+        document.querySelectorAll(".adm-subtab").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".adm-pane").forEach(p => p.classList.toggle("active", p.id === "adm-pane-" + pane));
+        if (pane === "users" && !lastParticipantsRows.length && fb) {
+          loadAllAdminUsers();
         }
-        rows.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
-        wrap.innerHTML = `
-          <div style="margin-bottom:6px;font-weight:600;color:var(--text);">Total participants: ${rows.length}</div>
-          <div style="overflow-x:auto;">
-            <table class="participants-table">
-              <thead><tr><th>Name</th><th>Days</th><th>Questions</th><th>Score</th></tr></thead>
-              <tbody>
-                ${rows.map(r => `<tr>
-                  <td>${escapeHtml(r.displayName || "Participant")}</td>
-                  <td>${(r.checkIns || []).length}/21</td>
-                  <td>${r.questionsAnswered || 0}/6</td>
-                  <td><strong>${r.totalScore || 0}</strong></td>
-                </tr>`).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+      });
+    });
+
+    function applyFastSettingsUI() {
+      const s = (fastConfig && fastConfig.settings) || {};
+      if (s.datePill) {
+        const pill = document.getElementById("heroDatePill");
+        if (pill) pill.textContent = s.datePill;
+      }
+      if (s.heroSub) {
+        const sub = document.getElementById("heroSubText");
+        if (sub) sub.textContent = s.heroSub;
+      }
+    }
+
+    function populateAdminSettingsForm() {
+      const s = (fastConfig && fastConfig.settings) || {};
+      document.getElementById("admPtsDay").value = String(PTS_PER_DAY);
+      document.getElementById("admPtsQuestion").value = String(PTS_PER_QUESTION);
+      document.getElementById("admDatePillInput").value = s.datePill || document.getElementById("heroDatePill")?.textContent || "🥗 January 1–21, 2027 • 3 Weeks";
+      document.getElementById("admFastSubInput").value = s.heroSub || document.getElementById("heroSubText")?.textContent.trim() || "";
+    }
+
+    document.getElementById("admSaveSettingsBtn").addEventListener("click", async () => {
+      if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
+      const dPts = Math.max(1, Number(document.getElementById("admPtsDay").value) || 10);
+      const qPts = Math.max(1, Number(document.getElementById("admPtsQuestion").value) || 10);
+      const datePill = document.getElementById("admDatePillInput").value.trim();
+      const heroSub = document.getElementById("admFastSubInput").value.trim();
+      PTS_PER_DAY = dPts;
+      PTS_PER_QUESTION = qPts;
+      fastConfig.settings = { ptsPerDay: dPts, ptsPerQuestion: qPts, datePill, heroSub };
+      try {
+        await fb.saveConfig(fastConfig);
+        applyFastSettingsUI();
+        updateAuthUI();
+        showToast("Settings saved!");
       } catch (e) {
-        wrap.textContent = "Could not load participants. Check Firestore rules for fast21Participants.";
+        showToast("Save failed: check Firestore rules.");
       }
     });
+
+    // Users & Activity state
+    let admUserFilter = "all";
+    document.querySelectorAll("[data-ufilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ufilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        admUserFilter = btn.dataset.ufilter;
+        renderAdminUsersList();
+      });
+    });
+    document.getElementById("admUserSearch").addEventListener("input", renderAdminUsersList);
+
+    function calcQuestionsCount(wa) {
+      let c = 0;
+      ["1","2","3"].forEach(w => {
+        if (wa && wa[w]) {
+          if (wa[w].q0 !== undefined && wa[w].q0 !== null) c++;
+          if (wa[w].q1 !== undefined && wa[w].q1 !== null) c++;
+        }
+      });
+      return c;
+    }
+
+    function renderAdminUsersList() {
+      const wrap = document.getElementById("admParticipantsWrap");
+      const q = (document.getElementById("admUserSearch").value || "").trim().toLowerCase();
+
+      const totalCount = lastParticipantsRows.length;
+      const missingCount = lastParticipantsRows.filter(u => !String(u.displayName || "").trim()).length;
+      const activeCount = lastParticipantsRows.filter(u => u.inFast).length;
+      document.getElementById("admTotalUsers").textContent = String(totalCount);
+      document.getElementById("admMissingNames").textContent = String(missingCount);
+      document.getElementById("admActiveFast").textContent = String(activeCount);
+
+      const filtered = lastParticipantsRows.filter(u => {
+        if (admUserFilter === "missing" && String(u.displayName || "").trim()) return false;
+        if (admUserFilter === "active" && !u.inFast) return false;
+        if (admUserFilter === "notstarted" && u.inFast) return false;
+        if (!q) return true;
+        return `${u.displayName || ""} ${u.email || ""} ${u.uid || ""}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div style="padding:14px 0;text-align:center;color:var(--muted);">No users match this filter.</div>`;
+        return;
+      }
+
+      const list = document.createElement("div");
+      list.className = "user-list";
+      filtered.forEach(u => {
+        const hasName = Boolean(String(u.displayName || "").trim());
+        const daysLen = (u.checkIns || []).length;
+        const qLen = calcQuestionsCount(u.weeklyAnswers);
+        const score = (daysLen * PTS_PER_DAY) + (qLen * PTS_PER_QUESTION);
+        const card = document.createElement("div");
+        card.className = "u-card" + (hasName ? "" : " missing-name");
+        card.innerHTML = `
+          <div class="u-card-top">
+            <div style="min-width:0;flex:1;">
+              <div class="u-name">
+                <span>${hasName ? escapeHtml(u.displayName) : "No Name Set"}</span>
+                ${hasName ? (u.inFast ? `<span class="u-badge-ok">Active</span>` : `<span class="badge badge-locked" style="font-size:10px;padding:2px 7px;">Not Started</span>`) : `<span class="u-badge-warn">Needs Name</span>`}
+              </div>
+              <div class="u-meta">${u.email ? escapeHtml(u.email) + " • " : ""}ID: ${escapeHtml(u.uid.slice(0, 10))}…${u.updatedAt ? " • Updated " + escapeHtml(new Date(u.updatedAt).toLocaleDateString()) : ""}</div>
+            </div>
+          </div>
+          <div class="u-stats-row">
+            <span>📅 <strong>${daysLen}/21</strong> days</span>
+            <span>📝 <strong>${qLen}/6</strong> questions</span>
+            <span>⭐ <strong>${score}</strong> pts</span>
+          </div>
+          <div class="u-name-edit">
+            <input type="text" data-name-inp="${escapeHtml(u.uid)}" value="${escapeHtml(u.displayName || "")}" placeholder="Add or edit user's name" aria-label="User name" />
+            <button type="button" class="btn btn-gold btn-sm" data-save-name="${escapeHtml(u.uid)}">Save Name</button>
+            <button type="button" class="btn btn-sm" data-view-user="${escapeHtml(u.uid)}">View Activity</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      wrap.innerHTML = "";
+      wrap.appendChild(list);
+
+      wrap.querySelectorAll("[data-save-name]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.saveName;
+          const inp = wrap.querySelector(`[data-name-inp="${CSS.escape(uid)}"]`);
+          const newName = (inp?.value || "").trim();
+          if (!newName) { showToast("Enter a name first."); return; }
+          const target = lastParticipantsRows.find(r => r.uid === uid);
+          try {
+            await fb.adminSetUserName(uid, newName, target);
+            if (target) target.displayName = newName;
+            renderAdminUsersList();
+            showToast(`Saved name "${newName}"!`);
+          } catch (e) {
+            showToast("Could not save name. Add '|| isAdmin()' to fast21Participants update rule.");
+          }
+        });
+      });
+
+      wrap.querySelectorAll("[data-view-user]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const u = lastParticipantsRows.find(r => r.uid === btn.dataset.viewUser);
+          if (u) openUserActivityModal(u);
+        });
+      });
+    }
+
+    function openUserActivityModal(u) {
+      const hasName = Boolean(String(u.displayName || "").trim());
+      document.getElementById("uamTitle").textContent = hasName ? u.displayName : "No Name Set";
+      document.getElementById("uamSub").textContent = `${u.email ? u.email + " • " : ""}UID: ${u.uid}`;
+
+      const checkSet = new Set(u.checkIns || []);
+      const daysGridHtml = Array.from({ length: 21 }, (_, i) => {
+        const d = i + 1;
+        return `<div class="act-day ${checkSet.has(d) ? "done" : ""}">D${d}${checkSet.has(d) ? " ✓" : ""}</div>`;
+      }).join("");
+
+      const wa = u.weeklyAnswers || {};
+      const weeksHtml = [1, 2, 3].map(wNum => {
+        const wCfg = (fastConfig.weeks && fastConfig.weeks[String(wNum)]) || buildDefaultConfig().weeks[String(wNum)];
+        const ans = wa[String(wNum)] || {};
+        const qs = (wCfg.questions || []).slice(0, 2).map((qObj, idx) => {
+          const picked = ans["q" + idx];
+          const pickedText = (picked !== undefined && qObj.opts && qObj.opts[picked] !== undefined)
+            ? `<strong>${escapeHtml(qObj.opts[picked])}</strong>`
+            : `<span style="color:var(--muted);">Not answered yet</span>`;
+          return `<div style="margin-top:6px;font-size:13.5px;">Q${idx + 1}: ${escapeHtml(qObj.q || "")}<br>→ ${pickedText}</div>`;
+        }).join("");
+        return `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;">
+          <div style="font-size:12px;font-weight:700;color:var(--green);">Week ${wNum} Questions</div>
+          ${qs}
+        </div>`;
+      }).join("");
+
+      document.getElementById("uamBody").innerHTML = `
+        <div class="modal-section-title">Daily Check-Ins (${checkSet.size}/21)</div>
+        <div class="activity-days-grid">${daysGridHtml}</div>
+        <div class="modal-section-title">Weekly Answers (${calcQuestionsCount(wa)}/6)</div>
+        ${weeksHtml}
+        <div style="margin-top:12px;font-size:12.5px;color:var(--muted);">
+          Last activity: ${u.updatedAt ? escapeHtml(new Date(u.updatedAt).toLocaleString()) : "Has not checked in yet"}
+        </div>
+      `;
+
+      document.getElementById("uamFooter").innerHTML = `
+        <button type="button" class="btn btn-sm" onclick="closeModal('userActivityModal')">Close</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${u.inFast ? `<button type="button" class="btn btn-danger btn-sm" id="uamResetBtn">Reset Progress</button>` : ""}
+        </div>
+      `;
+      const resetBtn = document.getElementById("uamResetBtn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", async () => {
+          try {
+            await fb.adminResetParticipant(u.uid, u.displayName || "");
+            u.checkIns = [];
+            u.weeklyAnswers = {};
+            u.questionsAnswered = 0;
+            u.totalScore = 0;
+            renderAdminUsersList();
+            openUserActivityModal(u);
+            showToast("Participant progress reset.");
+          } catch (e) {
+            showToast("Reset failed: add '|| isAdmin()' to fast21Participants update rule.");
+          }
+        });
+      }
+      openModal("userActivityModal");
+    }
+
+    async function loadAllAdminUsers() {
+      if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
+      const wrap = document.getElementById("admParticipantsWrap");
+      wrap.textContent = "Loading all users...";
+      try {
+        const merged = await fb.listAllUsersMerged();
+        merged.sort((a, b) => {
+          const aScore = ((a.checkIns || []).length * PTS_PER_DAY) + (calcQuestionsCount(a.weeklyAnswers) * PTS_PER_QUESTION);
+          const bScore = ((b.checkIns || []).length * PTS_PER_DAY) + (calcQuestionsCount(b.weeklyAnswers) * PTS_PER_QUESTION);
+          if (bScore !== aScore) return bScore - aScore;
+          return String(a.displayName || "zzz").localeCompare(String(b.displayName || "zzz"));
+        });
+        lastParticipantsRows = merged;
+        renderAdminUsersList();
+      } catch (e) {
+        wrap.textContent = "Could not load users. Check Firestore rules for users and fast21Participants.";
+      }
+    }
+
+    document.getElementById("admRefreshParticipantsBtn").addEventListener("click", loadAllAdminUsers);
+
+    document.getElementById("admExportCsvBtn").addEventListener("click", () => {
+      if (!lastParticipantsRows.length) {
+        showToast("Tap Refresh Users first.");
+        return;
+      }
+      const header = ["UID", "Name", "Email", "In Fast", "Days Checked In", "Questions Answered", "Total Score", "Last Updated"];
+      const lines = [header.join(",")].concat(
+        lastParticipantsRows.map(r => {
+          const daysLen = (r.checkIns || []).length;
+          const qLen = calcQuestionsCount(r.weeklyAnswers);
+          const score = (daysLen * PTS_PER_DAY) + (qLen * PTS_PER_QUESTION);
+          return [
+            `"${r.uid}"`,
+            `"${String(r.displayName || "").replace(/"/g, '""')}"`,
+            `"${String(r.email || "").replace(/"/g, '""')}"`,
+            r.inFast ? "Yes" : "No",
+            daysLen,
+            qLen,
+            score,
+            `"${r.updatedAt || ""}"`
+          ].join(",");
+        })
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "21dayfast-users-activity.csv";
+      a.click();
+    });
+
+    // ==================== FULL-SCREEN INTRO ANIMATION ====================
+    (function runFastIntro() {
+      const overlay = document.getElementById("fastIntroOverlay");
+      if (!overlay) return;
+      const slides = Array.from(overlay.querySelectorAll(".intro-slide"));
+      const dots = Array.from(overlay.querySelectorAll(".intro-dot"));
+      const nextBtn = document.getElementById("introNextBtn");
+      const SLIDE_MS = 3300;
+      let idx = 0;
+      let timer = null;
+      let finished = false;
+
+      function finishIntro() {
+        if (finished) return;
+        finished = true;
+        if (timer) clearTimeout(timer);
+        overlay.classList.add("fade-out");
+        document.body.style.overflow = "";
+        setTimeout(() => { overlay.style.display = "none"; }, 700);
+      }
+
+      function showSlide(nextIdx) {
+        idx = nextIdx;
+        slides.forEach((s, i) => {
+          s.classList.toggle("active", i === nextIdx);
+          s.classList.toggle("exit", i < nextIdx);
+        });
+        dots.forEach((d, i) => d.classList.toggle("active", i === nextIdx));
+        overlay.querySelectorAll(".intro-seg").forEach((seg, i) => {
+          seg.classList.remove("active", "done");
+          if (i < nextIdx) seg.classList.add("done");
+          else if (i === nextIdx) { void seg.offsetWidth; seg.classList.add("active"); }
+        });
+        if (nextBtn) {
+          nextBtn.textContent = nextIdx >= slides.length - 1 ? "Get Started →" : "Next →";
+        }
+      }
+
+      function scheduleNext() {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (finished) return;
+          if (idx >= slides.length - 1) {
+            finishIntro();
+          } else {
+            showSlide(idx + 1);
+            scheduleNext();
+          }
+        }, SLIDE_MS);
+      }
+
+      document.body.style.overflow = "hidden";
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (idx >= slides.length - 1) finishIntro();
+          else { showSlide(idx + 1); scheduleNext(); }
+        });
+      }
+      dots.forEach((d, i) => {
+        d.addEventListener("click", () => {
+          showSlide(i);
+          scheduleNext();
+        });
+      });
+      showSlide(0);
+      scheduleNext();
+    })();
 
     renderWeeks();
   </script>
@@ -2135,6 +2948,7 @@
           await dbMod.setDoc(dbMod.doc(db, "fast21Config", "main"), {
             days: cfg.days,
             weeks: cfg.weeks,
+            settings: cfg.settings || { ptsPerDay: PTS_PER_DAY, ptsPerQuestion: PTS_PER_QUESTION },
             updatedAt: new Date().toISOString()
           });
         },
@@ -2161,9 +2975,63 @@
             updatedAt: new Date().toISOString()
           }, { merge: true });
         },
-        listParticipants: async () => {
-          const snap = await dbMod.getDocs(dbMod.collection(db, "fast21Participants"));
-          return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+        listAllUsersMerged: async () => {
+          const [usersSnap, fastSnap] = await Promise.all([
+            dbMod.getDocs(dbMod.collection(db, "users")),
+            dbMod.getDocs(dbMod.collection(db, "fast21Participants"))
+          ]);
+          const map = new Map();
+          usersSnap.docs.forEach(d => {
+            const data = d.data() || {};
+            map.set(d.id, {
+              uid: d.id,
+              displayName: data.displayName || data.name || "",
+              email: data.email || "",
+              checkIns: [],
+              weeklyAnswers: {},
+              inFast: false,
+              updatedAt: data.updatedAt || ""
+            });
+          });
+          fastSnap.docs.forEach(d => {
+            const data = d.data() || {};
+            const existing = map.get(d.id) || { uid: d.id, email: "" };
+            map.set(d.id, {
+              ...existing,
+              uid: d.id,
+              displayName: data.displayName || existing.displayName || "",
+              email: data.email || existing.email || "",
+              checkIns: Array.isArray(data.checkIns) ? data.checkIns : [],
+              weeklyAnswers: data.weeklyAnswers || {},
+              questionsAnswered: data.questionsAnswered || 0,
+              totalScore: data.totalScore || 0,
+              inFast: true,
+              updatedAt: data.updatedAt || existing.updatedAt || ""
+            });
+          });
+          return Array.from(map.values());
+        },
+        adminSetUserName: async (uid, newName, existing) => {
+          await dbMod.setDoc(dbMod.doc(db, "fast21Participants", uid), {
+            displayName: newName,
+            checkIns: existing?.checkIns || [],
+            weeklyAnswers: existing?.weeklyAnswers || {},
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          try {
+            await dbMod.updateDoc(dbMod.doc(db, "users", uid), { displayName: newName });
+          } catch (e) {}
+        },
+        adminResetParticipant: async (uid, displayName) => {
+          await dbMod.setDoc(dbMod.doc(db, "fast21Participants", uid), {
+            displayName,
+            checkIns: [],
+            checkInCount: 0,
+            weeklyAnswers: {},
+            questionsAnswered: 0,
+            totalScore: 0,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
         }
       };
 
@@ -2174,8 +3042,12 @@
           const def = buildDefaultConfig();
           fastConfig = {
             days: { ...def.days, ...(remoteCfg.days || {}) },
-            weeks: { ...def.weeks, ...(remoteCfg.weeks || {}) }
+            weeks: { ...def.weeks, ...(remoteCfg.weeks || {}) },
+            settings: remoteCfg.settings || { ptsPerDay: 10, ptsPerQuestion: 10 }
           };
+          if (fastConfig.settings.ptsPerDay) PTS_PER_DAY = Number(fastConfig.settings.ptsPerDay) || 10;
+          if (fastConfig.settings.ptsPerQuestion) PTS_PER_QUESTION = Number(fastConfig.settings.ptsPerQuestion) || 10;
+          applyFastSettingsUI();
           renderWeeks();
         }
       } catch (e) {}

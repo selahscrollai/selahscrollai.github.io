@@ -1,9 +1,9 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 7,
-  "lastDateKey": "2026-12-26",
-  "lastReference": "Acts 3:19",
+  "totalUsed": 8,
+  "lastDateKey": "2026-12-27",
+  "lastReference": "Galatians 3:2",
   "used": [
     "9:23:22",
     "19:52:9",
@@ -11,6 +11,7 @@
     "44:14:17",
     "9:1:10",
     "42:1:30",
-    "44:3:19"
+    "44:3:19",
+    "48:3:2"
   ]
 }

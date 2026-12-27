@@ -2309,7 +2309,8 @@
     </div>
     <div class="tabbar-wrap">
       <nav class="tabbar" role="tablist" aria-label="Adventist Corner sections">
-        <button type="button" class="tab-btn active" role="tab" data-tab="welcome">🏠 Welcome</button>
+                <button type="button" class="tab-btn active" role="tab" data-tab="welcome">🏠 Welcome</button>
+        <a href="../21dayfast/" class="tab-btn" style="text-decoration:none;">🥗 21-Day Fast</a>
         <button type="button" class="tab-btn" role="tab" data-tab="beliefs">📖 Beliefs</button>
         <button type="button" class="tab-btn" role="tab" data-tab="pioneers">👥 Pioneers</button>
         <button type="button" class="tab-btn" role="tab" data-tab="history">🕰️ History</button>
@@ -2734,7 +2735,7 @@
     const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
     const views = Array.from(document.querySelectorAll(".view"));
     function switchTab(tabId) {
-      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+          tabBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.tab) switchTab(b.dataset.tab); }));
       views.forEach(v => v.classList.toggle("active", v.id === "view-" + tabId));
       const activeBtn = tabBtns.find(b => b.dataset.tab === tabId);
       if (activeBtn && activeBtn.scrollIntoView) {

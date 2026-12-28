@@ -2167,8 +2167,7 @@
       if (signedIn) {
         if (!didAutoSelectWeek) {
           didAutoSelectWeek = true;
-          activeView = "week" + firstIncompleteWeek();
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === activeView));
+          switchView("week" + firstIncompleteWeek());
         }
         const label = participantData.displayName || currentUser.displayName || (currentUser.email || "Participant").split("@")[0];
         document.getElementById("userName").textContent = label;
@@ -3535,6 +3534,8 @@
       });
 
       document.getElementById("signOutBtn").addEventListener("click", async () => {
+        didAutoSelectWeek = false;
+        switchView("week1");
         await authMod.signOut(auth);
         showToast("Signed out.");
       });

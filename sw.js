@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v125";
+const APP_CACHE = "selah-app-v126";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -24,6 +24,7 @@ const SHELL_FILES = [
   "./images/sea.jpg",
   "./images/clouds.jpg",
   "./images/badge-96.png",
+  "./icon-192.png",
 ];
 const STATIC_HOSTS = new Set([
   "cdn.tailwindcss.com",

@@ -1878,8 +1878,13 @@
     };
 
     function formatFastDate(dayNum) {
-      const d = new Date(2027, 0, dayNum);
-      return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      const d = new Date(Date.UTC(2027, 0, dayNum, 12));
+      return d.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        timeZone: "America/Jamaica"
+      });
     }
 
     function buildDefaultConfig() {
@@ -2009,6 +2014,41 @@
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
+
+    function getCurrentFastDayNumber() {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Jamaica",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => { if (p.type !== "literal") map[p.type] = p.value; });
+      const todayUtc = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day));
+      const startUtc = Date.UTC(2027, 0, 1);
+      return Math.floor((todayUtc - startUtc) / 86400000) + 1;
+    }
+
+    function isAdminUser() {
+      return Boolean(currentUser && currentUser.uid === ADMIN_UID);
+    }
+
+    function isDayUnlockedForViewer(dayNum) {
+      const n = Number(dayNum);
+      const d = fastConfig.days && fastConfig.days[String(n)];
+      if (!d) return false;
+      if (isAdminUser()) return true;
+      return Boolean(d.unlocked) && n <= getCurrentFastDayNumber();
+    }
+
+    function isWeekUnlockedForViewer(wNum) {
+      const w = Number(wNum);
+      const wCfg = fastConfig.weeks && fastConfig.weeks[String(w)];
+      if (!wCfg) return false;
+      if (isAdminUser()) return true;
+      const weekStartDay = ((w - 1) * 7) + 1;
+      return Boolean(wCfg.unlocked) && getCurrentFastDayNumber() >= weekStartDay;
+    }
 
     function isWeekCompleted(wNum) {
       const meta = WEEK_META[wNum];
@@ -2142,9 +2182,11 @@
 
       const checkInsSet = new Set(Array.isArray(participantData.checkIns) ? participantData.checkIns : []);
 
+      const currentFastDay = getCurrentFastDayNumber();
+
       weeksToShow.forEach(wNum => {
         const meta = WEEK_META[wNum];
-        const unlockedCount = meta.days.filter(d => fastConfig.days[String(d)]?.unlocked).length;
+        const unlockedCount = meta.days.filter(d => isDayUnlockedForViewer(d)).length;
         const block = document.createElement("section");
         block.className = "week-block";
         block.id = "week-" + wNum;
@@ -2168,6 +2210,13 @@
           doneBanner.innerHTML = `<span><strong>🎉 Week ${wNum} Completed!</strong> All 7 days checked in and both questions answered.</span>` +
             (wNum < 3 ? `<button type="button" class="btn btn-green btn-sm" data-goto-week="${wNum + 1}">Start Week ${wNum + 1} →</button>` : "");
           block.appendChild(doneBanner);
+        } else {
+          const reminder = document.createElement("div");
+          reminder.className = "week-done-banner";
+          reminder.innerHTML = currentFastDay < 1
+            ? `<span><strong>⏳ Fast begins Jan 1, 2027.</strong> Days unlock automatically one per day (Jamaica time).</span>`
+            : `<span><strong>📌 Daily Reminder:</strong> After preparing each day's meal, tap <strong>Check In</strong> on that day to track your progress and earn points.</span>`;
+          block.appendChild(reminder);
         }
 
         const grid = document.createElement("div");
@@ -2175,7 +2224,7 @@
 
         meta.days.forEach(dNum => {
           const d = fastConfig.days[String(dNum)] || buildDefaultConfig().days[String(dNum)];
-          const isUnlocked = Boolean(d.unlocked);
+          const isUnlocked = isDayUnlockedForViewer(dNum);
           const isChecked = checkInsSet.has(dNum);
           const imgs = normalizeImages(d);
           const firstImgObj = imgs.length ? imgs[0] : null;
@@ -2186,7 +2235,12 @@
 
           let imgHtml = "";
           if (!isUnlocked) {
-            imgHtml = `<div class="day-placeholder"><span>🔒</span>Unlocks with next batch</div>`;
+            const unlockMsg = !d.unlocked
+              ? "Not Available"
+              : dNum > currentFastDay
+                ? `Unlocks ${formatFastDate(dNum)}`
+                : "Not Yet Available";
+            imgHtml = `<div class="day-placeholder"><span>🔒</span>${escapeHtml(unlockMsg)}</div>`;
           } else if (firstImg) {
             imgHtml = `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(firstImgObj.alt || d.title)}" loading="lazy" onerror="this.style.display='none';var p=document.createElement('div');p.className='day-placeholder';p.innerHTML='<span>🥗</span>Photo coming soon';this.parentNode.appendChild(p);" />`;
             if (imgs.length > 1) imgHtml += `<span class="day-multi-badge">${imgs.length} photos</span>`;
@@ -2202,12 +2256,12 @@
             <div class="day-body">
               <div class="day-date">${formatFastDate(dNum)}</div>
               <h3 class="day-title">${escapeHtml(isUnlocked ? d.title : `Day ${dNum} — Locked`)}</h3>
-              <p class="day-summary">${escapeHtml(isUnlocked ? d.summary : "Locked until the next batch of 7 recipes is uploaded.")}</p>
+              <p class="day-summary">${escapeHtml(isUnlocked ? d.summary : (!d.unlocked ? "Not available yet." : dNum > currentFastDay ? `Automatically unlocks on ${formatFastDate(dNum)}.` : "Not yet released."))}</p>
               <div class="day-actions">
                 ${isUnlocked
                   ? `<button type="button" class="btn btn-sm" data-open-day="${dNum}">View Recipe</button>
                      <button type="button" class="btn btn-sm ${isChecked ? "btn-green" : ""}" data-checkin-day="${dNum}">${isChecked ? "✓ Checked In" : "Check In"}</button>`
-                  : `<button type="button" class="btn btn-sm" disabled>🔒 Locked</button>`}
+                  : `<button type="button" class="btn btn-sm" disabled>🔒 ${!d.unlocked ? "Not Available" : dNum > currentFastDay ? "Unlocks " + escapeHtml(formatFastDate(dNum)) : "Not Yet Available"}</button>`}
               </div>
             </div>
           `;
@@ -2218,6 +2272,8 @@
 
         // Weekly 2 Questions
         const wCfg = (fastConfig.weeks && fastConfig.weeks[String(wNum)]) || buildDefaultConfig().weeks[String(wNum)];
+        const weekOpen = isWeekUnlockedForViewer(wNum);
+        const weekStartDay = ((wNum - 1) * 7) + 1;
         const qCard = document.createElement("div");
         qCard.className = "quiz-card";
         const wAns = (participantData.weeklyAnswers && participantData.weeklyAnswers[String(wNum)]) || {};
@@ -2226,18 +2282,20 @@
         qCard.innerHTML = `
           <div class="quiz-head">
             <h3>📝 Week ${wNum} Check-In Questions</h3>
-            <span class="badge ${!wCfg.unlocked ? "badge-locked" : answeredCount === 2 ? "badge-done" : "badge-open"}">
-              ${!wCfg.unlocked ? "🔒 Locked" : `${answeredCount}/2 Answered • +${answeredCount * PTS_PER_QUESTION} pts`}
+            <span class="badge ${!weekOpen ? "badge-locked" : answeredCount === 2 ? "badge-done" : "badge-open"}">
+              ${!weekOpen ? "🔒 Locked" : `${answeredCount}/2 Answered • +${answeredCount * PTS_PER_QUESTION} pts`}
             </span>
           </div>
           <p style="margin:0;font-size:13.5px;color:var(--muted);">
-            ${wCfg.unlocked
-                            ? `Multiple choice — earn <strong>${PTS_PER_QUESTION} pts</strong> for answering each question.`
-              : "These 2 end-of-week questions unlock when Week " + wNum + " opens."}
+            ${weekOpen
+              ? `Multiple choice — earn <strong>${PTS_PER_QUESTION} pts</strong> for answering each question.`
+              : !wCfg.unlocked
+                ? "These questions are not available yet."
+                : `These 2 end-of-week questions unlock on ${formatFastDate(weekStartDay)}.`}
           </p>
         `;
 
-        if (wCfg.unlocked && Array.isArray(wCfg.questions)) {
+        if (weekOpen && Array.isArray(wCfg.questions)) {
           wCfg.questions.slice(0, 2).forEach((qObj, qIdx) => {
             const qKey = "q" + qIdx;
             const picked = wAns[qKey];
@@ -2268,6 +2326,7 @@
         const favCard = document.createElement("div");
         favCard.className = "quiz-card";
         favCard.style.marginTop = "14px";
+        if (!weekOpen) favCard.classList.add("hidden");
         const dayOpts = meta.days.map(dNum => {
           const dt = (fastConfig.days[String(dNum)] && fastConfig.days[String(dNum)].title) || `Day ${dNum}`;
           return `<option value="${dNum}" ${Number(fav.day) === dNum ? "selected" : ""}>Day ${dNum} — ${escapeHtml(dt)}</option>`;
@@ -2329,6 +2388,7 @@
       wrap.querySelectorAll("[data-fav-day]").forEach(sel => {
         sel.addEventListener("change", async () => {
           if (!currentUser || !fb) return;
+          if (!isWeekUnlockedForViewer(Number(sel.dataset.favDay))) return;
           const wNum = sel.dataset.favDay;
           if (!participantData.weeklyMeals) participantData.weeklyMeals = {};
           const hadPrev = Object.prototype.hasOwnProperty.call(participantData.weeklyMeals, wNum);
@@ -2349,6 +2409,7 @@
         inp.addEventListener("change", async () => {
           const file = inp.files && inp.files[0];
           if (!file || !currentUser || !fb) return;
+          if (!isWeekUnlockedForViewer(Number(inp.dataset.favFile))) return;
           if (!String(file.type || "").startsWith("image/")) {
             showToast("Please pick an image file.");
             inp.value = "";
@@ -2388,6 +2449,7 @@
       wrap.querySelectorAll("[data-fav-remove]").forEach(btn => {
         btn.addEventListener("click", async () => {
           if (!currentUser || !fb) return;
+          if (!isWeekUnlockedForViewer(Number(btn.dataset.favRemove))) return;
           const wNum = btn.dataset.favRemove;
           if (!participantData.weeklyMeals) participantData.weeklyMeals = {};
           const hadPrev = Object.prototype.hasOwnProperty.call(participantData.weeklyMeals, wNum);
@@ -2444,7 +2506,7 @@
 
     function openRecipeModal(dayNum) {
       const d = fastConfig.days[String(dayNum)];
-      if (!d || !d.unlocked) return;
+      if (!d || !isDayUnlockedForViewer(dayNum)) return;
       const isChecked = (participantData.checkIns || []).includes(dayNum);
       document.getElementById("rmTitle").textContent = `Day ${dayNum}: ${d.title}`;
       document.getElementById("rmSub").textContent = formatFastDate(dayNum);
@@ -2538,6 +2600,16 @@
         showToast("Please sign in or create an account to check in.");
         return;
       }
+      if (!isDayUnlockedForViewer(dayNum)) {
+        const d = fastConfig.days && fastConfig.days[String(dayNum)];
+        const msg = !d || !d.unlocked
+          ? `Day ${dayNum} is not available yet.`
+          : dayNum > getCurrentFastDayNumber()
+            ? `Day ${dayNum} unlocks on ${formatFastDate(dayNum)}.`
+            : `Day ${dayNum} is not yet released.`;
+        showToast(msg);
+        return;
+      }
       const prevCheckIns = Array.isArray(participantData.checkIns) ? [...participantData.checkIns] : [];
       const list = new Set(prevCheckIns);
       const added = !list.has(dayNum);
@@ -2568,6 +2640,14 @@
     async function submitWeeklyAnswer(wNum, qIdx, optIdx) {
       if (!currentUser) {
         showToast("Please sign in or create an account to answer questions.");
+        return;
+      }
+      if (!isWeekUnlockedForViewer(wNum)) {
+        const wCfg = fastConfig.weeks && fastConfig.weeks[String(wNum)];
+        const weekStartDay = ((Number(wNum) - 1) * 7) + 1;
+        showToast(!wCfg || !wCfg.unlocked
+          ? `Week ${wNum} questions are not available yet.`
+          : `Week ${wNum} questions unlock on ${formatFastDate(weekStartDay)}.`);
         return;
       }
       if (!participantData.weeklyAnswers) participantData.weeklyAnswers = {};

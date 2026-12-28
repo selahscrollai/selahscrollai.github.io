@@ -1568,42 +1568,47 @@
       </blockquote>
     </section>
 
-    <!-- SIGNED-IN DASHBOARD -->
-    <section class="dashboard-card hidden" id="userDashboard">
-      <div class="dash-top">
-        <div class="user-chip">
-          <div class="user-avatar" id="userAvatar">S</div>
-          <div>
-            <div class="user-name" id="userName">Participant</div>
-            <div class="user-sub" id="userStatus">Fast active • Saved to your account</div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-sm" id="signOutBtn">Sign Out</button>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-val" id="statDays">0/21</span>
-          <span class="stat-lbl">Days Checked In</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-val gold" id="statQuestions">0/6</span>
-          <span class="stat-lbl">Questions Answered</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-val" id="statScore">0</span>
-          <span class="stat-lbl" id="statScoreLbl">Total Score / 270</span>
-        </div>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
-            <div id="scoringInfoText" style="font-size:12px;color:var(--muted);margin-top:7px;">
-        Scoring: <strong>10 pts</strong> per daily check-in (210 max) + <strong>10 pts</strong> per weekly question answered (60 max).
-      </div>
-    </section>
-
     </div><!-- /#homeHeaderGroup -->
 
     <!-- WEEKS CONTAINER -->
     <div id="weeksContainer"></div>
+
+    <!-- PROFILE VIEW -->
+    <section class="view" id="view-profile">
+      <section class="dashboard-card hidden" id="userDashboard">
+        <div class="dash-top">
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div>
+              <div class="user-name" id="userName">Participant</div>
+              <div class="user-sub" id="userStatus">Fast active • Saved to your account</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" id="signOutBtn">Sign Out</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="statDays">0/21</span>
+            <span class="stat-lbl">Days Checked In</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val gold" id="statQuestions">0/6</span>
+            <span class="stat-lbl">Questions Answered</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statScore">0</span>
+            <span class="stat-lbl" id="statScoreLbl">Total Score / 270</span>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
+        <div id="scoringInfoText" style="font-size:12px;color:var(--muted);margin-top:7px;">
+          Scoring: <strong>10 pts</strong> per daily check-in (210 max) + <strong>10 pts</strong> per weekly question answered (60 max).
+        </div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn btn-green btn-sm" onclick="switchView('week1')">← Back to Fast</button>
+        </div>
+      </section>
+    </section>
 
     <!-- ADMIN VIEW (Hidden unless UID === ADMIN_UID) -->
     <section class="view" id="view-admin">
@@ -2112,10 +2117,12 @@
       activeView = view;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
       const adminSec = document.getElementById("view-admin");
+      const profileSec = document.getElementById("view-profile");
       const weeksWrap = document.getElementById("weeksContainer");
       const homeHeader = document.getElementById("homeHeaderGroup");
       if (view === "admin") {
         adminSec.classList.add("active");
+        if (profileSec) profileSec.classList.remove("active");
         weeksWrap.classList.add("hidden");
         if (homeHeader) homeHeader.classList.add("hidden");
         updateAdminStatusStrip();
@@ -2125,19 +2132,19 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
+      if (view === "profile") {
+        adminSec.classList.remove("active");
+        if (profileSec) profileSec.classList.add("active");
+        weeksWrap.classList.add("hidden");
+        if (homeHeader) homeHeader.classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       adminSec.classList.remove("active");
+      if (profileSec) profileSec.classList.remove("active");
       weeksWrap.classList.remove("hidden");
       if (homeHeader) homeHeader.classList.remove("hidden");
       renderWeeks();
-      if (view === "profile") {
-        const dash = document.getElementById("userDashboard");
-        if (dash && !dash.classList.contains("hidden")) {
-          dash.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
       const target = document.getElementById("week-" + view.replace("week", ""));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       else window.scrollTo({ top: 0, behavior: "smooth" });

@@ -1537,6 +1537,7 @@
         <button type="button" class="tab-btn active" data-view="week1" id="tabWeek1">Week 1</button>
         <button type="button" class="tab-btn" data-view="week2" id="tabWeek2">Week 2</button>
         <button type="button" class="tab-btn" data-view="week3" id="tabWeek3">Week 3</button>
+        <button type="button" class="tab-btn" data-view="profile" id="tabProfile">👤 Profile</button>
         <button type="button" class="tab-btn admin-tab hidden" id="adminTabBtn" data-view="admin">🛠️ Admin</button>
       </nav>
     </div>
@@ -1626,6 +1627,7 @@
             <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(1, true)">Unlock W1</button>
             <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(2, true)">Unlock W2</button>
             <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(3, true)">Unlock W3</button>
+            <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(1, false)">Lock W1</button>
             <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(2, false)">Lock W2</button>
             <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(3, false)">Lock W3</button>
           </div>
@@ -2127,6 +2129,15 @@
       weeksWrap.classList.remove("hidden");
       if (homeHeader) homeHeader.classList.remove("hidden");
       renderWeeks();
+      if (view === "profile") {
+        const dash = document.getElementById("userDashboard");
+        if (dash && !dash.classList.contains("hidden")) {
+          dash.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
       const target = document.getElementById("week-" + view.replace("week", ""));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       else window.scrollTo({ top: 0, behavior: "smooth" });

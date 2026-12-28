@@ -3315,12 +3315,13 @@
             updatedAt: new Date().toISOString()
           }, { merge: true });
         },
-        adminDeleteMealPhoto: async (uid, wNum) => {
+                adminDeleteMealPhoto: async (uid, wNum) => {
           await dbMod.updateDoc(dbMod.doc(db, "fast21Participants", uid), {
             [`weeklyMeals.${wNum}.photo`]: dbMod.deleteField(),
             updatedAt: new Date().toISOString()
           });
         }
+      };
 
       // Load public fast config (1 Firestore read total!)
       try {

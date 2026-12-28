@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v124";
+const APP_CACHE = "selah-app-v125";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -140,16 +140,24 @@ async function cacheFirst(event, req, cacheName) {
 
 async function networkFirst(event, req, cacheName) {
   const cache = await caches.open(cacheName);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
   try {
-    const res = await fetch(req, { cache: "no-cache" });
+    const res = await fetch(req, { cache: "no-cache", signal: controller.signal });
+    clearTimeout(timer);
     if (canStore(res, false)) {
       const copy = res.clone();
       try { event.waitUntil(cache.put(req, copy).catch(() => {})); } catch (err) {}
     }
     return res;
   } catch (err) {
+    clearTimeout(timer);
     const cached = await cache.match(req, { ignoreSearch: true });
     if (cached) return cached;
+    if (req.mode === "navigate") {
+      const fallback = await cache.match("./index.html");
+      if (fallback) return fallback;
+    }
     throw err;
   }
 }

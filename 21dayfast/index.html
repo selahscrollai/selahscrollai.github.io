@@ -1485,6 +1485,13 @@
     </div>
   </div>
 
+  <!-- LIGHTWEIGHT BOOT LOADER (shown while Firebase checks sign-in) -->
+  <div id="bootLoader" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;">
+    <div style="font-size:38px;">🥗</div>
+    <div style="font-family:var(--serif);font-size:19px;font-weight:700;color:var(--text);">Loading 21-Day Fast…</div>
+    <div style="font-size:13px;color:var(--muted);">Checking your account</div>
+  </div>
+
   <!-- STANDALONE SIGN-IN GATE (ONLY thing shown after intro until signed in) -->
   <div id="authGateScreen" class="hidden">
     <div class="auth-gate-card">
@@ -2088,6 +2095,8 @@
 
     // ==================== AUTH UI ====================
     function updateAuthUI() {
+      const bootLoader = document.getElementById("bootLoader");
+      if (bootLoader) bootLoader.classList.add("hidden");
       const signedIn = Boolean(currentUser);
       const isAdmin = signedIn && currentUser.uid === ADMIN_UID;
       const gateScreen = document.getElementById("authGateScreen");

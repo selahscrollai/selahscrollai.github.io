@@ -1634,8 +1634,12 @@
             <button type="button" class="btn btn-green btn-sm" onclick="adminSetWeekLock(3, true)">Unlock W3</button>
             <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(1, false)">Lock W1</button>
             <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(2, false)">Lock W2</button>
-            <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(3, false)">Lock W3</button>
+                        <button type="button" class="btn btn-sm" onclick="adminSetWeekLock(3, false)">Lock W3</button>
           </div>
+          <label class="toggle-row" style="margin-top:12px;">
+            <input type="checkbox" id="admBypassDateLock" />
+            <span>Allow Early Preview (let everyone see unlocked recipes before their scheduled date)</span>
+          </label>
         </div>
 
         <div class="admin-card">
@@ -2040,12 +2044,16 @@
       return Boolean(currentUser && currentUser.uid === ADMIN_UID);
     }
 
+        function isDateLockBypassed() {
+      return Boolean(fastConfig && fastConfig.settings && fastConfig.settings.bypassDateLock);
+    }
+
     function isDayUnlockedForViewer(dayNum) {
       const n = Number(dayNum);
       const d = fastConfig.days && fastConfig.days[String(n)];
       if (!d) return false;
       if (isAdminUser()) return true;
-      return Boolean(d.unlocked) && n <= getCurrentFastDayNumber();
+      return Boolean(d.unlocked) && (isDateLockBypassed() || n <= getCurrentFastDayNumber());
     }
 
     function isWeekUnlockedForViewer(wNum) {
@@ -2054,7 +2062,7 @@
       if (!wCfg) return false;
       if (isAdminUser()) return true;
       const weekStartDay = ((w - 1) * 7) + 1;
-      return Boolean(wCfg.unlocked) && getCurrentFastDayNumber() >= weekStartDay;
+      return Boolean(wCfg.unlocked) && (isDateLockBypassed() || getCurrentFastDayNumber() >= weekStartDay);
     }
 
     function isWeekCompleted(wNum) {
@@ -2143,11 +2151,9 @@
       adminSec.classList.remove("active");
       if (profileSec) profileSec.classList.remove("active");
       weeksWrap.classList.remove("hidden");
-      if (homeHeader) homeHeader.classList.remove("hidden");
+            if (homeHeader) homeHeader.classList.toggle("hidden", view !== "week1");
       renderWeeks();
-      const target = document.getElementById("week-" + view.replace("week", ""));
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
 
@@ -2617,12 +2623,12 @@
         showToast("Please sign in or create an account to check in.");
         return;
       }
-      if (!isDayUnlockedForViewer(dayNum)) {
+            if (!isDayUnlockedForViewer(dayNum) || (!isAdminUser() && dayNum > getCurrentFastDayNumber())) {
         const d = fastConfig.days && fastConfig.days[String(dayNum)];
         const msg = !d || !d.unlocked
           ? `Day ${dayNum} is not available yet.`
           : dayNum > getCurrentFastDayNumber()
-            ? `Day ${dayNum} unlocks on ${formatFastDate(dayNum)}.`
+            ? `Check-in for Day ${dayNum} opens on ${formatFastDate(dayNum)}.`
             : `Day ${dayNum} is not yet released.`;
         showToast(msg);
         return;
@@ -2981,7 +2987,25 @@
       document.getElementById("admPtsDay").value = String(PTS_PER_DAY);
       document.getElementById("admPtsQuestion").value = String(PTS_PER_QUESTION);
       document.getElementById("admDatePillInput").value = s.datePill || document.getElementById("heroDatePill")?.textContent || "🥗 January 1–21, 2027 • 3 Weeks";
-      document.getElementById("admFastSubInput").value = s.heroSub || document.getElementById("heroSubText")?.textContent.trim() || "";
+            document.getElementById("admFastSubInput").value = s.heroSub || document.getElementById("heroSubText")?.textContent.trim() || "";
+      const bypassEl = document.getElementById("admBypassDateLock");
+      if (bypassEl) bypassEl.checked = Boolean(s.bypassDateLock);
+    }
+
+    const admBypassEl = document.getElementById("admBypassDateLock");
+    if (admBypassEl) {
+      admBypassEl.addEventListener("change", async () => {
+        if (!currentUser || currentUser.uid !== ADMIN_UID || !fb) return;
+        fastConfig.settings = { ...(fastConfig.settings || {}), bypassDateLock: admBypassEl.checked };
+        try {
+          await fb.saveConfig(fastConfig);
+          renderWeeks();
+          showToast(admBypassEl.checked ? "Early preview turned ON for all unlocked days." : "Date lock restored (Jamaica time).");
+        } catch (e) {
+          admBypassEl.checked = !admBypassEl.checked;
+          showToast("Save failed: check Firestore rules.");
+        }
+      });
     }
 
     document.getElementById("admSaveSettingsBtn").addEventListener("click", async () => {
@@ -2992,7 +3016,7 @@
       const heroSub = document.getElementById("admFastSubInput").value.trim();
       PTS_PER_DAY = dPts;
       PTS_PER_QUESTION = qPts;
-      fastConfig.settings = { ptsPerDay: dPts, ptsPerQuestion: qPts, datePill, heroSub };
+            fastConfig.settings = { ...(fastConfig.settings || {}), ptsPerDay: dPts, ptsPerQuestion: qPts, datePill, heroSub };
       try {
         await fb.saveConfig(fastConfig);
         applyFastSettingsUI();

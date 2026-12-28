@@ -3027,7 +3027,8 @@
         const dTitle = item.day ? ((fastConfig.days[String(item.day)] && fastConfig.days[String(item.day)].title) || `Day ${item.day}`) : "Not selected";
         return `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;">
           <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">Week ${wNum} • ${item.day ? `Day ${item.day}: ${escapeHtml(dTitle)}` : "No day selected"}</div>
-          ${validPhoto ? `<img src="${escapeHtml(item.photo)}" alt="Week ${wNum} favorite meal" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />` : `<div style="font-size:12.5px;color:var(--muted);">No valid photo uploaded</div>`}
+                    ${validPhoto ? `<img src="${escapeHtml(item.photo)}" alt="Week ${wNum} favorite meal" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />
+          <div style="margin-top:8px;"><button type="button" class="btn btn-danger btn-sm" data-admin-del-photo="${wNum}">Delete Photo</button></div>` : `<div style="font-size:12.5px;color:var(--muted);">No valid photo uploaded</div>`}
         </div>`;
       }).join("");
 
@@ -3049,6 +3050,21 @@
           ${u.inFast ? `<button type="button" class="btn btn-danger btn-sm" id="uamResetBtn">Reset Progress</button>` : ""}
         </div>
       `;
+            document.querySelectorAll("[data-admin-del-photo]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const wNum = btn.dataset.adminDelPhoto;
+          try {
+            await fb.adminDeleteMealPhoto(u.uid, wNum);
+            if (u.weeklyMeals && u.weeklyMeals[String(wNum)]) {
+              delete u.weeklyMeals[String(wNum)].photo;
+            }
+            openUserActivityModal(u);
+            showToast(`Deleted Week ${wNum} meal photo.`);
+          } catch (e) {
+            showToast("Could not delete photo. Check Firestore rules.");
+          }
+        });
+      });
       const resetBtn = document.getElementById("uamResetBtn");
       if (resetBtn) {
         resetBtn.addEventListener("click", async () => {
@@ -3289,7 +3305,7 @@
             await dbMod.updateDoc(dbMod.doc(db, "users", uid), { displayName: newName });
           } catch (e) {}
         },
-        adminResetParticipant: async (uid, displayName) => {
+                adminResetParticipant: async (uid, displayName) => {
           await dbMod.setDoc(dbMod.doc(db, "fast21Participants", uid), {
             displayName,
             checkIns: [],
@@ -3299,8 +3315,13 @@
             totalScore: 0,
             updatedAt: new Date().toISOString()
           }, { merge: true });
+        },
+        adminDeleteMealPhoto: async (uid, wNum) => {
+          await dbMod.updateDoc(dbMod.doc(db, "fast21Participants", uid), {
+            [`weeklyMeals.${wNum}.photo`]: dbMod.deleteField(),
+            updatedAt: new Date().toISOString()
+          });
         }
-      };
 
       // Load public fast config (1 Firestore read total!)
       try {

@@ -2251,8 +2251,44 @@
             qCard.appendChild(qEl);
           });
         }
-
         block.appendChild(qCard);
+
+        // Weekly Favorite Meal Photo Upload (compressed on-phone → saved privately in Firestore)
+        const favMap = participantData.weeklyMeals || {};
+        const fav = favMap[String(wNum)] || {};
+        const favPhotoOk = typeof fav.photo === "string" && fav.photo.startsWith("data:image/jpeg;base64,");
+        const favCard = document.createElement("div");
+        favCard.className = "quiz-card";
+        favCard.style.marginTop = "14px";
+        const dayOpts = meta.days.map(dNum => {
+          const dt = (fastConfig.days[String(dNum)] && fastConfig.days[String(dNum)].title) || `Day ${dNum}`;
+          return `<option value="${dNum}" ${Number(fav.day) === dNum ? "selected" : ""}>Day ${dNum} — ${escapeHtml(dt)}</option>`;
+        }).join("");
+        favCard.innerHTML = `
+          <div class="quiz-head">
+            <h3>📸 Week ${wNum} Favorite Meal</h3>
+            <span class="badge ${favPhotoOk ? "badge-done" : "badge-open"}">${favPhotoOk ? "Uploaded ✓" : "Optional"}</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">
+            Share 1 photo of your favorite meal from Week ${wNum} and pick which day's recipe you made. Photos are compressed on your phone first (targeting ~90 KB) and protected by Firestore rules so only you and the admin can view them.
+          </p>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="favDaySelect-${wNum}">Which day's recipe did you make?</label>
+            <select id="favDaySelect-${wNum}" data-fav-day="${wNum}">
+              <option value="">Select a recipe day...</option>
+              ${dayOpts}
+            </select>
+          </div>
+          ${favPhotoOk ? `<img src="${escapeHtml(fav.photo)}" alt="Week ${wNum} favorite meal" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--border);margin-bottom:10px;" />` : ""}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label class="btn btn-green btn-sm adm-upload-btn" for="favPhotoInput-${wNum}">
+              ${favPhotoOk ? "📷 Replace Photo" : "📷 Upload Favorite Meal Photo"}
+            </label>
+            <input type="file" id="favPhotoInput-${wNum}" data-fav-file="${wNum}" accept="image/*" class="hidden" />
+            ${favPhotoOk ? `<button type="button" class="btn btn-danger btn-sm" data-fav-remove="${wNum}">Remove</button>` : ""}
+          </div>
+        `;
+        block.appendChild(favCard);
 
         // Prev / Next Week Navigation
         const navBar = document.createElement("div");
@@ -2279,8 +2315,122 @@
           Number(btn.dataset.opt)
         ));
       });
-      wrap.querySelectorAll("[data-goto-week]").forEach(btn => {
+            wrap.querySelectorAll("[data-goto-week]").forEach(btn => {
         btn.addEventListener("click", () => switchView("week" + btn.dataset.gotoWeek));
+      });
+      wrap.querySelectorAll("[data-fav-day]").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          if (!currentUser || !fb) return;
+          const wNum = sel.dataset.favDay;
+          if (!participantData.weeklyMeals) participantData.weeklyMeals = {};
+          const hadPrev = Object.prototype.hasOwnProperty.call(participantData.weeklyMeals, wNum);
+          const prev = hadPrev ? { ...participantData.weeklyMeals[wNum] } : null;
+          participantData.weeklyMeals[wNum] = { ...(prev || {}), day: sel.value ? Number(sel.value) : null, updatedAt: new Date().toISOString() };
+          try {
+            await fb.saveParticipant(currentUser.uid, participantData);
+            showToast(`Week ${wNum} favorite day saved!`);
+          } catch (e) {
+            if (hadPrev) participantData.weeklyMeals[wNum] = prev;
+            else delete participantData.weeklyMeals[wNum];
+            sel.value = prev && prev.day ? String(prev.day) : "";
+            showToast("Could not save favorite day.");
+          }
+        });
+      });
+      wrap.querySelectorAll("[data-fav-file]").forEach(inp => {
+        inp.addEventListener("change", async () => {
+          const file = inp.files && inp.files[0];
+          if (!file || !currentUser || !fb) return;
+          if (!String(file.type || "").startsWith("image/")) {
+            showToast("Please pick an image file.");
+            inp.value = "";
+            return;
+          }
+          const wNum = inp.dataset.favFile;
+          const daySel = document.getElementById("favDaySelect-" + wNum);
+          if (!participantData.weeklyMeals) participantData.weeklyMeals = {};
+          const hadPrev = Object.prototype.hasOwnProperty.call(participantData.weeklyMeals, wNum);
+          const prev = hadPrev ? { ...participantData.weeklyMeals[wNum] } : null;
+          try {
+            showToast("Compressing photo on your phone...");
+            const dataUrl = await compressMealImage(file);
+            if (!dataUrl.startsWith("data:image/jpeg;base64,")) {
+              throw new Error("Unsupported image format.");
+            }
+            participantData.weeklyMeals[wNum] = {
+              photo: dataUrl,
+              day: daySel && daySel.value ? Number(daySel.value) : (prev && prev.day ? prev.day : null),
+              updatedAt: new Date().toISOString()
+            };
+            const combinedSize = JSON.stringify(participantData.weeklyMeals).length;
+            if (combinedSize > 650000) {
+              throw new Error("Combined meal photos exceed the storage limit. Try replacing with a smaller photo.");
+            }
+            await fb.saveParticipant(currentUser.uid, participantData);
+            renderWeeks();
+            showToast(`Week ${wNum} favorite meal photo saved!`);
+          } catch (err) {
+            if (hadPrev) participantData.weeklyMeals[wNum] = prev;
+            else delete participantData.weeklyMeals[wNum];
+            showToast(err && err.message ? err.message : "Could not upload photo.");
+          }
+          inp.value = "";
+        });
+      });
+      wrap.querySelectorAll("[data-fav-remove]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser || !fb) return;
+          const wNum = btn.dataset.favRemove;
+          if (!participantData.weeklyMeals) participantData.weeklyMeals = {};
+          const hadPrev = Object.prototype.hasOwnProperty.call(participantData.weeklyMeals, wNum);
+          const prev = hadPrev ? { ...participantData.weeklyMeals[wNum] } : null;
+          delete participantData.weeklyMeals[wNum];
+          try {
+            await fb.saveParticipant(currentUser.uid, participantData);
+            renderWeeks();
+            showToast(`Week ${wNum} photo removed.`);
+          } catch (e) {
+            if (hadPrev) participantData.weeklyMeals[wNum] = prev;
+            showToast("Could not remove photo.");
+          }
+        });
+      });
+    }
+
+    function compressMealImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            const MAX = 720;
+            let w = img.width, h = img.height;
+            if (w > MAX || h > MAX) {
+              if (w >= h) { h = Math.round((h * MAX) / w); w = MAX; }
+              else { w = Math.round((w * MAX) / h); h = MAX; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const qualities = [0.65, 0.55, 0.45, 0.35, 0.28];
+            let out = "";
+            for (const q of qualities) {
+              out = canvas.toDataURL("image/jpeg", q);
+              if (out.length <= 120000) break;
+            }
+            if (out.length > 180000) {
+              reject(new Error("Image is still too large after compressing. Try a smaller photo."));
+              return;
+            }
+            resolve(out);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
       });
     }
 
@@ -2869,11 +3019,25 @@
         </div>`;
       }).join("");
 
+            const wm = u.weeklyMeals || {};
+      const mealsHtml = [1, 2, 3].map(wNum => {
+        const item = wm[String(wNum)];
+        if (!item || (!item.photo && !item.day)) return "";
+        const validPhoto = typeof item.photo === "string" && item.photo.startsWith("data:image/jpeg;base64,");
+        const dTitle = item.day ? ((fastConfig.days[String(item.day)] && fastConfig.days[String(item.day)].title) || `Day ${item.day}`) : "Not selected";
+        return `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">Week ${wNum} • ${item.day ? `Day ${item.day}: ${escapeHtml(dTitle)}` : "No day selected"}</div>
+          ${validPhoto ? `<img src="${escapeHtml(item.photo)}" alt="Week ${wNum} favorite meal" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />` : `<div style="font-size:12.5px;color:var(--muted);">No valid photo uploaded</div>`}
+        </div>`;
+      }).join("");
+
       document.getElementById("uamBody").innerHTML = `
         <div class="modal-section-title">Daily Check-Ins (${checkSet.size}/21)</div>
         <div class="activity-days-grid">${daysGridHtml}</div>
         <div class="modal-section-title">Weekly Answers (${calcQuestionsCount(wa)}/6)</div>
         ${weeksHtml}
+        <div class="modal-section-title">Favorite Meal Photos</div>
+        ${mealsHtml || `<div style="font-size:13px;color:var(--muted);">No meal photos uploaded yet.</div>`}
         <div style="margin-top:12px;font-size:12.5px;color:var(--muted);">
           Last activity: ${u.updatedAt ? escapeHtml(new Date(u.updatedAt).toLocaleString()) : "Has not checked in yet"}
         </div>
@@ -3070,7 +3234,8 @@
             displayName: data.displayName || currentUser?.displayName || (currentUser?.email || "Participant").split("@")[0],
             checkIns: data.checkIns || [],
             checkInCount: daysCount,
-            weeklyAnswers: wa,
+                        weeklyAnswers: wa,
+            weeklyMeals: data.weeklyMeals || {},
             questionsAnswered: qCount,
             totalScore,
             updatedAt: new Date().toISOString()
@@ -3103,7 +3268,8 @@
               displayName: data.displayName || existing.displayName || "",
               email: data.email || existing.email || "",
               checkIns: Array.isArray(data.checkIns) ? data.checkIns : [],
-              weeklyAnswers: data.weeklyAnswers || {},
+                            weeklyAnswers: data.weeklyAnswers || {},
+              weeklyMeals: data.weeklyMeals || {},
               questionsAnswered: data.questionsAnswered || 0,
               totalScore: data.totalScore || 0,
               inFast: true,
@@ -3159,9 +3325,9 @@
         if (user) {
           try {
             const p = await fb.loadParticipant(user.uid);
-            participantData = p
-              ? { displayName: p.displayName || user.displayName || "", checkIns: p.checkIns || [], weeklyAnswers: p.weeklyAnswers || {} }
-              : { displayName: user.displayName || (user.email || "Participant").split("@")[0], checkIns: [], weeklyAnswers: {} };
+                        participantData = p
+              ? { displayName: p.displayName || user.displayName || "", checkIns: p.checkIns || [], weeklyAnswers: p.weeklyAnswers || {}, weeklyMeals: p.weeklyMeals || {} }
+              : { displayName: user.displayName || (user.email || "Participant").split("@")[0], checkIns: [], weeklyAnswers: {}, weeklyMeals: {} };
           } catch (e) {
             participantData = { displayName: user.displayName || "", checkIns: [], weeklyAnswers: {} };
           }

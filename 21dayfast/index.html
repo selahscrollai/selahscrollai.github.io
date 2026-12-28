@@ -1449,7 +1449,7 @@
       <div class="intro-seg"><div class="intro-seg-fill"></div></div>
       <div class="intro-seg"><div class="intro-seg-fill"></div></div>
     </div>
-    
+    <button type="button" class="intro-skip" id="introSkipBtn" style="top:calc(34px + env(safe-area-inset-top, 0px));z-index:3;">Skip</button>
     <div class="intro-stage">
       <div class="intro-slide active" data-intro="0">
         <div class="intro-icon">🥗</div>
@@ -2179,7 +2179,7 @@
           if (!isUnlocked) {
             imgHtml = `<div class="day-placeholder"><span>🔒</span>Unlocks with next batch</div>`;
           } else if (firstImg) {
-            imgHtml = `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(firstImgObj.alt || d.title)}" loading="lazy" />`;
+            imgHtml = `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(firstImgObj.alt || d.title)}" loading="lazy" onerror="this.style.display='none';var p=document.createElement('div');p.className='day-placeholder';p.innerHTML='<span>🥗</span>Photo coming soon';this.parentNode.appendChild(p);" />`;
             if (imgs.length > 1) imgHtml += `<span class="day-multi-badge">${imgs.length} photos</span>`;
           } else {
             imgHtml = `<div class="day-placeholder"><span>🥗</span>Recipe photo coming soon</div>`;
@@ -2469,6 +2469,7 @@
           const img = document.createElement("img");
           img.src = resolveImageUrl(imgObj.src);
           img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
+          img.onerror = () => { img.remove(); };
           gallery.appendChild(img);
         });
         ingWrap.innerHTML = mealDefs.map(m => {
@@ -2477,7 +2478,7 @@
           const hasAny = mealImgs.length || md.title || (md.ingredients && md.ingredients.length) || (md.steps && md.steps.length);
           if (!hasAny) return "";
           const imgsHtml = mealImgs.map((imgObj, i) =>
-            `<img src="${escapeHtml(resolveImageUrl(imgObj.src))}" alt="${escapeHtml(imgObj.alt || `${m.label} photo ${i + 1}`)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin:6px 0;" />`
+            `<img src="${escapeHtml(resolveImageUrl(imgObj.src))}" alt="${escapeHtml(imgObj.alt || `${m.label} photo ${i + 1}`)}" onerror="this.remove();" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin:6px 0;" />`
           ).join("");
           return `
             <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;">
@@ -2494,6 +2495,7 @@
           const img = document.createElement("img");
           img.src = resolveImageUrl(imgObj.src);
           img.alt = imgObj.alt || `${d.title} photo ${idx + 1}`;
+          img.onerror = () => { img.remove(); };
           gallery.appendChild(img);
         });
         ingWrap.innerHTML = (d.ingredients && d.ingredients.length)
@@ -2523,57 +2525,70 @@
 
     // ==================== MUTATIONS (AUTH-GATED) ====================
     async function toggleCheckIn(dayNum) {
-            if (!currentUser) {
+      if (!currentUser) {
         showToast("Please sign in or create an account to check in.");
         return;
       }
-      const list = new Set(Array.isArray(participantData.checkIns) ? participantData.checkIns : []);
+      const prevCheckIns = Array.isArray(participantData.checkIns) ? [...participantData.checkIns] : [];
+      const list = new Set(prevCheckIns);
       const added = !list.has(dayNum);
       if (added) list.add(dayNum); else list.delete(dayNum);
       participantData.checkIns = Array.from(list).sort((a, b) => a - b);
       updateAuthUI();
       if (fb) {
         try {
+          showToast("Saving...");
           await fb.saveParticipant(currentUser.uid, participantData);
           const wkNum = Math.ceil(dayNum / 7);
-          if (added && isWeekCompleted(wkNum) && wkNum < 3) {
+          if (added && isWeekCompleted(1) && isWeekCompleted(2) && isWeekCompleted(3)) {
+            showToast("Congratulations! You completed the 21-Day Plant-Based Fast!");
+          } else if (added && isWeekCompleted(wkNum) && wkNum < 3) {
             showToast(`Week ${wkNum} completed! Moving to Week ${wkNum + 1}...`);
             setTimeout(() => switchView("week" + (wkNum + 1)), 900);
           } else {
             showToast(added ? `Day ${dayNum} checked in! +${PTS_PER_DAY} pts` : `Day ${dayNum} check-in removed.`);
           }
         } catch (e) {
-          showToast("Couldn't save check-in. Please check Firestore rules.");
+          participantData.checkIns = prevCheckIns;
+          updateAuthUI();
+          showToast("Couldn't save check-in. Check your connection and try again.");
         }
       }
     }
 
     async function submitWeeklyAnswer(wNum, qIdx, optIdx) {
-            if (!currentUser) {
+      if (!currentUser) {
         showToast("Please sign in or create an account to answer questions.");
         return;
       }
       if (!participantData.weeklyAnswers) participantData.weeklyAnswers = {};
       const wk = String(wNum);
+      const hadWeek = Object.prototype.hasOwnProperty.call(participantData.weeklyAnswers, wk);
+      const prevWeek = hadWeek ? { ...participantData.weeklyAnswers[wk] } : null;
       if (!participantData.weeklyAnswers[wk]) participantData.weeklyAnswers[wk] = {};
       const isNew = participantData.weeklyAnswers[wk]["q" + qIdx] === undefined;
       participantData.weeklyAnswers[wk]["q" + qIdx] = optIdx;
       updateAuthUI();
       if (fb) {
         try {
+          showToast("Saving...");
           await fb.saveParticipant(currentUser.uid, participantData);
-          if (isWeekCompleted(wNum) && wNum < 3) {
+          if (isWeekCompleted(1) && isWeekCompleted(2) && isWeekCompleted(3)) {
+            showToast("Congratulations! You completed the 21-Day Plant-Based Fast!");
+          } else if (isWeekCompleted(wNum) && wNum < 3) {
             showToast(`Week ${wNum} completed! Moving to Week ${wNum + 1}...`);
             setTimeout(() => switchView("week" + (wNum + 1)), 900);
           } else {
             showToast(isNew ? `Answer saved! +${PTS_PER_QUESTION} pts` : "Answer updated!");
           }
         } catch (e) {
-          showToast("Couldn't save answer. Please check Firestore rules.");
+          if (hadWeek) participantData.weeklyAnswers[wk] = prevWeek;
+          else delete participantData.weeklyAnswers[wk];
+          updateAuthUI();
+          showToast("Couldn't save answer. Check your connection and try again.");
         }
       }
     }
-
     // ==================== ADMIN PANEL ====================
     const admDaySelect = document.getElementById("admDaySelect");
     for (let i = 1; i <= 21; i++) {
@@ -3139,9 +3154,17 @@
     (function runFastIntro() {
       const overlay = document.getElementById("fastIntroOverlay");
       if (!overlay) return;
+      const INTRO_SEEN_KEY = "selah_fast21_intro_seen_v1";
+      try {
+        if (localStorage.getItem(INTRO_SEEN_KEY) === "1") {
+          overlay.style.display = "none";
+          return;
+        }
+      } catch (e) {}
       const slides = Array.from(overlay.querySelectorAll(".intro-slide"));
       const dots = Array.from(overlay.querySelectorAll(".intro-dot"));
       const nextBtn = document.getElementById("introNextBtn");
+      const skipBtn = document.getElementById("introSkipBtn");
       const SLIDE_MS = 3300;
       let idx = 0;
       let timer = null;
@@ -3151,11 +3174,12 @@
         if (finished) return;
         finished = true;
         if (timer) clearTimeout(timer);
+        try { localStorage.setItem(INTRO_SEEN_KEY, "1"); } catch (e) {}
         overlay.classList.add("fade-out");
         document.body.style.overflow = "";
         setTimeout(() => { overlay.style.display = "none"; }, 700);
       }
-
+      if (skipBtn) skipBtn.addEventListener("click", finishIntro);
       function showSlide(nextIdx) {
         idx = nextIdx;
         slides.forEach((s, i) => {

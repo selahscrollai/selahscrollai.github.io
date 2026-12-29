@@ -12,11 +12,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Join the 21-Day Plant-Based Fast on SelahScroll AI — January 1–21. Daily plant-based recipes, check-in tracking, weekly check-in questions, and personal progress scoring." />
+  <link rel="canonical" href="https://selahscrollai.github.io/21dayfast/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://selahscrollai.github.io/21dayfast/">
+<meta property="og:title" content="21-Day Plant-Based Fast (Jan 1–21)">
+<meta property="og:description" content="Daily plant-based recipes, check-ins and weekly reflections, inspired by Daniel 1.">
+<meta property="og:image" content="https://selahscrollai.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="21-Day Plant-Based Fast" />
-  <link rel="icon" type="image/png" href="../icon-192.png" />
+    <link rel="icon" type="image/png" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="../icon-192.png" />
+  <link rel="manifest" href="../manifest.json" />
   <title>21-Day Plant-Based Fast (Jan 1–21) — SelahScroll AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1516,10 +1525,11 @@
           <input type="password" id="authPassword" placeholder="At least 6 characters" />
         </div>
         <div id="authError" style="color:var(--rose);font-size:13px;min-height:18px;text-align:center;"></div>
-        <div style="display:flex;gap:8px;">
+                <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-gold" id="emailSignInBtn" style="flex:1;">Sign In</button>
           <button type="button" class="btn" id="emailSignUpBtn" style="flex:1;">Create Account</button>
         </div>
+        <button type="button" id="forgotPassBtn" style="background:none;border:0;color:var(--green);font-size:13px;font-weight:600;padding:4px 0;text-align:center;cursor:pointer;">Forgot password?</button>
       </div>
     </div>
   </div>
@@ -3523,6 +3533,18 @@
           showToast("Signed in! Ready for the 21-Day Fast.");
         } catch (e) {
           errEl.textContent = e.message || "Google sign-in failed.";
+        }
+      });
+
+            document.getElementById("forgotPassBtn").addEventListener("click", async () => {
+        errEl.textContent = "";
+        const email = document.getElementById("authEmail").value.trim();
+        if (!email) { errEl.textContent = "Enter your email above first, then tap Forgot password?"; return; }
+        try {
+          await authMod.sendPasswordResetEmail(auth, email);
+          showToast("Password reset link sent! Check your email.");
+        } catch (e) {
+          errEl.textContent = e.message || "Could not send reset email.";
         }
       });
 

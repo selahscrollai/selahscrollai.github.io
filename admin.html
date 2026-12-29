@@ -692,6 +692,7 @@
       measurementId: "G-DMS96S85TD"
     };
 
+    const ADMIN_UID = "YGFNuCISZzbobdcYbErUnJyHhGL2";
     const LIVE_APP_URL = "https://selahscrollai.github.io/";
     const WORKER_URL = "https://selahscroll.activelifestyle321.workers.dev";
     const LOCAL_LOG_KEY = "selah-admin-audit-log-v1";
@@ -1339,16 +1340,21 @@
     const fetchUsers = (loadMore = false) => fetchCollectionPage("users", "updatedAt", loadMore);
 
     async function loadAllData() {
-      if (!state.user) return;
+      if (!state.user || state.user.uid !== ADMIN_UID) {
+        state.reviews = [];
+        state.suggestions = [];
+        state.users = [];
+        document.getElementById("denied-email").textContent = state.user?.email || "this account";
+        showView("denied");
+        return;
+      }
+
       const refreshIcon = document.getElementById("refresh-icon");
       if (refreshIcon) {
         refreshIcon.classList.remove("spin-once");
         void refreshIcon.offsetWidth;
         refreshIcon.classList.add("spin-once");
       }
-
-      showView("dashboard");
-      renderDashboard();
 
       const results = await Promise.allSettled([
         fetchReviews(false),
@@ -1357,20 +1363,28 @@
         fetchBroadcast()
       ]);
 
-      const allDenied = results.every(
+      const usersDenied =
+        results[2].status === "rejected" &&
+        results[2].reason &&
+        results[2].reason.code === "permission-denied";
+
+      const coreAllDenied = results.slice(0, 3).every(
         r => r.status === "rejected" && r.reason && r.reason.code === "permission-denied"
       );
 
-      if (allDenied) {
+      if (coreAllDenied || usersDenied) {
+        state.reviews = [];
+        state.suggestions = [];
+        state.users = [];
         document.getElementById("denied-email").textContent = state.user.email || "this account";
         showView("denied");
         return;
       }
 
       state.lastUpdatedAt = Date.now();
+      showView("dashboard");
       renderDashboard();
     }
-
     // Service Health Probes
     async function probeLiveApp() {
       state.probes.liveApp = { status: "checking", latencyMs: null, checkedAt: Date.now(), note: "" };
@@ -3225,6 +3239,15 @@
         state.suggestions = [];
         state.users = [];
         showView("auth");
+      } else if (user.uid !== ADMIN_UID) {
+        if (idleTimer) clearTimeout(idleTimer);
+        state.reviews = [];
+        state.suggestions = [];
+        state.users = [];
+        document.getElementById("admin-user-label").textContent = "";
+        document.getElementById("admin-avatar-desktop").textContent = "!";
+        document.getElementById("denied-email").textContent = user.email || "this account";
+        showView("denied");
       } else {
         const label = user.email || user.uid;
         document.getElementById("admin-user-label").textContent = label;

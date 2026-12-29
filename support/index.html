@@ -6,8 +6,29 @@
   <meta name="description" content="Help keep SelahScroll AI growing — support hosting, AI Bible study tools, voice narration, and free Scripture access for everyone." />
   <link rel="canonical" href="https://selahscrollai.github.io/support/" />
   <link rel="icon" type="image/png" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="../icon-192.png" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#09090b" />
-  <title>Support — SelahScroll AI</title>
+  <title>Support SelahScroll AI — Keep Free Bible Study Alive</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SelahScroll AI" />
+  <meta property="og:title" content="Support SelahScroll AI — Keep Free Bible Study Alive" />
+  <meta property="og:description" content="Help keep Scripture, Ask Selah AI, and voice narration free for everyone. Give privately via PayPal, Ko-fi, or direct transfer." />
+  <meta property="og:url" content="https://selahscrollai.github.io/support/" />
+  <meta property="og:image" content="https://selahscrollai.github.io/icon-192.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Support SelahScroll AI" />
+  <meta name="twitter:description" content="Support free Bible study tools, Ask Selah AI, and voice narration via PayPal, Ko-fi, or direct transfer." />
+  <meta name="twitter:image" content="https://selahscrollai.github.io/icon-192.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Support SelahScroll AI",
+    "url": "https://selahscrollai.github.io/support/",
+    "description": "Voluntary support page for SelahScroll AI to cover hosting, AI Bible study tools, voice narration, and free Scripture access."
+  }
+  </script>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SX9QNRF77P"></script>
   <script>
@@ -1229,6 +1250,105 @@
         padding: 14px 16px;
       }
     }
+  /* INSTANT GIVE CARD (PAYPAL & KO-FI) */
+    .instant-card {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12), transparent 46%),
+        radial-gradient(circle at 10% 90%, rgba(245, 196, 81, 0.12), transparent 46%),
+        var(--surface);
+      border: 1.5px solid rgba(245, 196, 81, 0.42);
+      box-shadow: var(--shadow);
+    }
+
+    .instant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+
+    .instant-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--heading);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .instant-chip:hover { border-color: var(--gold); }
+
+    .instant-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09090b;
+    }
+
+    .instant-hint {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .instant-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 11px;
+    }
+
+    .btn-paypal,
+    .btn-kofi {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-paypal {
+      background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 112, 186, 0.3);
+    }
+
+    .btn-kofi {
+      background: linear-gradient(135deg, #ff5e5b 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 94, 91, 0.28);
+    }
+
+    .btn-paypal:hover,
+    .btn-kofi:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .instant-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-frame-spin,
+      .hero-orb,
+      .hero-emblem,
+      .btn-primary::after {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1264,8 +1384,8 @@
           “Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.” <span style="font-style:normal;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12.5px;white-space:nowrap;">— <strong>2 Corinthians 9:7</strong></span>
         </div>
         <div class="hero-actions" style="margin-bottom:0;">
-          <a href="#support-form" class="btn-primary"><span>💛</span><span>Support the Mission →</span></a>
-          <a href="#support-tiers" class="btn-secondary"><span>✨</span><span>Explore Tiers ↓</span></a>
+          <a href="#instant-give" class="btn-primary"><span>💛</span><span>Give Instantly →</span></a>
+          <a href="#support-tiers" class="btn-secondary"><span>✨</span><span>Monthly Tiers ↓</span></a>
         </div>
       </section>
     </div>
@@ -1305,6 +1425,45 @@
           <h3>New Study Features</h3>
           <p>Helps us keep shipping new Bible study programmes, timelines, and learning tools.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- INSTANT & ANONYMOUS GIVING -->
+    <section id="instant-give" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Give Instantly &amp; Privately</h2>
+          <p class="section-sub">Support in seconds with a one-time PayPal contribution, or choose one-time or recurring support on Ko-fi — no SelahScroll login or WhatsApp message required.</p>
+        </div>
+      </div>
+
+      <div class="instant-card">
+        <div class="preview-label" style="margin-bottom:2px;">PayPal one-time amount (USD)</div>
+        <div class="instant-chips" role="group" aria-label="Quick USD gift amounts for PayPal">
+          <button type="button" class="instant-chip" data-usd="5" onclick="selectInstantAmount('5')">$5</button>
+          <button type="button" class="instant-chip active" data-usd="10" onclick="selectInstantAmount('10')">$10</button>
+          <button type="button" class="instant-chip" data-usd="20" onclick="selectInstantAmount('20')">$20</button>
+          <button type="button" class="instant-chip" data-usd="50" onclick="selectInstantAmount('50')">$50</button>
+          <button type="button" class="instant-chip" data-usd="" onclick="selectInstantAmount('')">Any</button>
+        </div>
+        <p class="instant-hint">
+          The amount above applies to <strong>PayPal</strong> (one-time contributions). On <strong>Ko-fi</strong>, you can pick any one-time contribution or recurring subscription directly on their page.
+        </p>
+
+        <div class="instant-actions">
+          <a id="paypal-give-btn" href="https://www.paypal.com/paypalme/TeronBrown1/10USD" target="_blank" rel="noopener noreferrer" class="btn-paypal" onclick="onInstantGive('paypal')">
+            <span>💳</span>
+            <span id="paypal-btn-label">Give $10 via PayPal (One-Time)</span>
+          </a>
+          <a id="kofi-give-btn" href="https://ko-fi.com/selahscrollai" target="_blank" rel="noopener noreferrer" class="btn-kofi" onclick="onInstantGive('kofi')">
+            <span>☕</span>
+            <span>Support on Ko-fi</span>
+          </a>
+        </div>
+
+        <p class="instant-note">
+          🔒 Give quietly anytime — your payment details stay between you and PayPal or Ko-fi. Want a Supporter badge on your SelahScroll profile? Send your account email privately below after giving.
+        </p>
       </div>
     </section>
 
@@ -1365,8 +1524,8 @@
     <section id="support-form" class="section">
       <div class="section-head">
         <div>
-          <h2>Confirm Your Support Privately</h2>
-          <p class="section-sub">Choose your tier and preferred payment method (PayPal coming soon).</p>
+          <h2>Direct Transfer &amp; Supporter Badge</h2>
+          <p class="section-sub">Prefer local bank transfer, Lynk, BPAY, or Western Union? Zero platform fees — request details or confirm privately.</p>
         </div>
       </div>
 
@@ -1794,19 +1953,52 @@
         return;
       }
 
+      trackSupportClick("whatsapp_direct", selectedTier || "unknown", getEffectiveAmount());
       unlockGroupButton();
       const msg = document.getElementById("support-message").value;
       const sep = PERSONAL_WHATSAPP_URL.includes("?") ? "&" : "?";
       window.open(`${PERSONAL_WHATSAPP_URL}${sep}text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
+    const PAYPAL_BASE_URL = "https://www.paypal.com/paypalme/TeronBrown1";
+    let instantAmountUsd = "10";
+
+    function trackSupportClick(method, tier, amount) {
+      try {
+        if (typeof gtag === "function") {
+          gtag("event", "support_click", {
+            method: method,
+            tier: tier || "one_time",
+            amount: amount || "custom"
+          });
+        }
+      } catch (e) {}
+    }
+
+    function selectInstantAmount(amt) {
+      instantAmountUsd = amt;
+      document.querySelectorAll(".instant-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("data-usd") === amt);
+      });
+      const ppBtn = document.getElementById("paypal-give-btn");
+      const ppLabel = document.getElementById("paypal-btn-label");
+      if (ppBtn) ppBtn.href = amt ? `${PAYPAL_BASE_URL}/${amt}USD` : PAYPAL_BASE_URL;
+      if (ppLabel) ppLabel.textContent = amt ? `Give $${amt} via PayPal (One-Time)` : "Give Any Amount via PayPal";
+    }
+
+    function onInstantGive(method) {
+      trackSupportClick(method, method === "kofi" ? "one_time_or_recurring" : "one_time", method === "paypal" && instantAmountUsd ? `$${instantAmountUsd}` : "custom");
+      unlockGroupButton();
+    }
+
     function joinGroup() {
       if (!sentPrivately) {
         const err = document.getElementById("form-error");
-        err.textContent = "Please tap “Send Privately on WhatsApp” first so your support details stay private, then Join Group will unlock.";
+        err.textContent = "Tap PayPal, Ko-fi, or “Send Privately on WhatsApp” first to unlock the community group link.";
         err.classList.add("show");
         return;
       }
+      trackSupportClick("whatsapp_group", "community", "");
       window.open(WHATSAPP_GROUP_URL, "_blank", "noopener,noreferrer");
     }
 

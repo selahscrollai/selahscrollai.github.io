@@ -1444,6 +1444,43 @@
       color: var(--green);
     }
 
+  /* Highlighted ON / gray OFF toggle pill for Series Alerts */
+    .push-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(148,163,184,0.14);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .push-toggle::before {
+      content: "";
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.45);
+      position: relative;
+      display: inline-block;
+      transition: background 0.18s ease;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.85);
+      background-image: radial-gradient(circle at 8px 8px, #fff 5.5px, transparent 6px);
+    }
+    .push-toggle.is-on {
+      background: rgba(52,211,153,0.18);
+      border-color: rgba(52,211,153,0.65);
+      color: #34d399;
+    }
+    .push-toggle.is-on::before {
+      background-color: #10b981;
+      background-image: radial-gradient(circle at 20px 8px, #fff 5.5px, transparent 6px);
+    }
+    .push-toggle:disabled { opacity: 0.6; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -3630,26 +3667,30 @@
         try { localStorage.setItem(PREF_KEY, on ? "1" : "0"); } catch {}
       }
 
+      function applyToggleStyle(el, on) {
+        if (!el) return;
+        el.className = on ? "push-toggle is-on" : "push-toggle";
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+        el.textContent = on ? "ON" : "OFF";
+      }
+
       function renderState(on) {
         if (on) {
           if (titleEl) titleEl.textContent = "🔔 Series Alerts: On";
           if (subEl) subEl.textContent = "You'll get 7:00 AM encouragement Jan 1–21. Turning this off keeps your main SelahScroll alerts active.";
-          btn.textContent = "Turn Off";
-          btn.classList.remove("btn-green");
           if (profileTitleEl) profileTitleEl.textContent = "🔔 7:00 AM Series Alerts: On";
-          if (profileBtn) { profileBtn.textContent = "Turn Off"; profileBtn.classList.remove("btn-green"); }
         } else {
-          if (titleEl) titleEl.textContent = "🔔 Daily Encouragement (7:00 AM)";
-          if (subEl) subEl.textContent = "Optional morning Scripture, reflection, and plant-based meal ideas (separate from your main SelahScroll alerts).";
-          btn.textContent = "Enable Series Alerts";
-          btn.classList.add("btn-green");
-          if (profileTitleEl) profileTitleEl.textContent = "🔔 7:00 AM Series Alerts";
-          if (profileBtn) { profileBtn.textContent = "Enable"; profileBtn.classList.add("btn-green"); }
+          if (titleEl) titleEl.textContent = "🔔 Series Alerts: Turned Off";
+          if (subEl) subEl.textContent = "Tap the toggle to receive optional 7:00 AM Scripture, reflection, and plant-based meal ideas (separate from main alerts).";
+          if (profileTitleEl) profileTitleEl.textContent = "🔔 7:00 AM Series Alerts: Off";
         }
+        applyToggleStyle(btn, on);
+        applyToggleStyle(profileBtn, on);
       }
 
       async function getReg() {
-        return navigator.serviceWorker.register("../sw.js", { scope: "../" });
+        await navigator.serviceWorker.register("../sw.js", { scope: "../" });
+        return navigator.serviceWorker.ready;
       }
 
       renderState(isLocalOn());
@@ -3709,7 +3750,8 @@
           renderState(true);
           showToast("21-day morning encouragement enabled!");
         } catch (err) {
-          showToast("Could not update reminder settings.");
+          console.warn("fast21 push error:", err);
+          showToast("Could not update reminders (" + (err && err.name ? err.name : "error") + ").");
         } finally {
           btn.disabled = false;
         }

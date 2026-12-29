@@ -25,6 +25,7 @@ const SHELL_FILES = [
   "./images/clouds.jpg",
   "./images/badge-96.png",
   "./icon-192.png",
+  "./icon-512.png",
 ];
 const STATIC_HOSTS = new Set([
   "cdn.tailwindcss.com",

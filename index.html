@@ -896,6 +896,28 @@ body.light-mode #ask-selah-drawer {
 #ask-selah-input::placeholder {
   color: var(--ask-text-subtle);
 }
+.push-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.push-toggle.is-on {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
 </style></head>
 <body class="bg-zinc-950 text-zinc-50 text-scale-md">
   <div id="boot-splash" role="status" aria-live="polite">
@@ -1736,12 +1758,13 @@ body.light-mode #ask-selah-drawer {
                 <span class="text-lg">⚙️</span>
                 <div><div class="text-xs font-bold text-white">Reading, Translation &amp; Audio</div><div class="text-[10px] text-zinc-400">Font size, translation &amp; ambient sound</div></div>
               </button>
-                            <button type="button" id="menu-push-btn" onclick="toggleSelahPushReminders()" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/25 text-left transition">
+              <button type="button" id="menu-push-btn" onclick="toggleSelahPushReminders()" aria-pressed="false" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/25 text-left transition">
                 <span class="text-lg">🔔</span>
-                <div>
-                  <div id="menu-push-title" class="text-xs font-bold text-amber-200">Daily Reminders</div>
-                  <div id="menu-push-sub" class="text-[10px] text-zinc-300">Get a calm 9 AM Scripture nudge</div>
+                <div class="min-w-0 flex-1">
+                  <div id="menu-push-title" class="text-xs font-bold text-amber-200">Daily Reminders: Off</div>
+                  <div id="menu-push-sub" class="text-[10px] text-zinc-300">Tap to enable 9 AM Scripture reminders</div>
                 </div>
+                <span id="menu-push-pill" class="push-toggle" aria-hidden="true">OFF</span>
               </button>
               <button type="button" onclick="closeMenuDrawer(); startInteractiveTour();" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-left transition">
                 <span class="text-lg">👋</span>
@@ -11032,10 +11055,53 @@ if (document.getElementById("selah-broadcast-overlay")) return;
 };
     const SELAH_PUSH_WORKER_URL = "https://selahscroll.activelifestyle321.workers.dev";
 
-async function toggleSelahPushReminders() {
+const SELAH_PUSH_KEY = "selah_daily_push_on";
+
+function renderSelahPushUI(isOn) {
+  const btn = document.getElementById("menu-push-btn");
   const titleEl = document.getElementById("menu-push-title");
   const subEl = document.getElementById("menu-push-sub");
+  const pillEl = document.getElementById("menu-push-pill");
 
+  if (btn) btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+  if (pillEl) {
+    pillEl.textContent = isOn ? "ON" : "OFF";
+    pillEl.classList.toggle("is-on", !!isOn);
+  }
+  if (titleEl) titleEl.textContent = isOn ? "Daily Reminders: On" : "Daily Reminders: Off";
+  if (subEl) {
+    subEl.textContent = isOn
+      ? "You're subscribed — tap to turn off"
+      : "Reminders turned off — tap to enable";
+  }
+}
+
+async function syncSelahPushUI() {
+  const saved = localStorage.getItem(SELAH_PUSH_KEY);
+  if (saved === "1") {
+    renderSelahPushUI(true);
+    return;
+  }
+  if (saved === "0") {
+    renderSelahPushUI(false);
+    return;
+  }
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    renderSelahPushUI(false);
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    const isOn = !!sub;
+    localStorage.setItem(SELAH_PUSH_KEY, isOn ? "1" : "0");
+    renderSelahPushUI(isOn);
+  } catch (e) {
+    renderSelahPushUI(false);
+  }
+}
+
+async function toggleSelahPushReminders() {
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
     alert("Push notifications aren't supported here. On iPhone, tap Share → Add to Home Screen first.");
     return;
@@ -11044,40 +11110,44 @@ async function toggleSelahPushReminders() {
   try {
     const reg = await navigator.serviceWorker.ready;
     const existing = await reg.pushManager.getSubscription();
+    const isCurrentlyOn = localStorage.getItem(SELAH_PUSH_KEY) === "1" && !!existing;
 
-    if (existing) {
+    if (isCurrentlyOn) {
       await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/unsubscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ endpoint: existing.endpoint })
       }).catch(() => {});
-      await existing.unsubscribe();
-      if (titleEl) titleEl.textContent = "Daily Reminders";
-      if (subEl) subEl.textContent = "Reminders turned off — tap to enable";
+      localStorage.setItem(SELAH_PUSH_KEY, "0");
+      renderSelahPushUI(false);
       alert("Daily reminders turned off.");
       return;
     }
 
     const permission = await Notification.requestPermission();
     if (permission !== "granted") {
+      renderSelahPushUI(false);
       alert("Notifications are blocked. You can allow them anytime in browser settings.");
       return;
     }
 
-    const cfg = await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/config`).then((r) => r.json());
-    if (!cfg.enabled || !cfg.publicKey) {
-      alert("Reminders aren't configured on the server yet.");
-      return;
+    let sub = existing;
+    if (!sub) {
+      const cfg = await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/config`).then((r) => r.json());
+      if (!cfg.enabled || !cfg.publicKey) {
+        alert("Reminders aren't configured on the server yet.");
+        return;
+      }
+
+      const pad = "=".repeat((4 - (cfg.publicKey.length % 4)) % 4);
+      const raw = atob((cfg.publicKey + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      const appServerKey = Uint8Array.from(raw, (c) => c.charCodeAt(0));
+
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: appServerKey
+      });
     }
-
-    const pad = "=".repeat((4 - (cfg.publicKey.length % 4)) % 4);
-    const raw = atob((cfg.publicKey + pad).replace(/-/g, "+").replace(/_/g, "/"));
-    const appServerKey = Uint8Array.from(raw, (c) => c.charCodeAt(0));
-
-    const sub = await reg.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: appServerKey
-    });
 
     const res = await fetch(`${SELAH_PUSH_WORKER_URL}/api/push/subscribe`, {
       method: "POST",
@@ -11086,14 +11156,17 @@ async function toggleSelahPushReminders() {
     });
 
     if (!res.ok) throw new Error("Subscribe failed");
-    if (titleEl) titleEl.textContent = "Daily Reminders: On";
-    if (subEl) subEl.textContent = "You're subscribed — tap to turn off";
+    localStorage.setItem(SELAH_PUSH_KEY, "1");
+    renderSelahPushUI(true);
     alert("Daily Bible reminders enabled!");
   } catch (err) {
     console.error("Push toggle error:", err);
-    alert("Could not update reminder settings. Please try again.");
+    const reason = err && err.name ? ` (${err.name})` : "";
+    alert(`Could not update reminder settings${reason}. Please try again.`);
   }
 }
+
+syncSelahPushUI();
 </script>
 <script src="./sabbath-banner.js" data-mode="subtle" data-adventist-url="./adventist/" defer></script>
 </body>

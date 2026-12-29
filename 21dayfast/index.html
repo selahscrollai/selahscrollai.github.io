@@ -1564,6 +1564,15 @@
 
     </section>
 
+<!-- SEPARATE 21-DAY SERIES REMINDER OPT-IN -->
+    <section id="fastPushCard" style="background:var(--surface);border:1px solid rgba(52,211,153,0.34);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow);">
+      <div style="min-width:0;flex:1;">
+        <div id="fastPushTitle" style="font-size:15px;font-weight:700;color:var(--text);">🔔 Daily Encouragement (7:00 AM)</div>
+        <div id="fastPushSub" style="font-size:13px;color:var(--muted);margin-top:2px;">Optional morning Scripture, reflection, and plant-based meal ideas (separate from your main SelahScroll alerts).</div>
+      </div>
+      <button type="button" class="btn btn-green btn-sm" id="fastPushBtn">Enable Series Alerts</button>
+    </section>
+
     <!-- DANIEL FAST & SIMPLE DIET INSPIRATION -->
     <section class="inspiration-card" aria-label="Daniel Fast inspiration">
       <div class="inspiration-kicker">Daniel 1:12–16 • Inspired by the Daniel Fast</div>
@@ -1575,15 +1584,6 @@
         “Grains, fruits, nuts, and vegetables constitute the diet chosen for us by our Creator. These foods, prepared in as simple and natural a manner as possible, are the most healthful and nourishing. They impart a strength, a power of endurance, and a vigor of intellect that are not afforded by a more complex and stimulating diet.”
         <div class="egw-cite">— Ellen G. White, <em>The Ministry of Healing</em>, p. 296</div>
       </blockquote>
-    </section>
-
-    <!-- SEPARATE 21-DAY SERIES REMINDER OPT-IN -->
-    <section id="fastPushCard" style="background:var(--surface);border:1px solid rgba(52,211,153,0.34);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow);">
-      <div style="min-width:0;flex:1;">
-        <div id="fastPushTitle" style="font-size:15px;font-weight:700;color:var(--text);">🔔 Daily Encouragement (7:00 AM)</div>
-        <div id="fastPushSub" style="font-size:13px;color:var(--muted);margin-top:2px;">Optional morning Scripture, reflection, and plant-based meal ideas (separate from your main SelahScroll alerts).</div>
-      </div>
-      <button type="button" class="btn btn-green btn-sm" id="fastPushBtn">Enable Series Alerts</button>
     </section>
 
     </div><!-- /#homeHeaderGroup -->
@@ -1621,6 +1621,13 @@
         <div class="progress-track"><div class="progress-fill" id="overallProgress"></div></div>
         <div id="scoringInfoText" style="font-size:12px;color:var(--muted);margin-top:7px;">
           Scoring: <strong>10 pts</strong> per daily check-in (210 max) + <strong>10 pts</strong> per weekly question answered (60 max).
+        </div>
+        <div style="margin-top:14px;padding:12px 14px;border:1px solid rgba(52,211,153,0.28);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(52,211,153,0.05);">
+          <div style="min-width:0;flex:1;">
+            <div id="profilePushTitle" style="font-size:14px;font-weight:700;color:var(--text);">🔔 7:00 AM Series Alerts</div>
+            <div style="font-size:12px;color:var(--muted);">Separate from main SelahScroll notifications.</div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" id="profilePushBtn">Enable</button>
         </div>
         <div style="margin-top:16px;">
           <button type="button" class="btn btn-green btn-sm" onclick="switchView('week1')">← Back to Fast</button>
@@ -3603,6 +3610,8 @@
       const btn = document.getElementById("fastPushBtn");
       const titleEl = document.getElementById("fastPushTitle");
       const subEl = document.getElementById("fastPushSub");
+      const profileBtn = document.getElementById("profilePushBtn");
+      const profileTitleEl = document.getElementById("profilePushTitle");
       const card = document.getElementById("fastPushCard");
       if (!btn || !card) return;
 
@@ -3627,11 +3636,15 @@
           if (subEl) subEl.textContent = "You'll get 7:00 AM encouragement Jan 1–21. Turning this off keeps your main SelahScroll alerts active.";
           btn.textContent = "Turn Off";
           btn.classList.remove("btn-green");
+          if (profileTitleEl) profileTitleEl.textContent = "🔔 7:00 AM Series Alerts: On";
+          if (profileBtn) { profileBtn.textContent = "Turn Off"; profileBtn.classList.remove("btn-green"); }
         } else {
           if (titleEl) titleEl.textContent = "🔔 Daily Encouragement (7:00 AM)";
           if (subEl) subEl.textContent = "Optional morning Scripture, reflection, and plant-based meal ideas (separate from your main SelahScroll alerts).";
           btn.textContent = "Enable Series Alerts";
           btn.classList.add("btn-green");
+          if (profileTitleEl) profileTitleEl.textContent = "🔔 7:00 AM Series Alerts";
+          if (profileBtn) { profileBtn.textContent = "Enable"; profileBtn.classList.add("btn-green"); }
         }
       }
 
@@ -3701,6 +3714,10 @@
           btn.disabled = false;
         }
       });
+
+      if (profileBtn) {
+        profileBtn.addEventListener("click", () => btn.click());
+      }
     })();
   </script>
   <script src="../sabbath-banner.js" data-mode="subtle" data-adventist-url="../adventist/" defer></script>

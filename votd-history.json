@@ -1,9 +1,9 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 10,
-  "lastDateKey": "2026-12-29",
-  "lastReference": "1 Timothy 1:12",
+  "totalUsed": 11,
+  "lastDateKey": "2026-12-30",
+  "lastReference": "Psalms 35:19",
   "used": [
     "9:23:22",
     "19:52:9",
@@ -14,6 +14,7 @@
     "44:3:19",
     "48:3:2",
     "22:7:3",
-    "54:1:12"
+    "54:1:12",
+    "19:35:19"
   ]
 }

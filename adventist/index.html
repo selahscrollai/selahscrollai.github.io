@@ -2492,13 +2492,28 @@
       0%, 100% { opacity: 0.55; }
       50% { opacity: 1; }
     }
+    body {
+      overflow-x: clip;
+    }
     @media (min-width: 720px) {
       .tabbar-wrap {
-        max-width: 1100px;
-        justify-content: flex-start;
+        max-width: 100% !important;
+        justify-content: flex-start !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
       }
       .tabbar {
-        margin: 0 auto;
+        margin: 0 auto !important;
+      }
+      .tab-btn {
+        font-size: 13px !important;
+        padding: 0 10px !important;
+        gap: 5px !important;
+      }
+    }
+    @media (min-width: 1040px) {
+      .swipe-hint {
+        display: none;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -3559,7 +3574,9 @@
   
     // Always start at the top on refresh (prevents scroll drift from Next Sabbath banner)
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    window.addEventListener("load", () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
 
     // Dynamically match mobile hero height to exact header/tabbar height on any device
     (function syncChromeHeight() {

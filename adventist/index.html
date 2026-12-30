@@ -2296,7 +2296,179 @@
         gap: 2px !important;
         padding: 2px 12px 1px !important;
         margin-top: 2px !important;
-      }
+            }
+    }
+
+    /* === TITHE & OFFERING TAB === */
+    #view-tithe .view-banner {
+      --banner-bg: radial-gradient(circle at 92% 12%, rgba(251, 191, 36, 0.20), transparent 46%), radial-gradient(circle at 10% 90%, rgba(52, 211, 153, 0.14), transparent 44%), var(--surface);
+      --banner-accent: linear-gradient(90deg, #fbbf24, #34d399);
+    }
+    .tithe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .tithe-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tithe-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tithe-curr-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      gap: 4px;
+    }
+    .tithe-curr-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .tithe-curr-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .tithe-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .tithe-prefix {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      pointer-events: none;
+    }
+    .tithe-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px 0 54px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tithe-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .tithe-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+      align-items: center;
+    }
+    .tithe-chip {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 650;
+      transition: all 0.15s ease;
+    }
+    .tithe-chip:hover { border-color: var(--border-hover); }
+    .tithe-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tithe-custom-pct {
+      width: 84px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      display: none;
+    }
+    .tithe-custom-pct.show { display: inline-block; }
+    .tithe-custom-pct:focus { border-color: var(--accent); }
+    .tithe-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) { .tithe-results { grid-template-columns: 1fr; } }
+    .tithe-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .tithe-stat.primary {
+      background: var(--accent-soft);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .tithe-stat.green {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .tithe-stat-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .tithe-stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .tithe-stat.primary .tithe-stat-val { color: var(--accent); }
+    .tithe-stat.green .tithe-stat-val { color: var(--green); }
+    .tithe-privacy {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .egw-quote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -2316,7 +2488,8 @@
         <button type="button" class="tab-btn" role="tab" data-tab="beliefs">📖 Beliefs</button>
         <button type="button" class="tab-btn" role="tab" data-tab="pioneers">👥 Pioneers</button>
         <button type="button" class="tab-btn" role="tab" data-tab="history">🕰️ History</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="health">🌿 Health</button>
+                <button type="button" class="tab-btn" role="tab" data-tab="health">🌿 Health</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tithe">🙏 Tithe &amp; Offering</button>
         <button type="button" class="tab-btn" role="tab" data-tab="believers">💛 New Believers</button>
       </nav>
     </div>
@@ -2596,7 +2769,122 @@
       </div>
       <div class="comfort-grid" id="comfortGrid"></div>
 
-      <div class="quiz-box" id="quizBox"></div>
+            <div class="quiz-box" id="quizBox"></div>
+    </section>
+
+    <!-- TAB 7: TITHE & OFFERING -->
+    <section class="view" id="view-tithe" role="tabpanel">
+      <div class="view-banner">
+        <div class="kicker">Faithful Stewardship</div>
+        <h2>Tithe &amp; Offering Calculator</h2>
+        <p>Enter any income amount to see one-tenth (10%) instantly in your chosen currency, plus an optional freewill offering.</p>
+      </div>
+
+      <div class="tithe-card">
+        <div class="tithe-top-row">
+          <span class="tithe-label">Income Amount</span>
+          <div class="tithe-curr-toggle" role="group" aria-label="Currency">
+            <button type="button" class="tithe-curr-btn active" id="titheCurrJMD" onclick="setTitheCurrency('JMD')">JMD</button>
+            <button type="button" class="tithe-curr-btn" id="titheCurrUSD" onclick="setTitheCurrency('USD')">USD</button>
+          </div>
+        </div>
+
+        <div class="tithe-input-wrap">
+          <span class="tithe-prefix" id="tithePrefix">J$</span>
+          <input type="text" inputmode="decimal" id="titheAmountInput" class="tithe-input" placeholder="0.00" aria-label="Income amount" oninput="calcTithe()" />
+        </div>
+        <p class="tithe-privacy" style="margin:-6px 0 14px;">
+          Select the currency that matches your income amount. This calculator does not perform exchange-rate conversions.
+        </p>
+
+        <div class="tithe-label">Optional Offering (%)</div>
+        <div class="tithe-chips" role="group" aria-label="Offering percentage">
+          <button type="button" class="tithe-chip active" data-pct="0" onclick="setOfferingPct(0, this)">None (0%)</button>
+          <button type="button" class="tithe-chip" data-pct="5" onclick="setOfferingPct(5, this)">5%</button>
+          <button type="button" class="tithe-chip" data-pct="10" onclick="setOfferingPct(10, this)">10%</button>
+          <button type="button" class="tithe-chip" data-pct="custom" onclick="setOfferingPct('custom', this)">Custom %</button>
+          <input type="text" inputmode="decimal" id="titheCustomPct" class="tithe-custom-pct" placeholder="%" aria-label="Custom offering percentage" oninput="calcTithe()" />
+        </div>
+
+        <div class="tithe-results">
+          <div class="tithe-stat primary">
+            <div class="tithe-stat-lbl">Tithe (10%)</div>
+            <div class="tithe-stat-val" id="resTithe">J$0.00</div>
+          </div>
+          <div class="tithe-stat">
+            <div class="tithe-stat-lbl" id="resOfferingLbl">Offering (0%)</div>
+            <div class="tithe-stat-val" id="resOffering">J$0.00</div>
+          </div>
+          <div class="tithe-stat green">
+            <div class="tithe-stat-lbl">Total Returned</div>
+            <div class="tithe-stat-val" id="resTotal">J$0.00</div>
+          </div>
+          <div class="tithe-stat">
+            <div class="tithe-stat-lbl">Amount Remaining</div>
+            <div class="tithe-stat-val" id="resRemaining">J$0.00</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn btn-sm" onclick="clearTithe()">Clear</button>
+        </div>
+
+        <p class="tithe-privacy">
+          🔒 <strong>Private &amp; local:</strong> Calculations stay on your device—nothing is saved or sent. For guidance on returning tithe, consult your local church or conference.
+        </p>
+      </div>
+
+      <div class="info-card" style="margin-bottom:18px;">
+        <h3>🧮 Worked Example</h3>
+        <p style="margin-bottom:8px;">
+          Suppose you receive <strong>$5,431.60</strong>:
+        </p>
+        <div class="callout">
+          <strong>Tithe (10%):</strong> $5,431.60 × 0.10 = <strong>$543.16</strong><br />
+          <strong>Optional 5% Offering:</strong> $5,431.60 × 0.05 = <strong>$271.58</strong><br />
+          <strong>Total Returned:</strong> <strong>$814.74</strong> · <strong>Remaining:</strong> <strong>$4,616.86</strong>
+        </div>
+      </div>
+
+      <div class="section-label">What the Bible Says</div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="info-card">
+          <h3>Sacred Portion</h3>
+          <p>“All the tithe of the land… is the Lord’s. It is holy to the Lord.”</p>
+          <span class="verse-tag">Leviticus 27:30</span>
+        </div>
+        <div class="info-card">
+          <h3>Faithful Promise</h3>
+          <p>“Bring all the tithes into the storehouse… and try Me now in this… if I will not open for you the windows of heaven.”</p>
+          <span class="verse-tag">Malachi 3:10</span>
+        </div>
+        <div class="info-card">
+          <h3>Heart &amp; Honesty</h3>
+          <p>Jesus affirmed faithfulness in tithing alongside justice, mercy, and faith—not neglecting either one.</p>
+          <span class="verse-tag">Matthew 23:23</span>
+        </div>
+        <div class="info-card">
+          <h3>Cheerful Offering</h3>
+          <p>“Each of you should give what you have decided in your heart to give… for God loves a cheerful giver.”</p>
+          <span class="verse-tag">2 Corinthians 9:7</span>
+        </div>
+      </div>
+
+      <div class="section-label">From Ellen G. White on Stewardship</div>
+      <div class="egw-quote-list">
+        <div class="quote-card">
+          <p>“This is a matter of simple honesty. The tithe is the Lord’s; and He bids us return to Him that which is His own.”</p>
+          <span>Ellen G. White, Education, pp. 138–139</span>
+        </div>
+        <div class="quote-card">
+          <p>“A tithe of all our increase is the Lord’s. He has reserved it to Himself to be employed for religious purposes. It is holy.”</p>
+          <span>Ellen G. White, Counsels on Stewardship, p. 67</span>
+        </div>
+        <div class="quote-card">
+          <p>“The tithe is set apart for a special use. It is not to be regarded as a poor fund. It is to be especially devoted to the support of those who are bearing God’s message to the world; and it should not be diverted from this purpose.”</p>
+          <span>Ellen G. White, Counsels on Stewardship, p. 103</span>
+        </div>
+      </div>
     </section>
   </main>
   <button type="button" id="topFab" aria-label="Scroll to top" title="Back to top">↑</button>
@@ -3111,6 +3399,64 @@
     }
     renderQuiz();
 
+        // ==================== TITHE & OFFERING CALCULATOR ====================
+    let titheCurrency = "JMD";
+    let offeringMode = 0;
+
+    function formatTitheMoney(val) {
+      const sym = titheCurrency === "USD" ? "US$" : "J$";
+      const num = Number.isFinite(val) ? val : 0;
+      return sym + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function setTitheCurrency(curr) {
+      titheCurrency = curr;
+      document.getElementById("titheCurrJMD").classList.toggle("active", curr === "JMD");
+      document.getElementById("titheCurrUSD").classList.toggle("active", curr === "USD");
+      document.getElementById("tithePrefix").textContent = curr === "USD" ? "US$" : "J$";
+      calcTithe();
+    }
+
+    function setOfferingPct(pct, btn) {
+      offeringMode = pct;
+      document.querySelectorAll(".tithe-chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const customEl = document.getElementById("titheCustomPct");
+      customEl.classList.toggle("show", pct === "custom");
+      if (pct === "custom") customEl.focus();
+      calcTithe();
+    }
+
+    function calcTithe() {
+      const raw = (document.getElementById("titheAmountInput").value || "").replace(/,/g, "").trim();
+      const income = Math.max(0, parseFloat(raw) || 0);
+      let pct = 0;
+      if (offeringMode === "custom") {
+        const rawPct = (document.getElementById("titheCustomPct").value || "").trim();
+        pct = Math.max(0, Math.min(90, parseFloat(rawPct) || 0));
+      } else {
+        pct = Number(offeringMode) || 0;
+      }
+
+      const tithe = Math.round(income * 0.10 * 100) / 100;
+      const offering = Math.round(income * (pct / 100) * 100) / 100;
+      const total = tithe + offering;
+      const remaining = Math.max(0, income - total);
+
+      document.getElementById("resTithe").textContent = formatTitheMoney(tithe);
+      document.getElementById("resOfferingLbl").textContent = `Offering (${pct}%)`;
+      document.getElementById("resOffering").textContent = formatTitheMoney(offering);
+      document.getElementById("resTotal").textContent = formatTitheMoney(total);
+      document.getElementById("resRemaining").textContent = formatTitheMoney(remaining);
+    }
+
+    function clearTithe() {
+      document.getElementById("titheAmountInput").value = "";
+      document.getElementById("titheCustomPct").value = "";
+      setOfferingPct(0, document.querySelector('.tithe-chip[data-pct="0"]'));
+      calcTithe();
+    }
+
     // ==================== PREV / NEXT SECTION FLOW + TOP FAB ====================
     const TAB_ORDER = [
       { id: "welcome", label: "Welcome" },
@@ -3118,8 +3464,10 @@
       { id: "pioneers", label: "Pioneers" },
       { id: "history", label: "History" },
       { id: "health", label: "Health" },
+      { id: "tithe", label: "Tithe & Offering" },
       { id: "believers", label: "New Believers" }
     ];
+      
     TAB_ORDER.forEach((t, i) => {
       const sec = document.getElementById("view-" + t.id);
       if (!sec) return;

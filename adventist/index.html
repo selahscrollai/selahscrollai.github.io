@@ -1768,10 +1768,14 @@
     }
     @media (min-width: 720px) {
       .tabbar-wrap {
+        max-width: 1120px;
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         mask-image: none;
         -webkit-mask-image: none;
+      }
+      .tabbar {
+        margin: 0 auto;
       }
     }
 
@@ -3549,6 +3553,10 @@
       });
     }
   
+    // Always start at the top on refresh (prevents scroll drift from Next Sabbath banner)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+
     // Dynamically match mobile hero height to exact header/tabbar height on any device
     (function syncChromeHeight() {
       const chrome = document.querySelector(".app-chrome");

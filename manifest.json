@@ -3,6 +3,28 @@
   "short_name": "SelahScroll",
   "start_url": "/index.html",
   "scope": "/",
+  "id": "/index.html",
+  "description": "A calm, offline-capable Bible study app with Scripture reading across 66 books, Ask Selah AI, voice narration, daily reminders, and Adventist Corner.",
+  "orientation": "any",
+  "categories": ["books", "education", "lifestyle"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Adventist Corner",
+      "url": "/adventist/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "21-Day Fast",
+      "url": "/21dayfast/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Support SelahScroll",
+      "url": "/support/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "display": "standalone",
   "background_color": "#09090b",
   "theme_color": "#09090b",

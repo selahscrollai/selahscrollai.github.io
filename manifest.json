@@ -8,6 +8,11 @@
   "orientation": "any",
   "categories": ["books", "education", "lifestyle"],
   "prefer_related_applications": false,
+  "lang": "en",
+  "dir": "ltr",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "shortcuts": [
     {
       "name": "Adventist Corner",

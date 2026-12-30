@@ -2464,11 +2464,67 @@
       color: var(--muted);
       line-height: 1.5;
     }
-    .egw-quote-list {
+        .egw-quote-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-top: 12px;
+    }
+
+    /* Tab bar scroll hint arrows */
+    .tabbar-outer {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .tabbar-outer .tabbar-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .tab-scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .tab-scroll-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+    .tab-scroll-btn.left {
+      left: 6px;
+    }
+    .tab-scroll-btn.right {
+      right: 6px;
+    }
+    .tab-scroll-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tab-scroll-btn.nudge {
+      animation: tabArrowPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes tabArrowPulse {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-50%) translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-scroll-btn.nudge { animation: none; }
     }
   </style>
 </head>
@@ -2480,18 +2536,21 @@
       <a href="../" class="icon-pill">← Back</a>
       <div class="topbar-title">Adventist <span>Corner</span></div>
       <button type="button" class="icon-pill square" id="themeToggle" aria-label="Toggle theme" title="Switch theme">☀️</button>
-    </div>
-    <div class="tabbar-wrap">
-      <nav class="tabbar" role="tablist" aria-label="Adventist Corner sections">
-                <button type="button" class="tab-btn active" role="tab" data-tab="welcome">🏠 Welcome</button>
-        <a href="../21dayfast/" class="tab-btn" style="text-decoration:none;">🥗 21-Day Fast</a>
-        <button type="button" class="tab-btn" role="tab" data-tab="beliefs">📖 Beliefs</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="pioneers">👥 Pioneers</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="history">🕰️ History</button>
-                <button type="button" class="tab-btn" role="tab" data-tab="health">🌿 Health</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="tithe">🙏 Tithe &amp; Offering</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="believers">💛 New Believers</button>
-      </nav>
+        <div class="tabbar-outer">
+      <button type="button" class="tab-scroll-btn left hidden" id="tabScrollLeft" aria-label="Scroll tabs left">‹</button>
+      <div class="tabbar-wrap">
+        <nav class="tabbar" role="tablist" aria-label="Adventist Corner sections">
+          <button type="button" class="tab-btn active" role="tab" data-tab="welcome">🏠 Welcome</button>
+          <a href="../21dayfast/" class="tab-btn" style="text-decoration:none;">🥗 21-Day Fast</a>
+          <button type="button" class="tab-btn" role="tab" data-tab="beliefs">📖 Beliefs</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="pioneers">👥 Pioneers</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="history">🕰️ History</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="health">🌿 Health</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="tithe">🙏 Tithe &amp; Offering</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="believers">💛 New Believers</button>
+        </nav>
+      </div>
+      <button type="button" class="tab-scroll-btn right hidden" id="tabScrollRight" aria-label="Scroll tabs right">›</button>
     </div>
   </div>
 
@@ -3531,8 +3590,57 @@
         if (h > 40) document.documentElement.style.setProperty("--chrome-h", h + "px");
       };
       update();
-      window.addEventListener("resize", update, { passive: true });
+            window.addEventListener("resize", update, { passive: true });
       window.addEventListener("orientationchange", () => setTimeout(update, 120), { passive: true });
+    })();
+
+    (function initTabScrollArrows() {
+      const wrap = document.querySelector(".tabbar-wrap");
+      const btnLeft = document.getElementById("tabScrollLeft");
+      const btnRight = document.getElementById("tabScrollRight");
+      if (!wrap || !btnLeft || !btnRight) return;
+
+      let interacted = false;
+      const stopNudge = () => {
+        if (!interacted) {
+          interacted = true;
+          btnRight.classList.remove("nudge");
+        }
+      };
+
+      const updateArrows = () => {
+        const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+        const canLeft = wrap.scrollLeft > 4;
+        const canRight = maxScroll > 4 && wrap.scrollLeft < maxScroll - 4;
+        btnLeft.classList.toggle("hidden", !canLeft);
+        btnRight.classList.toggle("hidden", !canRight);
+        btnRight.classList.toggle("nudge", canRight && !interacted);
+      };
+
+      btnLeft.addEventListener("click", () => {
+        stopNudge();
+        wrap.scrollBy({ left: -220, behavior: "smooth" });
+      });
+      btnRight.addEventListener("click", () => {
+        stopNudge();
+        wrap.scrollBy({ left: 220, behavior: "smooth" });
+      });
+
+      wrap.addEventListener("scroll", () => {
+        stopNudge();
+        updateArrows();
+      }, { passive: true });
+      window.addEventListener("resize", updateArrows, { passive: true });
+      window.addEventListener("orientationchange", () => setTimeout(updateArrows, 120), { passive: true });
+
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(updateArrows);
+        observer.observe(wrap);
+        const tabbar = wrap.querySelector(".tabbar");
+        if (tabbar) observer.observe(tabbar);
+      }
+
+      setTimeout(updateArrows, 120);
     })();
   </script>
     <script src="../sabbath-banner.js" data-mode="full" defer></script>

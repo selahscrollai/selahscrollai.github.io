@@ -10609,6 +10609,9 @@ window.addEventListener("DOMContentLoaded", () => {
   if (state.appTextLg) document.body.classList.add("app-text-lg");
   renderMoodBar();
   renderFeed();
+  if (state.activeBookId > 1 && typeof scrollFeedToBook === "function") {
+    scrollFeedToBook(state.activeBookId);
+  }
   updateAmbientButtons();
   initParticles();
   maybeShowPlanReminder(false);

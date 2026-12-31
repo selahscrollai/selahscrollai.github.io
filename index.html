@@ -10558,7 +10558,10 @@ function mergeCloudPayload(cloud, mergeGuestLocal = false) {
     if (typeof cs.streak === "number") state.streak = cs.streak;
     if (typeof cs.lastStreakDate === "string") state.lastStreakDate = cs.lastStreakDate;
     if (cs.lastRead) state.lastRead = cs.lastRead;
-    if (typeof cs.activeBookId === "number" && cs.activeBookId >= 1 && cs.activeBookId <= 66) state.activeBookId = cs.activeBookId;
+    const keepLocalBook = localTs > cloudTs && state.activeBookId >= 1 && state.activeBookId <= 66;
+    if (!keepLocalBook && typeof cs.activeBookId === "number" && cs.activeBookId >= 1 && cs.activeBookId <= 66) {
+      state.activeBookId = cs.activeBookId;
+    }
     if (Array.isArray(cs.readingHistory)) state.readingHistory = cs.readingHistory;
     if (Array.isArray(cloud.askHistory)) state.askHistory = cloud.askHistory;
     if (Array.isArray(cloud.askThreads)) state.askThreads = sanitizeAskThreads(cloud.askThreads);
@@ -10566,8 +10569,11 @@ function mergeCloudPayload(cloud, mergeGuestLocal = false) {
     if (Array.isArray(cloud.studyNotebook) && typeof mergeSelahNotebook === "function") {
       state.studyNotebook = mergeSelahNotebook(cloud.studyNotebook, []);
     }
-    state.localUpdatedAt = cloudTs || Date.now();
+    state.localUpdatedAt = keepLocalBook ? localTs : (cloudTs || Date.now());
     appliedCloud = true;
+    if (keepLocalBook && cs.activeBookId !== state.activeBookId && typeof scheduleCloudSync === "function") {
+      setTimeout(() => scheduleCloudSync(), 600);
+    }
   }
   restoreReadingPlanFromCloud(cloud, mergeGuestLocal);
   saveState(true);

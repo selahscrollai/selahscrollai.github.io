@@ -1176,11 +1176,10 @@
         padding-top: 10px;
       }
             .hero-frame {
-        height: calc(100svh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
-        height: calc(100dvh - var(--topbar-h, 64px) - 22px - env(safe-area-inset-bottom, 0px));
+        height: calc(100svh - var(--topbar-h, 64px) - 72px - env(safe-area-inset-bottom, 0px));
         min-height: 460px;
         display: flex;
-        margin-bottom: 24px;
+        margin-bottom: 12px;
       }
       .hero-card {
         flex: 1;
@@ -1232,7 +1231,6 @@
     @media (display-mode: standalone) and (max-width: 560px) {
       .hero-frame {
         height: calc(100svh - var(--topbar-h, 64px) - 82px - env(safe-area-inset-bottom, 0px));
-        height: calc(100dvh - var(--topbar-h, 64px) - 82px - env(safe-area-inset-bottom, 0px));
       }
       .hero-card {
         padding: 20px 18px 20px;
@@ -1400,7 +1398,6 @@
     @media (display-mode: standalone) and (max-width: 560px) {
       .hero-frame {
         height: calc(100svh - var(--topbar-h, 64px) - 126px - env(safe-area-inset-bottom, 0px));
-        height: calc(100dvh - var(--topbar-h, 64px) - 126px - env(safe-area-inset-bottom, 0px));
       }
     }
     @media (prefers-reduced-motion: reduce) {

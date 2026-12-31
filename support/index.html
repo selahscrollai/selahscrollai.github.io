@@ -1341,11 +1341,57 @@
       line-height: 1.5;
     }
 
+    /* === MISSION MARQUEE === */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 0;
+      margin: 0 auto 14px;
+      mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:active .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 18px;
+      padding-right: 18px;
+    }
+    .marquee-item {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--body);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .marquee-dot {
+      color: var(--gold);
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hero-frame-spin,
       .hero-orb,
       .hero-emblem,
-      .btn-primary::after {
+      .btn-primary::after,
+      .marquee-track {
         animation: none !important;
       }
     }
@@ -1389,6 +1435,37 @@
         </div>
       </section>
     </div>
+
+    <!-- MISSION MARQUEE -->
+    <div class="marquee-wrap" role="region" aria-label="How your support helps">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Put the Bible in every hand</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Keep SelahScroll AI free</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Spread hope, one verse at a time</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Fuel new features &amp; updates</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Bless a life with daily study</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Support ongoing app maintenance</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Keep Scripture free for everyone</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Help reach more people worldwide</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Build tools that deepen faith</span><span class="marquee-dot" aria-hidden="true">•</span>
+          <span class="marquee-item">Carry the Word even further</span><span class="marquee-dot" aria-hidden="true">•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">Put the Bible in every hand</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Keep SelahScroll AI free</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Spread hope, one verse at a time</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Fuel new features &amp; updates</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Bless a life with daily study</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Support ongoing app maintenance</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Keep Scripture free for everyone</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Help reach more people worldwide</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Build tools that deepen faith</span><span class="marquee-dot">•</span>
+          <span class="marquee-item">Carry the Word even further</span><span class="marquee-dot">•</span>
+        </div>
+      </div>
+    </div>
+
     <div style="text-align:center;margin:0 auto 26px;">
       <div class="promise-bar">
         <span>🛡️</span>

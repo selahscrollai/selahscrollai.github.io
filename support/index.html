@@ -1385,7 +1385,24 @@
       from { transform: translateX(0); }
       to   { transform: translateX(-50%); }
     }
-
+@media (max-width: 560px) {
+      .marquee-wrap {
+        padding: 7px 0;
+        margin-bottom: 10px;
+      }
+      .marquee-item {
+        font-size: 12.5px;
+      }
+      .hero-card {
+        padding: 16px 16px 16px;
+      }
+    }
+    @media (display-mode: standalone) and (max-width: 560px) {
+      .hero-frame {
+        height: calc(100svh - var(--topbar-h, 64px) - 126px - env(safe-area-inset-bottom, 0px));
+        height: calc(100dvh - var(--topbar-h, 64px) - 126px - env(safe-area-inset-bottom, 0px));
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-frame-spin,
       .hero-orb,

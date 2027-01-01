@@ -40,11 +40,20 @@
       "type": "image/png",
       "purpose": "any maskable"
     },
-    {
+        {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-mobile.jpg",
+      "sizes": "1080x2172",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "SelahScroll AI mobile Scripture feed"
     }
   ]
 }

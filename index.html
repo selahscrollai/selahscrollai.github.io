@@ -558,11 +558,6 @@
     body.app-text-lg .reel-action-icon { width: 2.35rem; height: 2.35rem; }
   }
 
-      /* ==================== SMOOTH THEME TRANSITION ==================== */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.2s;
-  }
 
   /* ==================== LIGHT MODE THEME ==================== */
   body.light-mode {
@@ -2423,22 +2418,12 @@ function applyThemeUI() {
   const btnEl = document.getElementById("btn-theme-toggle");
   if (iconEl) iconEl.textContent = isLight ? "🌙" : "☀️";
   if (btnEl) btnEl.title = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f4f4f5" : "#09090b");
 }
 
-let themeSwitchTimer = null;
 function toggleTheme() {
-  const apply = () => {
-    state.theme = state.theme === "light" ? "dark" : "light";
-    applyThemeUI();
-    saveState(true);
-  };
-  if (document.startViewTransition) {
-    document.startViewTransition(apply);
-  } else {
-    apply();
-  }
+  state.theme = state.theme === "light" ? "dark" : "light";
+  applyThemeUI();
+  saveState(true);
   if (typeof showToast === "function") {
     showToast(state.theme === "light" ? "Light mode enabled" : "Dark mode enabled");
   }

@@ -47,13 +47,20 @@
       "purpose": "any maskable"
     }
   ],
-  "screenshots": [
+    "screenshots": [
     {
       "src": "/images/screenshot-mobile.jpg",
       "sizes": "1080x2172",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "SelahScroll AI mobile Scripture feed"
+    },
+    {
+      "src": "/images/screenshot-desktop.jpg",
+      "sizes": "1365x637",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "SelahScroll AI desktop view with Bible journey sidebar and Genesis reader"
     }
   ]
 }

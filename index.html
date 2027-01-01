@@ -9811,10 +9811,14 @@ function closeVerseImageModal() {
   document.getElementById("verse-image-modal").classList.add("hidden");
 }
 // ==================== PWA INSTALL (IPHONE & ANDROID) ====================
-let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
+  const installModal = document.getElementById("install-modal");
+  if (installModal && !installModal.classList.contains("hidden")) {
+    openInstallModal();
+    return;
+  }
   try {
     if (localStorage.getItem("selah_install_dismissed") !== "1" && localStorage.getItem("selah_tour_done") === "1") {
       setTimeout(() => {

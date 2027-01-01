@@ -558,12 +558,10 @@
     body.app-text-lg .reel-action-icon { width: 2.35rem; height: 2.35rem; }
   }
 
-    /* ==================== SMOOTH THEME TRANSITION ==================== */
-  body.theme-switching,
-  body.theme-switching *,
-  body.theme-switching *::before,
-  body.theme-switching *::after {
-    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, fill 0.28s ease, stroke 0.28s ease !important;
+      /* ==================== SMOOTH THEME TRANSITION ==================== */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
   }
 
   /* ==================== LIGHT MODE THEME ==================== */
@@ -2431,14 +2429,16 @@ function applyThemeUI() {
 
 let themeSwitchTimer = null;
 function toggleTheme() {
-  document.body.classList.add("theme-switching");
-  state.theme = state.theme === "light" ? "dark" : "light";
-  applyThemeUI();
-  saveState(true);
-  clearTimeout(themeSwitchTimer);
-  themeSwitchTimer = setTimeout(() => {
-    document.body.classList.remove("theme-switching");
-  }, 320);
+  const apply = () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    applyThemeUI();
+    saveState(true);
+  };
+  if (document.startViewTransition) {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
   if (typeof showToast === "function") {
     showToast(state.theme === "light" ? "Light mode enabled" : "Dark mode enabled");
   }

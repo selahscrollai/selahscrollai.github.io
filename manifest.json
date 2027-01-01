@@ -47,13 +47,41 @@
       "purpose": "any maskable"
     }
   ],
-    "screenshots": [
+      "screenshots": [
     {
       "src": "/images/screenshot-mobile.jpg",
       "sizes": "1080x2172",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "SelahScroll AI mobile Scripture feed"
+    },
+    {
+      "src": "/images/screenshot-mobile-ask-selah-ai.jpg",
+      "sizes": "1080x2056",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Ask Selah AI Bible study and Scripture assistant"
+    },
+    {
+      "src": "/images/screenshot-mobile-adventist-corner.jpg",
+      "sizes": "1080x2159",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Adventist Corner with Sabbath countdown, beliefs, and health guides"
+    },
+    {
+      "src": "/images/screenshot-mobile-21-day-fast.jpg",
+      "sizes": "1080x2174",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "21-Day Plant-Based Fast with weekly recipes and daily alerts"
+    },
+    {
+      "src": "/images/screenshot-mobile-support-selah-scroll-donate.jpg",
+      "sizes": "1079x2168",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Support SelahScroll AI to keep Bible study free"
     },
     {
       "src": "/images/screenshot-desktop.jpg",

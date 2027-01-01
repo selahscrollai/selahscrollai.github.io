@@ -558,6 +558,14 @@
     body.app-text-lg .reel-action-icon { width: 2.35rem; height: 2.35rem; }
   }
 
+    /* ==================== SMOOTH THEME TRANSITION ==================== */
+  body.theme-switching,
+  body.theme-switching *,
+  body.theme-switching *::before,
+  body.theme-switching *::after {
+    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, fill 0.28s ease, stroke 0.28s ease !important;
+  }
+
   /* ==================== LIGHT MODE THEME ==================== */
   body.light-mode {
     background-color: #f4f4f5 !important;
@@ -2421,10 +2429,16 @@ function applyThemeUI() {
   if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f4f4f5" : "#09090b");
 }
 
+let themeSwitchTimer = null;
 function toggleTheme() {
+  document.body.classList.add("theme-switching");
   state.theme = state.theme === "light" ? "dark" : "light";
   applyThemeUI();
   saveState(true);
+  clearTimeout(themeSwitchTimer);
+  themeSwitchTimer = setTimeout(() => {
+    document.body.classList.remove("theme-switching");
+  }, 320);
   if (typeof showToast === "function") {
     showToast(state.theme === "light" ? "Light mode enabled" : "Dark mode enabled");
   }

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "cycle": 1,
-  "totalUsed": 12,
-  "lastDateKey": "2026-12-31",
-  "lastReference": "Proverbs 22:19",
+  "totalUsed": 13,
+  "lastDateKey": "2027-01-01",
+  "lastReference": "Proverbs 4:24",
   "used": [
     "9:23:22",
     "19:52:9",
@@ -16,6 +16,7 @@
     "22:7:3",
     "54:1:12",
     "19:35:19",
-    "20:22:19"
+    "20:22:19",
+    "20:4:24"
   ]
 }

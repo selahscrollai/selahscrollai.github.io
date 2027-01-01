@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>SelahScroll AI — Share &amp; Embed Kit</title>
+  <meta name="description" content="Beautiful free badges, live Verse of the Day widgets, WhatsApp share cards, and printable QR flyers for SelahScroll AI." />
+  <link rel="canonical" href="https://selahscrollai.github.io/tools/" />
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta property="og:title" content="SelahScroll AI — Share & Embed Kit" />
+  <meta property="og:description" content="Add SelahScroll AI to your website, church bulletin, or WhatsApp group in seconds — completely free." />
+  <meta property="og:url" content="https://selahscrollai.github.io/tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://selahscrollai.github.io/icon-512.png" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("selah_tools_theme");
+        var prefs = JSON.parse(localStorage.getItem("selahscroll_prefs_v1") || "{}");
+        if (saved === "light" || (!saved && prefs.theme === "light")) {
+          document.documentElement.classList.add("light-mode");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #101014;
+      --surface-glass: rgba(20, 20, 25, 0.72);
+      --surface-2: #15151a;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --code-bg: #050507;
+      --header-bg: rgba(7, 7, 9, 0.80);
+      --stage-dark: radial-gradient(circle at 20% 0%, rgba(245,158,11,0.12), transparent 55%), #0c0c10;
+      --stage-light: radial-gradient(circle at 80% 0%, rgba(245,158,11,0.10), transparent 55%), #f2f2f5;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html.light-mode {
+      --bg: #f5f5f4;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --surface-2: #fafaf9;
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.18);
+      --text: #18181b;
+      --muted: #52525b;
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(180, 83, 9, 0.30);
+      --emerald: #047857;
+      --sky: #0369a1;
+      --code-bg: #f4f4f5;
+      --header-bg: rgba(245, 245, 244, 0.86);
+      --shadow-lg: 0 18px 42px rgba(24, 24, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    /* Ambient top glow */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 12% 0%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(520px circle at 88% 8%, rgba(16, 185, 129, 0.09), transparent 60%),
+        radial-gradient(480px circle at 50% 45%, rgba(56, 189, 248, 0.05), transparent 65%);
+    }
+
+    /* Sticky Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-glass);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { border-color: var(--amber); }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .brand span { color: var(--amber); }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-glass);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* Main Container */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* Split Editorial Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 30px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.18), transparent 46%),
+        radial-gradient(circle at 86% 90%, rgba(16, 185, 129, 0.15), transparent 46%),
+        var(--surface-glass);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 46px 42px;
+      }
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 500px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Hero Floating Showcase */
+    .hero-showcase {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .float-card {
+      border-radius: 20px;
+      padding: 16px;
+      background: linear-gradient(145deg, rgba(24,24,28,0.96), rgba(9,9,11,0.98));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+      color: #f4f4f5;
+    }
+    .float-card-app {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .float-card-app img {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      border: 1px solid rgba(245,158,11,0.4);
+      flex-shrink: 0;
+    }
+    .float-card-app strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .float-card-app span {
+      display: block;
+      font-size: 12.5px;
+      color: #a1a1aa;
+    }
+    .float-pill {
+      margin-left: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #09090b;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .float-verse {
+      background: linear-gradient(145deg, #171206 0%, #0b0b0e 58%, #071611 100%);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+    .float-verse-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      margin-bottom: 6px;
+    }
+    .float-verse p {
+      font-size: 15px;
+      line-height: 1.48;
+      font-style: italic;
+      color: #fef3c7;
+      margin-bottom: 8px;
+    }
+    .float-verse-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #d4d4d8;
+    }
+
+    /* Adventist-Corner-style top tab bar */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 61px;
+      z-index: 45;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-bar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tab-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .tab-pill.active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #09090b;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .sec {
+      margin-top: 8px !important;
+    }
+
+    /* Section Header */
+    .sec {
+      margin-top: 34px;
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3.6vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 560px;
+    }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    /* Showcase Card */
+    .tile {
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+    .tile-stage {
+      min-height: 148px;
+      padding: 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--stage-dark);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tile-stage.stage-light {
+      background: var(--stage-light);
+    }
+    .tile-meta {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tile-title strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .tile-title span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Expandable Code Drawer */
+    .code-drawer {
+      display: none;
+      padding: 0 18px 16px;
+    }
+    .code-drawer.open {
+      display: block;
+    }
+    .code-drawer pre {
+      background: var(--code-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 170px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--amber); }
+
+    .btn-primary {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #09090b;
+    }
+    .btn-primary:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    .btn-ghost {
+      padding: 8px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    .btn-wa {
+      background: #25D366;
+      border-color: #25D366;
+      color: #052e16;
+    }
+    .btn-wa:hover { filter: brightness(1.06); }
+
+    .btn-copied {
+      background: #10b981 !important;
+      border-color: #10b981 !important;
+      color: #042f22 !important;
+    }
+
+    /* Segmented toggle */
+    .seg {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .seg button.active {
+      background: #f59e0b;
+      color: #09090b;
+    }
+
+    /* Widget Studio */
+    .studio-panel {
+      border-radius: 26px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .studio-toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .studio-stage {
+      min-height: 250px;
+      padding: 34px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--stage-dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-stage.light-backdrop {
+      background: var(--stage-light);
+    }
+
+    .votd-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 20px 22px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #09090b;
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+    }
+    .votd-card.theme-light {
+      background: #ffffff;
+      color: #18181b;
+      border-color: rgba(24, 24, 27, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+    .votd-card.theme-gold {
+      background: linear-gradient(145deg, #1b1407 0%, #09090b 60%, #071813 100%);
+      color: #fef3c7;
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+    .vc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f59e0b;
+    }
+    .votd-card.theme-light .vc-top { color: #b45309; }
+    .vc-date { color: inherit; opacity: 0.65; font-weight: 600; }
+    .vc-verse { font-size: 17px; line-height: 1.5; font-style: italic; }
+    .vc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .votd-card.theme-light .vc-foot { border-top-color: rgba(24, 24, 27, 0.1); }
+    .vc-cta { font-weight: 800; color: #f59e0b; font-size: 12px; }
+    .votd-card.theme-light .vc-cta { color: #b45309; }
+
+    /* Share Hub Cards */
+    .share-card {
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .share-card.accent-wa {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(37, 211, 102, 0.14), transparent 55%),
+        var(--surface);
+      border-color: rgba(37, 211, 102, 0.25);
+    }
+    .share-card.accent-amber {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.14), transparent 55%),
+        var(--surface);
+    }
+    .share-card.accent-emerald {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--surface);
+    }
+    .share-card.accent-sky {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        var(--surface);
+    }
+    .share-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+    }
+    .share-card h3 { font-size: 17px; letter-spacing: -0.015em; }
+    .share-card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+
+    /* QR Studio */
+    .qr-panel {
+      border-radius: 26px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 760px) {
+      .qr-panel { grid-template-columns: 300px 1fr; padding: 30px; }
+    }
+    .flyer-mockup {
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      background: linear-gradient(155deg, #161106 0%, #09090b 55%, #071611 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #f4f4f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+    .flyer-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f59e0b;
+    }
+    .flyer-mockup strong {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .flyer-sub {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 4px;
+    }
+    .qr-white {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      width: 190px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-white img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .flyer-url {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d4d4d8;
+      margin-top: 2px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .text-input:focus {
+      outline: 2px solid var(--amber-border);
+      border-color: var(--amber);
+    }
+
+    /* Blurbs */
+    .blurb-card {
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .blurb-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .blurb-card-head strong { font-size: 14.5px; }
+    .blurb-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 46px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #18181b;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 100;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-pill" href="/">← Home</a>
+      <a class="brand" href="/">
+        <img src="/icon-192.png" alt="SelahScroll AI" />
+        SelahScroll <span>Tools</span>
+      </a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch theme" title="Switch Light/Dark Mode">☀️</button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar-wrap" aria-label="Tools menu">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-pill active" role="tab" aria-selected="true" data-tab="overview">✨ Overview</button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-tab="badges">🏷️ Badges</button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-tab="widget">📖 Verse Widget</button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-tab="whatsapp">💬 WhatsApp</button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-tab="qr">📱 QR Flyer</button>
+      <button type="button" class="tab-pill" role="tab" aria-selected="false" data-tab="blurbs">✍️ Blurbs</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero Showcase -->
+    <div class="tab-panel active" id="panel-overview">
+    <section class="hero">
+      <div>
+        <div class="badge-chip">✦ Free Share &amp; Embed Kit</div>
+        <h1 class="serif">Bring Scripture to <em>every</em> site &amp; group.</h1>
+        <p class="hero-sub">
+          Showcase SelahScroll AI with polished app cards, a live Verse of the Day widget,
+          one-tap WhatsApp shares, and printable QR flyers — all free in seconds.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-go-tab="badges">Browse Badges</button>
+          <button type="button" class="btn" data-go-tab="widget">Live Verse Widget</button>
+          <button type="button" class="btn btn-wa" data-go-tab="whatsapp">WhatsApp Hub</button>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="float-card float-card-app">
+          <img src="/icon-192.png" alt="" />
+          <div>
+            <strong>SelahScroll <span style="color:#f59e0b;">AI</span></strong>
+            <span>66 Books • Offline • Free</span>
+          </div>
+          <span class="float-pill">Open App</span>
+        </div>
+        <div class="float-card float-verse">
+          <div class="float-verse-label">✦ Verse of the Day</div>
+          <p class="serif" id="heroVotdText">“Loading today’s Scripture…”</p>
+          <div class="float-verse-foot">
+            <span id="heroVotdRef">SelahScroll AI</span>
+            <span style="color:#f59e0b;font-weight:700;">Read Free →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+    <!-- 1. Visual Badges & App Cards -->
+    <section class="sec tab-panel" id="panel-badges">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Embed Gallery</div>
+          <h2 class="serif">Badges &amp; Showcase Cards</h2>
+          <p>Click <strong>Copy Code</strong> on any card to paste it into your site, church page, or sidebar. Code stays tucked away until you want to inspect it.</p>
+        </div>
+        <div class="ctrl">
+          <label>Backdrop:</label>
+          <div class="seg" role="group" aria-label="Preview backdrop">
+            <button type="button" class="active" data-backdrop="dark">Dark</button>
+            <button type="button" data-backdrop="light">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 1. Signature Dark App Card -->
+        <article class="tile">
+          <div class="tile-stage" data-stage>
+            <a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:12px 14px;border-radius:18px;background:linear-gradient(145deg,#18181c,#09090b);color:#f4f4f5;border:1px solid rgba(255,255,255,0.16);box-shadow:0 14px 32px rgba(0,0,0,0.42);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;">
+              <img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="46" height="46" style="border-radius:12px;border:1px solid rgba(245,158,11,0.4);flex-shrink:0;" />
+              <span style="display:flex;flex-direction:column;line-height:1.28;min-width:0;">
+                <strong style="font-size:15px;color:#ffffff;font-weight:800;">SelahScroll <span style="color:#f59e0b;">AI</span></strong>
+                <span style="font-size:12px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">66 Books • Offline • Audio</span>
+              </span>
+              <span style="margin-left:auto;padding:6px 12px;border-radius:999px;background:#f59e0b;color:#09090b;font-size:11.5px;font-weight:800;white-space:nowrap;">Install</span>
+            </a>
+          </div>
+          <div class="tile-meta">
+            <div class="tile-title">
+              <strong>App Card (Midnight)</strong>
+              <span>Best for dark sidebars &amp; link hubs</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy="snip-card-dark">Copy Code</button>
+              <button type="button" class="btn btn-ghost" data-toggle="drawer-card-dark">&lt;/&gt;</button>
+            </div>
+          </div>
+          <div class="code-drawer" id="drawer-card-dark">
+            <pre id="snip-card-dark">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:12px 14px;border-radius:18px;background:linear-gradient(145deg,#18181c,#09090b);color:#f4f4f5;border:1px solid rgba(255,255,255,0.16);box-shadow:0 14px 32px rgba(0,0,0,0.42);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;"&gt;&lt;img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="46" height="46" style="border-radius:12px;border:1px solid rgba(245,158,11,0.4);flex-shrink:0;" /&gt;&lt;span style="display:flex;flex-direction:column;line-height:1.28;min-width:0;"&gt;&lt;strong style="font-size:15px;color:#ffffff;font-weight:800;"&gt;SelahScroll &lt;span style="color:#f59e0b;"&gt;AI&lt;/span&gt;&lt;/strong&gt;&lt;span style="font-size:12px;color:#a1a1aa;"&gt;66 Books • Offline • Audio&lt;/span&gt;&lt;/span&gt;&lt;span style="margin-left:auto;padding:6px 12px;border-radius:999px;background:#f59e0b;color:#09090b;font-size:11.5px;font-weight:800;white-space:nowrap;"&gt;Install&lt;/span&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+
+        <!-- 2. Signature Light App Card -->
+        <article class="tile">
+          <div class="tile-stage stage-light" data-stage>
+            <a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:12px 14px;border-radius:18px;background:#ffffff;color:#18181b;border:1px solid rgba(24,24,27,0.12);box-shadow:0 12px 28px rgba(0,0,0,0.09);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;">
+              <img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="46" height="46" style="border-radius:12px;flex-shrink:0;" />
+              <span style="display:flex;flex-direction:column;line-height:1.28;min-width:0;">
+                <strong style="font-size:15px;color:#18181b;font-weight:800;">SelahScroll <span style="color:#b45309;">AI</span></strong>
+                <span style="font-size:12px;color:#52525b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">66 Books • Offline • Audio</span>
+              </span>
+              <span style="margin-left:auto;padding:6px 12px;border-radius:999px;background:#18181b;color:#ffffff;font-size:11.5px;font-weight:800;white-space:nowrap;">Install</span>
+            </a>
+          </div>
+          <div class="tile-meta">
+            <div class="tile-title">
+              <strong>App Card (Ivory Light)</strong>
+              <span>Best for bright church sites &amp; blogs</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy="snip-card-light">Copy Code</button>
+              <button type="button" class="btn btn-ghost" data-toggle="drawer-card-light">&lt;/&gt;</button>
+            </div>
+          </div>
+          <div class="code-drawer" id="drawer-card-light">
+            <pre id="snip-card-light">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;width:100%;max-width:340px;padding:12px 14px;border-radius:18px;background:#ffffff;color:#18181b;border:1px solid rgba(24,24,27,0.12);box-shadow:0 12px 28px rgba(0,0,0,0.09);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;"&gt;&lt;img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="46" height="46" style="border-radius:12px;flex-shrink:0;" /&gt;&lt;span style="display:flex;flex-direction:column;line-height:1.28;min-width:0;"&gt;&lt;strong style="font-size:15px;color:#18181b;font-weight:800;"&gt;SelahScroll &lt;span style="color:#b45309;"&gt;AI&lt;/span&gt;&lt;/strong&gt;&lt;span style="font-size:12px;color:#52525b;"&gt;66 Books • Offline • Audio&lt;/span&gt;&lt;/span&gt;&lt;span style="margin-left:auto;padding:6px 12px;border-radius:999px;background:#18181b;color:#ffffff;font-size:11.5px;font-weight:800;white-space:nowrap;"&gt;Install&lt;/span&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+
+        <!-- 3. App-Store Style Download Badge -->
+        <article class="tile">
+          <div class="tile-stage" data-stage>
+            <a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:#09090b;color:#ffffff;border:1.5px solid rgba(245,158,11,0.55);box-shadow:0 10px 26px rgba(245,158,11,0.18);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;">
+              <img src="https://selahscrollai.github.io/icon-192.png" alt="" width="34" height="34" style="border-radius:8px;flex-shrink:0;" />
+              <span style="display:flex;flex-direction:column;line-height:1.15;">
+                <span style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#f59e0b;font-weight:700;">Get it free on</span>
+                <strong style="font-size:16px;font-weight:800;color:#ffffff;">SelahScroll AI</strong>
+              </span>
+            </a>
+          </div>
+          <div class="tile-meta">
+            <div class="tile-title">
+              <strong>Store-Style Badge</strong>
+              <span>Feels like an official app download button</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy="snip-store">Copy Code</button>
+              <button type="button" class="btn btn-ghost" data-toggle="drawer-store">&lt;/&gt;</button>
+            </div>
+          </div>
+          <div class="code-drawer" id="drawer-store">
+            <pre id="snip-store">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:#09090b;color:#ffffff;border:1.5px solid rgba(245,158,11,0.55);box-shadow:0 10px 26px rgba(245,158,11,0.18);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;"&gt;&lt;img src="https://selahscrollai.github.io/icon-192.png" alt="" width="34" height="34" style="border-radius:8px;flex-shrink:0;" /&gt;&lt;span style="display:flex;flex-direction:column;line-height:1.15;"&gt;&lt;span style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#f59e0b;font-weight:700;"&gt;Get it free on&lt;/span&gt;&lt;strong style="font-size:16px;font-weight:800;color:#ffffff;"&gt;SelahScroll AI&lt;/strong&gt;&lt;/span&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+
+        <!-- 4. Sanctuary Glow Pill -->
+        <article class="tile">
+          <div class="tile-stage" data-stage>
+            <a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#09090b;box-shadow:0 10px 28px rgba(245,158,11,0.34);font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:800;text-decoration:none;">
+              <span>✦</span>
+              <span>Read Scripture Free</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="tile-meta">
+            <div class="tile-title">
+              <strong>Gold Sanctuary Pill</strong>
+              <span>Compact CTA for headers &amp; footers</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy="snip-pill">Copy Code</button>
+              <button type="button" class="btn btn-ghost" data-toggle="drawer-pill">&lt;/&gt;</button>
+            </div>
+          </div>
+          <div class="code-drawer" id="drawer-pill">
+            <pre id="snip-pill">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#09090b;box-shadow:0 10px 28px rgba(245,158,11,0.34);font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:800;text-decoration:none;"&gt;&lt;span&gt;✦&lt;/span&gt;&lt;span&gt;Read Scripture Free&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+
+        <!-- 5. Wide Showcase Banner -->
+        <article class="tile span-2">
+          <div class="tile-stage" data-stage>
+            <a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;width:100%;max-width:680px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#191306 0%,#09090b 55%,#061812 100%);color:#f4f4f5;border:1px solid rgba(245,158,11,0.32);box-shadow:0 18px 40px rgba(0,0,0,0.4);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;">
+              <span style="display:flex;align-items:center;gap:14px;">
+                <img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="52" height="52" style="border-radius:14px;border:1px solid rgba(245,158,11,0.45);flex-shrink:0;" />
+                <span style="display:flex;flex-direction:column;line-height:1.3;">
+                  <strong style="font-size:18px;color:#ffffff;font-weight:800;">SelahScroll <span style="color:#f59e0b;">AI</span></strong>
+                  <span style="font-size:13px;color:#d4d4d8;">A calmer way to study all 66 books — offline, ad-free &amp; always free.</span>
+                </span>
+              </span>
+              <span style="padding:10px 18px;border-radius:999px;background:#f59e0b;color:#09090b;font-size:13px;font-weight:800;white-space:nowrap;">Open Free App →</span>
+            </a>
+          </div>
+          <div class="tile-meta">
+            <div class="tile-title">
+              <strong>Wide Showcase Banner</strong>
+              <span>Standout centerpiece for church homepages, articles &amp; resource hubs</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-copy="snip-banner">Copy Code</button>
+              <button type="button" class="btn btn-ghost" data-toggle="drawer-banner">&lt;/&gt;</button>
+            </div>
+          </div>
+          <div class="code-drawer" id="drawer-banner">
+            <pre id="snip-banner">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;width:100%;max-width:680px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#191306 0%,#09090b 55%,#061812 100%);color:#f4f4f5;border:1px solid rgba(245,158,11,0.32);box-shadow:0 18px 40px rgba(0,0,0,0.4);font-family:system-ui,-apple-system,sans-serif;text-decoration:none;"&gt;&lt;span style="display:flex;align-items:center;gap:14px;"&gt;&lt;img src="https://selahscrollai.github.io/icon-192.png" alt="SelahScroll AI" width="52" height="52" style="border-radius:14px;border:1px solid rgba(245,158,11,0.45);flex-shrink:0;" /&gt;&lt;span style="display:flex;flex-direction:column;line-height:1.3;"&gt;&lt;strong style="font-size:18px;color:#ffffff;font-weight:800;"&gt;SelahScroll &lt;span style="color:#f59e0b;"&gt;AI&lt;/span&gt;&lt;/strong&gt;&lt;span style="font-size:13px;color:#d4d4d8;"&gt;A calmer way to study all 66 books — offline, ad-free &amp; always free.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="padding:10px 18px;border-radius:999px;background:#f59e0b;color:#09090b;font-size:13px;font-weight:800;white-space:nowrap;"&gt;Open Free App →&lt;/span&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Live Verse of the Day Widget Studio -->
+    <section class="sec tab-panel" id="panel-widget">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Auto-Updating Embed</div>
+          <h2 class="serif">Live Verse of the Day Widget</h2>
+          <p>Paste once and it refreshes itself every morning straight from your daily <code>votd.json</code>.</p>
+        </div>
+      </div>
+
+      <div class="studio-panel">
+        <div class="studio-toolbar">
+          <div class="ctrl">
+            <label>Style:</label>
+            <div class="seg" role="group" aria-label="Widget style">
+              <button type="button" class="active" data-embed-theme="dark">Midnight</button>
+              <button type="button" data-embed-theme="light">Ivory</button>
+              <button type="button" data-embed-theme="gold">Sanctuary Gold</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>Size:</label>
+            <div class="seg" role="group" aria-label="Widget width">
+              <button type="button" data-embed-width="340">Compact</button>
+              <button type="button" class="active" data-embed-width="460">Standard</button>
+              <button type="button" data-embed-width="full">Full Width</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-stage" id="studioStage">
+          <div class="votd-card" id="votdCard">
+            <div class="vc-top">
+              <span>✦ Verse of the Day</span>
+              <span class="vc-date" id="votdDate">Daily Scripture</span>
+            </div>
+            <p class="vc-verse serif" id="votdText">“Loading today’s Scripture…”</p>
+            <div class="vc-foot">
+              <strong id="votdRef">— SelahScroll AI</strong>
+              <span class="vc-cta">Read Free →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile-meta">
+          <div class="tile-title">
+            <strong>Ready-to-Paste &lt;iframe&gt;</strong>
+            <span>Works in WordPress, Blogger, Wix, Squarespace &amp; Notion</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-copy="snip-iframe">Copy Embed Code</button>
+            <button type="button" class="btn btn-ghost" data-toggle="drawer-iframe">&lt;/&gt;</button>
+            <a class="btn btn-ghost" id="openWidgetBtn" href="/embed/votd.html?theme=dark" target="_blank" rel="noopener">Live View ↗</a>
+          </div>
+        </div>
+        <div class="code-drawer" id="drawer-iframe">
+          <pre id="snip-iframe"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WhatsApp Share Hub -->
+    <section class="sec tab-panel" id="panel-whatsapp">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Spread the Word</div>
+          <h2 class="serif">One-Tap WhatsApp Hub</h2>
+          <p>Tap once to share directly to chats, church groups, or Status — formatted cleanly every time.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="share-card accent-wa">
+          <div class="share-icon">📖</div>
+          <h3>Today’s Verse of the Day</h3>
+          <p id="waVotdPreview">Pulling today’s live verse from votd.json…</p>
+          <div class="btn-row">
+            <a class="btn btn-wa" id="waBtnVotd" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <button type="button" class="btn" id="btnCopyVotd">Copy</button>
+          </div>
+        </div>
+
+        <div class="share-card accent-amber">
+          <div class="share-icon">✨</div>
+          <h3>SelahScroll AI App</h3>
+          <p>Invite friends to all 66 books, offline reading, voice narration, and Ask Selah AI — completely free.</p>
+          <div class="btn-row">
+            <a class="btn btn-wa" id="waBtnMain" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <button type="button" class="btn" data-copy-raw="main">Copy</button>
+          </div>
+        </div>
+
+        <div class="share-card accent-emerald">
+          <div class="share-icon">🕯️</div>
+          <h3>Adventist Corner</h3>
+          <p>Share the local Sabbath countdown, core beliefs, Bible study guides, and the 8 Laws of Health.</p>
+          <div class="btn-row">
+            <a class="btn btn-wa" id="waBtnAdventist" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <button type="button" class="btn" data-copy-raw="adventist">Copy</button>
+          </div>
+        </div>
+
+        <div class="share-card accent-sky">
+          <div class="share-icon">🥗</div>
+          <h3>21-Day Plant-Based Fast</h3>
+          <p>Bring your study group into wholesome weekly recipes, daily check-ins, and Scripture encouragement.</p>
+          <div class="btn-row">
+            <a class="btn btn-wa" id="waBtnFast" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <button type="button" class="btn" data-copy-raw="fast">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QR Flyer Studio -->
+    <section class="sec tab-panel" id="panel-qr">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Print &amp; Status</div>
+          <h2 class="serif">QR Flyer Studio</h2>
+          <p>Download a high-res branded PNG card ready for Sabbath bulletins, projector slides, or WhatsApp Status.</p>
+        </div>
+      </div>
+
+      <div class="qr-panel">
+        <div class="flyer-mockup">
+          <div class="flyer-eyebrow">✦ Free Bible Study App ✦</div>
+          <strong class="serif" id="flyerTitle">SelahScroll AI</strong>
+          <div class="flyer-sub" id="flyerSub">Scan to study all 66 books free</div>
+          <div class="qr-white">
+            <img id="qrImage" crossorigin="anonymous" alt="QR code" width="190" height="190" />
+          </div>
+          <div class="flyer-url" id="flyerUrl">selahscrollai.github.io</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+          <div class="ctrl">
+            <label>Destination:</label>
+            <div class="seg" role="group" aria-label="QR target">
+              <button type="button" class="active" data-qr-url="https://selahscrollai.github.io/" data-qr-title="SelahScroll AI" data-qr-sub="Scan to study all 66 books free">Main App</button>
+              <button type="button" data-qr-url="https://selahscrollai.github.io/adventist/" data-qr-title="Adventist Corner" data-qr-sub="Sabbath countdown &amp; beliefs">Adventist Corner</button>
+              <button type="button" data-qr-url="https://selahscrollai.github.io/21dayfast/" data-qr-title="21-Day Fast" data-qr-sub="Recipes &amp; daily check-ins">21-Day Fast</button>
+              <button type="button" data-qr-url="https://selahscrollai.github.io/support/" data-qr-title="Support Us" data-qr-sub="Keep Scripture study free">Support</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="customQrInput" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Or generate a QR for any link:</label>
+            <div class="btn-row" style="flex-wrap:nowrap;">
+              <input id="customQrInput" class="text-input" type="url" placeholder="https://selahscrollai.github.io/..." />
+              <button type="button" class="btn" id="applyCustomQr">Apply</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnDownloadFlyer">⬇ Download Flyer PNG</button>
+            <a class="btn" id="btnOpenQrRaw" href="#" target="_blank" rel="noopener">Raw QR PNG</a>
+            <a class="btn btn-wa" id="qrWaBtn" href="#" target="_blank" rel="noopener">Share Link</a>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);">
+            Export size: <strong>1080 × 1350 px</strong> — crisp enough for printing on church bulletins and sized cleanly for social posts and WhatsApp Status.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ready-to-Copy Blurbs & Simple Links -->
+    <section class="sec tab-panel" id="panel-blurbs">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Copy &amp; Go</div>
+          <h2 class="serif">Blurbs &amp; Simple Links</h2>
+          <p>Short descriptions for WhatsApp group bios, church newsletters, and footer backlinks.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="blurb-card">
+          <div class="blurb-card-head">
+            <strong>WhatsApp Group Invite</strong>
+            <button type="button" class="btn btn-primary" data-copy="blurb-wa">Copy</button>
+          </div>
+          <div class="blurb-body" id="blurb-wa">Good day everyone! Sharing a free Bible study app I’ve been using — SelahScroll AI.
+
+• All 66 books (works offline)
+• Voice narration &amp; study notes
+• Ask Selah AI for verse questions
+• Daily reminders &amp; Adventist Corner
+
+Free forever — no ads, no paywall:
+https://selahscrollai.github.io/</div>
+        </div>
+
+        <div class="blurb-card">
+          <div class="blurb-card-head">
+            <strong>Church Bulletin Blurb</strong>
+            <button type="button" class="btn btn-primary" data-copy="blurb-bulletin">Copy</button>
+          </div>
+          <div class="blurb-body" id="blurb-bulletin">Looking for a calm, distraction-free way to stay in Scripture this week? Try SelahScroll AI — a free Bible study app with all 66 books, offline reading, audio narration, notes, quizzes, and the Adventist Corner. Visit selahscrollai.github.io and choose “Install App” from your browser menu.</div>
+        </div>
+
+        <div class="blurb-card">
+          <div class="blurb-card-head">
+            <strong>Simple HTML Text Link</strong>
+            <button type="button" class="btn" data-copy="snip-text-html">Copy HTML</button>
+          </div>
+          <div class="blurb-body" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;" id="snip-text-html">&lt;a href="https://selahscrollai.github.io/" target="_blank" rel="noopener"&gt;SelahScroll AI — Free Bible Study App&lt;/a&gt;</div>
+        </div>
+
+        <div class="blurb-card">
+          <div class="blurb-card-head">
+            <strong>Markdown Link</strong>
+            <button type="button" class="btn" data-copy="snip-text-md">Copy MD</button>
+          </div>
+          <div class="blurb-body" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;" id="snip-text-md">[SelahScroll AI — Free 66-Book Bible Study App](https://selahscrollai.github.io/)</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/adventist/">Adventist Corner</a>
+        <a href="/21dayfast/">21-Day Fast</a>
+        <a href="/support/">Support</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </div>
+      <p>SelahScroll AI — Free Bible study tools for churches, blogs &amp; communities.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    (function () {
+      // Adventist-Corner-style tab switching (supports #badges, #widget, #whatsapp, #qr, #blurbs)
+      const tabPills = document.querySelectorAll("[data-tab]");
+      const tabPanels = {
+        overview: document.getElementById("panel-overview"),
+        badges: document.getElementById("panel-badges"),
+        widget: document.getElementById("panel-widget"),
+        whatsapp: document.getElementById("panel-whatsapp"),
+        qr: document.getElementById("panel-qr"),
+        blurbs: document.getElementById("panel-blurbs")
+      };
+
+      function switchTab(name, updateHash) {
+        const key = tabPanels[name] ? name : "overview";
+        tabPills.forEach(function (pill) {
+          const isMatch = pill.dataset.tab === key;
+          pill.classList.toggle("active", isMatch);
+          pill.setAttribute("aria-selected", isMatch ? "true" : "false");
+          if (isMatch) {
+            try { pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+          }
+        });
+        Object.keys(tabPanels).forEach(function (k) {
+          if (tabPanels[k]) tabPanels[k].classList.toggle("active", k === key);
+        });
+        if (updateHash) {
+          try {
+            history.replaceState(null, "", key === "overview" ? window.location.pathname : "#" + key);
+          } catch (e) {}
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      tabPills.forEach(function (pill) {
+        pill.addEventListener("click", function () { switchTab(pill.dataset.tab, true); });
+      });
+      document.querySelectorAll("[data-go-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchTab(btn.dataset.goTab, true); });
+      });
+      const initialHash = (window.location.hash || "").replace("#", "").toLowerCase();
+      if (initialHash && tabPanels[initialHash]) {
+        switchTab(initialHash, false);
+      }
+
+      // Instant Light/Dark toggle
+      const themeToggle = document.getElementById("themeToggle");
+      function syncThemeIcon() {
+        const isLight = document.documentElement.classList.contains("light-mode");
+        themeToggle.textContent = isLight ? "🌙" : "☀️";
+      }
+      syncThemeIcon();
+      themeToggle.addEventListener("click", function () {
+        const isLight = document.documentElement.classList.toggle("light-mode");
+        try { localStorage.setItem("selah_tools_theme", isLight ? "light" : "dark"); } catch (e) {}
+        syncThemeIcon();
+      });
+
+      // Toast & Copy
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+      }
+
+      async function copyText(text, btn) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error("fallback");
+          }
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        showToast("Copied!");
+        if (btn) {
+          const orig = btn.textContent;
+          btn.classList.add("btn-copied");
+          btn.textContent = "✓ Copied";
+          setTimeout(function () {
+            btn.classList.remove("btn-copied");
+            btn.textContent = orig;
+          }, 1300);
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const el = document.getElementById(btn.dataset.copy);
+          if (el) copyText(el.textContent.trim(), btn);
+        });
+      });
+
+      // Expandable </> code drawers
+      document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const drawer = document.getElementById(btn.dataset.toggle);
+          if (drawer) drawer.classList.toggle("open");
+        });
+      });
+
+      // Backdrop switcher for badge stages
+      document.querySelectorAll("[data-backdrop]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const isLight = btn.dataset.backdrop === "light";
+          document.querySelectorAll("[data-backdrop]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll("[data-stage]").forEach(function (stage) {
+            stage.classList.toggle("stage-light", isLight);
+          });
+        });
+      });
+
+      // Widget Studio
+      let embedTheme = "dark";
+      let embedWidth = "460";
+      const votdCard = document.getElementById("votdCard");
+      const studioStage = document.getElementById("studioStage");
+      const iframeCodeEl = document.getElementById("snip-iframe");
+      const openWidgetBtn = document.getElementById("openWidgetBtn");
+
+      function updateWidget() {
+        votdCard.classList.remove("theme-light", "theme-gold");
+        studioStage.classList.toggle("light-backdrop", embedTheme === "light");
+        if (embedTheme === "light") votdCard.classList.add("theme-light");
+        if (embedTheme === "gold") votdCard.classList.add("theme-gold");
+
+        votdCard.style.maxWidth = embedWidth === "full" ? "100%" : embedWidth + "px";
+        const widthStyle = embedWidth === "full" ? "width:100%;" : "width:100%;max-width:" + embedWidth + "px;";
+        const src = "https://selahscrollai.github.io/embed/votd.html?theme=" + embedTheme;
+        iframeCodeEl.textContent =
+          '<iframe src="' + src + '" height="186" style="' + widthStyle +
+          'border:0;border-radius:18px;overflow:hidden;display:block;" loading="lazy" title="Verse of the Day — SelahScroll AI"></iframe>';
+        openWidgetBtn.href = "/embed/votd.html?theme=" + embedTheme;
+      }
+
+      document.querySelectorAll("[data-embed-theme]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          embedTheme = btn.dataset.embedTheme;
+          document.querySelectorAll("[data-embed-theme]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          updateWidget();
+        });
+      });
+      document.querySelectorAll("[data-embed-width]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          embedWidth = btn.dataset.embedWidth;
+          document.querySelectorAll("[data-embed-width]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          updateWidget();
+        });
+      });
+      updateWidget();
+
+      // WhatsApp messages
+      const shareMessages = {
+        votd: "Read today’s Verse of the Day free on SelahScroll AI:\nhttps://selahscrollai.github.io/#votd",
+        main: "Check out SelahScroll AI — a calm, free, offline Bible study app with all 66 books, Ask Selah AI, voice narration, and daily reminders:\nhttps://selahscrollai.github.io/",
+        adventist: "Explore the Adventist Corner on SelahScroll AI — Sabbath countdown, core beliefs, Bible study guides, and the 8 Laws of Health:\nhttps://selahscrollai.github.io/adventist/",
+        fast: "Join the 21-Day Plant-Based Fast on SelahScroll AI — wholesome weekly recipes, daily check-ins, and Scripture encouragement:\nhttps://selahscrollai.github.io/21dayfast/"
+      };
+      function waUrl(text) {
+        return "https://wa.me/?text=" + encodeURIComponent(text);
+      }
+      function syncWaLinks() {
+        document.getElementById("waBtnVotd").href = waUrl(shareMessages.votd);
+        document.getElementById("waBtnMain").href = waUrl(shareMessages.main);
+        document.getElementById("waBtnAdventist").href = waUrl(shareMessages.adventist);
+        document.getElementById("waBtnFast").href = waUrl(shareMessages.fast);
+      }
+      syncWaLinks();
+
+      document.getElementById("btnCopyVotd").addEventListener("click", function (e) {
+        copyText(shareMessages.votd, e.currentTarget);
+      });
+      document.querySelectorAll("[data-copy-raw]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (shareMessages[btn.dataset.copyRaw]) copyText(shareMessages[btn.dataset.copyRaw], btn);
+        });
+      });
+
+      // Live votd.json (tries relative first, then live origin)
+      function applyVotd(data) {
+        if (!data || typeof data.text !== "string" || typeof data.reference !== "string") return false;
+        const text = data.text.trim();
+        const ref = data.reference.trim();
+        const dateKey = data.dateKey || "Daily Scripture";
+        document.getElementById("heroVotdText").textContent = "“" + text + "”";
+        document.getElementById("heroVotdRef").textContent = "— " + ref;
+        document.getElementById("votdText").textContent = "“" + text + "”";
+        document.getElementById("votdRef").textContent = "— " + ref;
+        document.getElementById("votdDate").textContent = dateKey;
+        document.getElementById("waVotdPreview").textContent = "“" + text + "” — " + ref;
+        shareMessages.votd = "“" + text + "”\n— " + ref + "\n\nRead daily Scripture free on SelahScroll AI:\nhttps://selahscrollai.github.io/#votd";
+        syncWaLinks();
+        return true;
+      }
+
+      fetch("/votd.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (applyVotd(data)) return;
+          throw new Error("no-local");
+        })
+        .catch(function () {
+          fetch("https://selahscrollai.github.io/votd.json?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(applyVotd)
+            .catch(function () {
+              document.getElementById("waVotdPreview").textContent = "Automatically loads your live daily verse once hosted on selahscrollai.github.io.";
+              document.getElementById("heroVotdText").textContent = "“Today’s verse loads live on your site.”";
+              document.getElementById("votdText").textContent = "“Today’s verse loads live from your daily votd.json.”";
+            });
+        });
+
+      // QR Flyer Studio
+      let qrData = {
+        url: "https://selahscrollai.github.io/",
+        title: "SelahScroll AI",
+        sub: "Scan to study all 66 books free"
+      };
+      const qrImage = document.getElementById("qrImage");
+      const flyerTitle = document.getElementById("flyerTitle");
+      const flyerSub = document.getElementById("flyerSub");
+      const flyerUrl = document.getElementById("flyerUrl");
+      const btnOpenQrRaw = document.getElementById("btnOpenQrRaw");
+      const qrWaBtn = document.getElementById("qrWaBtn");
+
+      function qrEndpoint(url, size) {
+        return "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size + "&margin=10&format=png&data=" + encodeURIComponent(url);
+      }
+      function syncQr() {
+        const png = qrEndpoint(qrData.url, 480);
+        qrImage.src = png;
+        flyerTitle.textContent = qrData.title;
+        flyerSub.textContent = qrData.sub;
+        flyerUrl.textContent = qrData.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        btnOpenQrRaw.href = png;
+        qrWaBtn.href = waUrl(qrData.title + " — free on SelahScroll AI:\n" + qrData.url);
+      }
+      syncQr();
+
+      document.querySelectorAll("[data-qr-url]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-qr-url]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          qrData = { url: btn.dataset.qrUrl, title: btn.dataset.qrTitle, sub: btn.dataset.qrSub };
+          syncQr();
+        });
+      });
+
+      document.getElementById("applyCustomQr").addEventListener("click", function () {
+        const val = document.getElementById("customQrInput").value.trim();
+        if (!/^https?:\/\/\S+/i.test(val)) {
+          showToast("Enter a valid https:// link");
+          return;
+        }
+        document.querySelectorAll("[data-qr-url]").forEach(function (b) { b.classList.remove("active"); });
+        qrData = { url: val, title: "SelahScroll AI", sub: "Scan to open this page" };
+        syncQr();
+        showToast("QR updated!");
+      });
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      document.getElementById("btnDownloadFlyer").addEventListener("click", function () {
+        const btn = this;
+        const orig = btn.textContent;
+        btn.textContent = "Generating…";
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function () {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 1080;
+            canvas.height = 1350;
+            const ctx = canvas.getContext("2d");
+
+            const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+            grad.addColorStop(0, "#191306");
+            grad.addColorStop(0.5, "#09090b");
+            grad.addColorStop(1, "#061812");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1080, 1350);
+
+            roundRect(ctx, 56, 56, 968, 1238, 44);
+            ctx.fillStyle = "rgba(20, 20, 25, 0.78)";
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "rgba(245, 158, 11, 0.38)";
+            ctx.stroke();
+
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#f59e0b";
+            ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText("✦  FREE BIBLE STUDY APP  ✦", 540, 165);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 68px Georgia, Times New Roman, serif";
+            ctx.fillText(qrData.title, 540, 260);
+
+            ctx.fillStyle = "#d4d4d8";
+            ctx.font = "500 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText(qrData.sub, 540, 318);
+
+            roundRect(ctx, 210, 390, 660, 660, 38);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.drawImage(img, 248, 428, 584, 584);
+
+            ctx.fillStyle = "#f59e0b";
+            ctx.font = "700 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText("Point your phone camera to open", 540, 1140);
+
+            const cleanUrl = qrData.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+            ctx.fillStyle = "#e4e4e7";
+            ctx.font = "600 28px ui-monospace, SFMono-Regular, Menlo, monospace";
+            ctx.fillText(cleanUrl.length > 44 ? cleanUrl.slice(0, 41) + "…" : cleanUrl, 540, 1200);
+
+            const a = document.createElement("a");
+            a.download = "selahscroll-qr-flyer.png";
+            a.href = canvas.toDataURL("image/png");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("Flyer PNG downloaded!");
+          } catch (e) {
+            window.open(qrEndpoint(qrData.url, 600), "_blank", "noopener");
+            showToast("Opened QR PNG in new tab");
+          }
+          btn.textContent = orig;
+        };
+        img.onerror = function () {
+          window.open(qrEndpoint(qrData.url, 600), "_blank", "noopener");
+          showToast("Opened QR PNG in new tab");
+          btn.textContent = orig;
+        };
+        img.src = qrEndpoint(qrData.url, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v178";
+const APP_CACHE = "selah-app-v179";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [

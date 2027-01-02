@@ -1,4 +1,4 @@
-const APP_CACHE = "selah-app-v174";
+const APP_CACHE = "selah-app-v175";
 const CHAPTER_CACHE = "selah-chapters-v1";
 const BIBLE_PACK_CACHE = "selah-bibles-v1";
 const SHELL_FILES = [
@@ -12,6 +12,7 @@ const SHELL_FILES = [
   "./21dayfast/",
     "./tools/",
   "./embed/votd.html",
+  "./votd.json",
   "./sabbath-banner.js",
   "./manifest.json",
   "./selah-study-modules.js",
